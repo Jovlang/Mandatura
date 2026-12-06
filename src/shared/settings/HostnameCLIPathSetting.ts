@@ -33,14 +33,14 @@ export function renderHostnameCLIPathSetting(
     .setName(options.name)
     .setDesc(options.description);
   const validationEl = options.container.createDiv({
-    cls: 'claudian-cli-path-validation claudian-setting-validation claudian-setting-validation-error claudian-hidden',
+    cls: 'mandatura-cli-path-validation mandatura-setting-validation mandatura-setting-validation-error mandatura-hidden',
   });
 
   const updateValidation = (value: string): boolean => {
     const error = options.validate?.(value) ?? null;
     validationEl.setText(error ?? '');
-    validationEl.toggleClass('claudian-hidden', !error);
-    text.inputEl.toggleClass('claudian-input-error', Boolean(error));
+    validationEl.toggleClass('mandatura-hidden', !error);
+    text.inputEl.toggleClass('mandatura-input-error', Boolean(error));
     text.inputEl.setAttribute('aria-invalid', String(Boolean(error)));
     return !error;
   };
@@ -80,7 +80,7 @@ export function renderHostnameCLIPathSetting(
       });
   });
 
-  text.inputEl.addClass('claudian-settings-cli-path-input');
+  text.inputEl.addClass('mandatura-settings-cli-path-input');
   text.inputEl.setAttribute('aria-label', options.name);
   updateValidation(currentValue);
 

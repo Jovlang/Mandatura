@@ -1,43 +1,43 @@
 /* Write/Edit Diff Block - Subagent style */
-.claudian-write-edit-block {
+.mandatura-write-edit-block {
   margin: 4px 0;
   overflow: hidden;
 }
 
-.claudian-text-block+.claudian-write-edit-block,
-.claudian-write-edit-block+.claudian-text-block {
+.mandatura-text-block+.mandatura-write-edit-block,
+.mandatura-write-edit-block+.mandatura-text-block {
   margin-top: 8px;
 }
 
-.claudian-write-edit-header {
+.mandatura-write-edit-header {
   user-select: none;
 }
 
-.claudian-write-edit-icon {
+.mandatura-write-edit-icon {
   width: 16px;
   height: 16px;
   color: var(--text-accent);
   flex-shrink: 0;
 }
 
-.claudian-write-edit-icon svg {
+.mandatura-write-edit-icon svg {
   width: 16px;
   height: 16px;
 }
 
 /* Two-part header: name (fixed) + summary (flexible) */
-.claudian-write-edit-name {
+.mandatura-write-edit-name {
   font-family: var(--font-monospace);
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--mandatura-font-px));
   font-weight: 400;
   color: var(--text-normal);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-.claudian-write-edit-summary {
+.mandatura-write-edit-summary {
   font-family: var(--font-monospace);
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--mandatura-font-px));
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -46,82 +46,82 @@
   min-width: 0;
 }
 
-.claudian-write-edit-stats {
+.mandatura-write-edit-stats {
   font-family: var(--font-monospace);
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--mandatura-font-px));
   flex-shrink: 0;
 }
 
-.claudian-write-edit-stats .added {
+.mandatura-write-edit-stats .added {
   color: var(--color-green);
 }
 
-.claudian-write-edit-stats .removed {
+.mandatura-write-edit-stats .removed {
   color: var(--color-red);
   margin-left: 4px;
 }
 
-.claudian-write-edit-status {
+.mandatura-write-edit-status {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
 }
 
 /* Hide empty status on successful completion so stats align to right edge */
-.claudian-write-edit-block.done .claudian-write-edit-status:empty {
+.mandatura-write-edit-block.done .mandatura-write-edit-status:empty {
   display: none;
 }
 
-.claudian-write-edit-status svg {
+.mandatura-write-edit-status svg {
   width: 16px;
   height: 16px;
 }
 
-.claudian-write-edit-status.status-error {
+.mandatura-write-edit-status.status-error {
   color: var(--color-red);
 }
 
-.claudian-write-edit-content {
+.mandatura-write-edit-content {
   overflow: hidden;
 }
 
-.claudian-write-edit-diff-row {
+.mandatura-write-edit-diff-row {
   display: flex;
 }
 
-.claudian-write-edit-diff {
+.mandatura-write-edit-diff {
   flex: 1;
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   line-height: 1.5;
   max-height: 300px;
   overflow: auto;
 }
 
-.claudian-write-edit-loading,
-.claudian-write-edit-error,
-.claudian-write-edit-done-text {
+.mandatura-write-edit-loading,
+.mandatura-write-edit-error,
+.mandatura-write-edit-done-text {
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   color: var(--text-muted);
 }
 
-.claudian-write-edit-error {
+.mandatura-write-edit-error {
   color: var(--color-red);
 }
 
 /* Diff line styling */
-.claudian-diff-hunk {
+.mandatura-diff-hunk {
   margin-bottom: 4px;
 }
 
-.claudian-diff-line {
+.mandatura-diff-line {
   display: flex;
   white-space: pre-wrap;
   word-break: break-all;
 }
 
-.claudian-diff-prefix {
+.mandatura-diff-prefix {
   flex-shrink: 0;
   width: 16px;
   text-align: center;
@@ -129,36 +129,36 @@
   user-select: none;
 }
 
-.claudian-diff-text {
+.mandatura-diff-text {
   flex: 1;
   min-width: 0;
 }
 
 /* Diff colors - NO strikethrough for Write/Edit blocks */
-.claudian-diff-equal {
+.mandatura-diff-equal {
   color: var(--text-muted);
 }
 
-.claudian-diff-delete {
+.mandatura-diff-delete {
   background: rgb(255 80 80 / 25%);
   color: var(--text-normal);
 }
 
-.claudian-diff-delete .claudian-diff-prefix {
+.mandatura-diff-delete .mandatura-diff-prefix {
   color: var(--color-red);
 }
 
-.claudian-diff-insert {
+.mandatura-diff-insert {
   background: rgb(80 200 80 / 25%);
   color: var(--text-normal);
 }
 
-.claudian-diff-insert .claudian-diff-prefix {
+.mandatura-diff-insert .mandatura-diff-prefix {
   color: var(--color-green);
 }
 
 /* Hunk separator */
-.claudian-diff-separator {
+.mandatura-diff-separator {
   color: var(--text-muted);
   text-align: center;
   padding: 4px 0;
@@ -166,10 +166,10 @@
   border-top: 1px dashed var(--background-modifier-border);
   border-bottom: 1px dashed var(--background-modifier-border);
   margin: 8px 0;
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--mandatura-font-px));
 }
 
-.claudian-diff-no-changes {
+.mandatura-diff-no-changes {
   color: var(--text-muted);
   font-style: italic;
   padding: 8px;

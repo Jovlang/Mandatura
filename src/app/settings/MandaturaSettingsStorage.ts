@@ -1,7 +1,7 @@
 import { getInstallationKey, getLegacyDeviceSettingsKey } from '@/core/device/InstallationKey';
 
 import {
-  CLAUDIAN_SETTINGS_PATH,
+  MANDATURA_SETTINGS_PATH,
 } from '../../core/bootstrap/storagePaths';
 import { normalizeLinkedContentPath } from '../../core/path/LinkedContentPath';
 import {
@@ -18,21 +18,21 @@ import type { VaultFileAdapter } from '../../core/storage/VaultFileAdapter';
 import {
   CHAT_VIEW_PLACEMENTS,
   type ChatViewPlacement,
-  type ClaudianSettings,
   type EnvironmentScope,
   type EnvSnippet,
+  type MandaturaSettings,
   type ProviderConfigMap,
   type SessionManagerOrganization,
   type StoredChatModelSelection,
   type StoredInlineEditModelSelection,
 } from '../../core/types/settings';
-import { DEFAULT_CLAUDIAN_SETTINGS } from './defaultSettings';
+import { DEFAULT_MANDATURA_SETTINGS } from './defaultSettings';
 
 export {
-  CLAUDIAN_SETTINGS_PATH
+  MANDATURA_SETTINGS_PATH
 };
 
-export type StoredClaudianSettings = ClaudianSettings;
+export type StoredMandaturaSettings = MandaturaSettings;
 
 const RETIRED_SHARED_SETTING_FIELDS = [
   'enableZenMode',
@@ -76,7 +76,7 @@ function isChatViewPlacement(value: unknown): value is ChatViewPlacement {
 function normalizeRestoreTabsOnStartup(value: unknown): boolean {
   return typeof value === 'boolean'
     ? value
-    : DEFAULT_CLAUDIAN_SETTINGS.restoreTabsOnStartup;
+    : DEFAULT_MANDATURA_SETTINGS.restoreTabsOnStartup;
 }
 
 function normalizeSessionManagerOrganization(
@@ -85,7 +85,7 @@ function normalizeSessionManagerOrganization(
   if (value === 'linked-note') return 'linked-content';
   return value === 'linked-content' || value === 'list'
     ? value
-    : DEFAULT_CLAUDIAN_SETTINGS.sessionManagerOrganization ?? 'list';
+    : DEFAULT_MANDATURA_SETTINGS.sessionManagerOrganization ?? 'list';
 }
 
 function normalizePinnedLinkedContentPaths(value: unknown): string[] {
@@ -347,18 +347,18 @@ function migrateLegacyChatModelSelection(
   return model ? { providerId, model } : null;
 }
 
-export class ClaudianSettingsStorage {
+export class MandaturaSettingsStorage {
   constructor(
     private readonly adapter: VaultFileAdapter,
-    private readonly defaults: Readonly<ClaudianSettings>,
+    private readonly defaults: Readonly<MandaturaSettings>,
   ) {}
 
-  async load(): Promise<StoredClaudianSettings> {
-    if (!await this.adapter.exists(CLAUDIAN_SETTINGS_PATH)) {
+  async load(): Promise<StoredMandaturaSettings> {
+    if (!await this.adapter.exists(MANDATURA_SETTINGS_PATH)) {
       return this.#getDefaults();
     }
 
-    const content = await this.adapter.read(CLAUDIAN_SETTINGS_PATH);
+    const content = await this.adapter.read(MANDATURA_SETTINGS_PATH);
     const stored = JSON.parse(content) as Record<string, unknown>;
     const hasStoredChatModelSelection = Object.prototype.hasOwnProperty.call(
       stored,
@@ -381,7 +381,7 @@ export class ClaudianSettingsStorage {
     } = migrateCurrentDeviceProviderConfigKeys(projectedProviderConfigs);
     const chatViewPlacement = isChatViewPlacement(stored.chatViewPlacement)
       ? stored.chatViewPlacement
-      : DEFAULT_CLAUDIAN_SETTINGS.chatViewPlacement;
+      : DEFAULT_MANDATURA_SETTINGS.chatViewPlacement;
     const skillsSynced = stored.skillsSynced === true;
     const restoreTabsOnStartup = normalizeRestoreTabsOnStartup(
       stored.restoreTabsOnStartup,
@@ -479,7 +479,7 @@ export class ClaudianSettingsStorage {
     return merged;
   }
 
-  async save(settings: StoredClaudianSettings): Promise<void> {
+  async save(settings: StoredMandaturaSettings): Promise<void> {
     const providerConfigs = projectPersistableProviderConfigs(settings);
     const content = JSON.stringify(
       stripRetiredSharedFields(pruneDeselectedProviderProjections({
@@ -495,10 +495,10 @@ export class ClaudianSettingsStorage {
       null,
       2,
     );
-    await this.adapter.write(CLAUDIAN_SETTINGS_PATH, content);
+    await this.adapter.write(MANDATURA_SETTINGS_PATH, content);
   }
 
-  #getDefaults(): StoredClaudianSettings {
+  #getDefaults(): StoredMandaturaSettings {
     return structuredClone(this.defaults);
   }
 

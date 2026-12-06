@@ -1,5 +1,5 @@
 /* Full-size Image Modal */
-.claudian-image-modal-overlay {
+.mandatura-image-modal-overlay {
   position: fixed;
   inset: 0;
   background: rgb(0 0 0 / 85%);
@@ -11,7 +11,7 @@
 }
 
 /* The dialog is the full-screen stage the image zooms and pans within. */
-.claudian-image-modal {
+.mandatura-image-modal {
   position: absolute;
   inset: 0;
   display: flex;
@@ -23,7 +23,7 @@
   cursor: pointer;
 }
 
-.claudian-image-modal img {
+.mandatura-image-modal img {
   max-width: 90vw;
   max-height: 90vh;
   object-fit: contain;
@@ -34,21 +34,21 @@
   will-change: transform;
 }
 
-.claudian-image-modal.is-zoomed,
-.claudian-image-modal.is-zoomed img {
+.mandatura-image-modal.is-zoomed,
+.mandatura-image-modal.is-zoomed img {
   cursor: grab;
 }
 
-.claudian-image-modal.is-zoomed img {
+.mandatura-image-modal.is-zoomed img {
   border-radius: 0;
 }
 
-.claudian-image-modal.is-panning,
-.claudian-image-modal.is-panning img {
+.mandatura-image-modal.is-panning,
+.mandatura-image-modal.is-panning img {
   cursor: grabbing;
 }
 
-.claudian-image-modal-zoom {
+.mandatura-image-modal-zoom {
   position: absolute;
   bottom: 16px;
   left: 50%;
@@ -62,13 +62,13 @@
   pointer-events: none;
 }
 
-.claudian-image-modal-zoom:empty {
+.mandatura-image-modal-zoom:empty {
   display: none;
 }
 
-button.claudian-image-modal-close,
-button.claudian-image-modal-close:focus,
-button.claudian-image-modal-close:active {
+button.mandatura-image-modal-close,
+button.mandatura-image-modal-close:focus,
+button.mandatura-image-modal-close:active {
   appearance: none;
   position: absolute;
   top: 16px;
@@ -92,12 +92,12 @@ button.claudian-image-modal-close:active {
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-button.claudian-image-modal-close svg {
+button.mandatura-image-modal-close svg {
   width: 18px;
   height: 18px;
 }
 
-button.claudian-image-modal-close:hover {
+button.mandatura-image-modal-close:hover {
   border: 0;
   background: var(--background-modifier-error);
   background-image: none;

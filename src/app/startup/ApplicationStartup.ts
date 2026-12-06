@@ -3,7 +3,7 @@ import { Notice, type Plugin } from 'obsidian';
 import type { ProviderRegistry } from '@/core/providers/ProviderRegistry';
 import type { ProviderSettingsCoordinator } from '@/core/providers/ProviderSettingsCoordinator';
 import type { ProviderId, ProviderSessionArchive } from '@/core/providers/types';
-import type { ClaudianSettings } from '@/core/types';
+import type { MandaturaSettings } from '@/core/types';
 import { setLocale, t } from '@/i18n/i18n';
 import type { Locale } from '@/i18n/types';
 import { getVaultPath } from '@/utils/path';
@@ -38,13 +38,13 @@ export type StartupProviderSettings = Pick<
 export interface ApplicationStartupOptions {
   /** Plugin owner of the settings files and session storage. */
   readonly plugin: Plugin;
-  readonly defaultSettings: Readonly<ClaudianSettings>;
+  readonly defaultSettings: Readonly<MandaturaSettings>;
   readonly providers: StartupProviderCatalog;
   readonly providerSettings: StartupProviderSettings;
   isUnloading(): boolean;
   publishCommittedSettings(
-    settings: Readonly<ClaudianSettings>,
-    previous: Readonly<ClaudianSettings>,
+    settings: Readonly<MandaturaSettings>,
+    previous: Readonly<MandaturaSettings>,
   ): Promise<void>;
   onConversationDeleted(conversationId: string): Promise<void>;
   onConversationListChanged(): void;
@@ -58,7 +58,7 @@ export interface ApplicationStartupOptions {
 /** Application domains loaded at startup; the composition root owns their wiring and teardown. */
 export interface ApplicationDomains {
   readonly storage: SharedStorageService;
-  readonly settings: SettingsCoordinator<ClaudianSettings>;
+  readonly settings: SettingsCoordinator<MandaturaSettings>;
   readonly chatModelSelection: ChatModelSelectionCoordinator;
   readonly conversationRepository: ConversationRepository;
   readonly conversations: ConversationService;
@@ -76,17 +76,17 @@ export async function startApplication(options: ApplicationStartupOptions): Prom
   const { plugin, providers, providerSettings } = options;
   const workspace = plugin.app.workspace;
   const storage = new SharedStorageService(plugin, options.defaultSettings);
-  const { claudian } = await storage.initialize();
-  const settings: ClaudianSettings = {
+  const { mandatura } = await storage.initialize();
+  const settings: MandaturaSettings = {
     ...structuredClone(options.defaultSettings),
-    ...claudian,
+    ...mandatura,
   };
   const settingsCoordinator = new SettingsCoordinator(
     settings,
     async (next) => {
       providerSettings.normalizeProviderSelection(next);
       providerSettings.persistProjectedProviderState(next);
-      await storage.saveClaudianSettings(next);
+      await storage.saveMandaturaSettings(next);
     },
     (next, previous) => options.publishCommittedSettings(next, previous),
   );

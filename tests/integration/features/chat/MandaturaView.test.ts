@@ -11,8 +11,8 @@ import { useNextTaskAnimationFrames } from '@test/helpers/dom/animationFrames';
 import { triggerResize } from '@test/helpers/dom/ResizeObserver';
 import { createFeatureHostFixture } from '@test/helpers/FeatureHostFixture';
 import { registerChatTestProvider } from '@test/helpers/features/chat/ChatProviderFixture';
-import { createClaudianView } from '@test/helpers/features/chat/ClaudianViewHarness';
 import { conversationRecord as baseConversationRecord } from '@test/helpers/features/chat/ConversationFixture';
+import { createMandaturaView } from '@test/helpers/features/chat/MandaturaViewHarness';
 import { createSessionBrowserHost } from '@test/helpers/features/chat/SessionBrowserTestHarness';
 import { fireEvent, waitFor, within } from '@testing-library/dom';
 import { Menu, Scope, TFile } from 'obsidian';
@@ -34,7 +34,7 @@ beforeEach(() => {
 
 const { Scope: HostScope } = await vi.importActual<typeof import('@test/__mocks__/obsidian')>('obsidian');
 
-const openedViews: Awaited<ReturnType<typeof createClaudianView>>[] = [];
+const openedViews: Awaited<ReturnType<typeof createMandaturaView>>[] = [];
 
 async function createView(options: {
   width?: number;
@@ -64,7 +64,7 @@ async function createView(options: {
     triggerResize(contentEl, { contentRect, borderBoxSize: [], contentBoxSize: [], devicePixelContentBoxSize: [] });
   };
   contentEl.getBoundingClientRect = () => new DOMRect(0, 0, options.width ?? 400, 0);
-  const view = await createClaudianView({ host: plugin, contentEl });
+  const view = await createMandaturaView({ host: plugin, contentEl });
   view.load();
   openedViews.push(view);
   const saved: unknown[] = [];
@@ -96,7 +96,7 @@ afterEach(async () => {
   setLocale('en');
 });
 
-describe('ClaudianView real tab lifecycle', () => {
+describe('MandaturaView real tab lifecycle', () => {
   it('waits for Obsidian state delivery, then restores only the selected legacy identity and publishes one composer', async () => {
     const { view, manager, contentEl } = await createView();
     expect(manager.getTabCount()).toBe(0);
@@ -121,7 +121,7 @@ describe('ClaudianView real tab lifecycle', () => {
   });
 });
 
-describe('ClaudianView provider and presentation wiring', () => {
+describe('MandaturaView provider and presentation wiring', () => {
 
   it('hides and restores history without replacing the active composer when a pane resizes', async () => {
     const style = document.head.createEl('style', {
@@ -144,13 +144,13 @@ describe('ClaudianView provider and presentation wiring', () => {
     await manager.viewerSlot.show('one');
     const tab = manager.getActiveTab()!;
     const composer = tab.dom.inputComposerEl;
-    const history = contentEl.querySelector<HTMLElement>('.claudian-session-sidebar')!;
-    expect(history?.querySelector('.claudian-session-surface')).not.toBeNull();
-    expect(contentEl.classList.contains('claudian-session-sidebar-left')).toBe(false);
-    expect(contentEl.querySelector('.claudian-active-input-slot')?.contains(composer)).toBe(true);
+    const history = contentEl.querySelector<HTMLElement>('.mandatura-session-sidebar')!;
+    expect(history?.querySelector('.mandatura-session-surface')).not.toBeNull();
+    expect(contentEl.classList.contains('mandatura-session-sidebar-left')).toBe(false);
+    expect(contentEl.querySelector('.mandatura-active-input-slot')?.contains(composer)).toBe(true);
 
     tab.dom.inputEl.value = 'Unsent draft';
-    const chat = contentEl.querySelector<HTMLElement>('.claudian-chat-panel')!;
+    const chat = contentEl.querySelector<HTMLElement>('.mandatura-chat-panel')!;
     tab.dom.messagesEl.scrollTop = 120;
     const historyToggle = within(contentEl).getByRole('button', { name: 'Conversation history' });
     expect(historyToggle.getAttribute('aria-controls')).toBe(history.id);
@@ -198,7 +198,7 @@ describe('ClaudianView provider and presentation wiring', () => {
     expect(getComputedStyle(history).display).toBe('none');
     expect(chat.hasAttribute('inert')).toBe(false);
     expect(view.getActiveTab()).toBe(tab);
-    expect(contentEl.querySelector('.claudian-active-input-slot')?.contains(composer)).toBe(true);
+    expect(contentEl.querySelector('.mandatura-active-input-slot')?.contains(composer)).toBe(true);
     expect(tab.dom.inputEl.value).toBe('Unsent draft');
     expect(tab.dom.messagesEl.scrollTop).toBe(120);
 
@@ -292,7 +292,7 @@ describe('ClaudianView provider and presentation wiring', () => {
       path === bear.path ? bear : lookup(path)
     ));
     resize(width);
-    const history = contentEl.querySelector<HTMLElement>('.claudian-session-sidebar')!;
+    const history = contentEl.querySelector<HTMLElement>('.mandatura-session-sidebar')!;
     if (history.hidden) {
       fireEvent.click(within(contentEl).getByRole('button', { name: 'Conversation history' }));
     }
@@ -303,7 +303,7 @@ describe('ClaudianView provider and presentation wiring', () => {
       const draft = manager.getActiveTab()!;
       expect(draft).not.toBe(previous);
       expect(draft.conversationId).toBeNull();
-      const chat = contentEl.querySelector<HTMLElement>('.claudian-chat-panel')!;
+      const chat = contentEl.querySelector<HTMLElement>('.mandatura-chat-panel')!;
       expect(within(chat).getByRole('button', { name: 'Bear' })).toBeTruthy();
       expect(history.hidden).toBe(width === 400);
       expect(document.activeElement).toBe(within(draft.dom.inputEl).getByRole('textbox', { name: 'Message' }));
@@ -317,7 +317,7 @@ describe('ClaudianView provider and presentation wiring', () => {
     tab.dom.inputEl.value = 'Keep this draft';
     const toggle = within(tab.dom.infoRowEl).getByRole('button', { name: 'Conversation history' });
     if (width === 400) fireEvent.click(toggle);
-    const history = contentEl.querySelector<HTMLElement>('.claudian-session-sidebar')!;
+    const history = contentEl.querySelector<HTMLElement>('.mandatura-session-sidebar')!;
     const search = within(history).getByRole('searchbox');
     fireEvent.input(search, { target: { value: 'two' } });
 
@@ -374,8 +374,8 @@ describe('ClaudianView provider and presentation wiring', () => {
   });
 });
 
-describe('ClaudianView composer and scoped keys', () => {
-  function scoped(view: Awaited<ReturnType<typeof createClaudianView>>, key: string | null, event: Partial<KeyboardEvent> = {}) {
+describe('MandaturaView composer and scoped keys', () => {
+  function scoped(view: Awaited<ReturnType<typeof createMandaturaView>>, key: string | null, event: Partial<KeyboardEvent> = {}) {
     assert(view.scope instanceof HostScope);
     const handler = view.scope.handlers.find(handler => handler.key === key);
     assert(handler);
@@ -431,7 +431,7 @@ describe('ClaudianView composer and scoped keys', () => {
     if (width === 400) {
       fireEvent.click(within(tab.dom.infoRowEl).getByRole('button', { name: 'Conversation history' }));
     }
-    const history = contentEl.querySelector<HTMLElement>('.claudian-session-sidebar')!;
+    const history = contentEl.querySelector<HTMLElement>('.mandatura-session-sidebar')!;
     expect(history.hidden).toBe(false);
     const cancel = vi.spyOn(tab.session.turns, 'cancel');
     const release = holdResponse(tab.session.runtime.turns);
@@ -459,7 +459,7 @@ describe('ClaudianView composer and scoped keys', () => {
     const { view, manager, contentEl } = await openView({ width: 640 });
     const tab = manager.getActiveTab()!;
     const release = holdResponse(tab.session.runtime.turns);
-    const search = contentEl.querySelector<HTMLInputElement>('.claudian-session-sidebar .claudian-session-search-input')!;
+    const search = contentEl.querySelector<HTMLInputElement>('.mandatura-session-sidebar .mandatura-session-search-input')!;
     fireEvent.input(search, { target: { value: 'two' } });
     fireEvent.compositionStart(search);
     expect(scoped(view, 'Escape')).toBeUndefined();

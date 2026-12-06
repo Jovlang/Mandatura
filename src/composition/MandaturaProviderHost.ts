@@ -25,17 +25,17 @@ import type {
   ProviderId,
   ProviderSessionArchive,
 } from '@/core/providers/types';
-import type { ClaudianSettings } from '@/core/types';
+import type { MandaturaSettings } from '@/core/types';
 import type { EnvironmentScope } from '@/core/types/settings';
 import { getVaultPath } from '@/utils/path';
 
-export interface ClaudianProviderHostDeps {
+export interface MandaturaProviderHostDeps {
   readonly app: App;
   readonly manifest?: { version?: string };
   readonly executionLifecycleRegistry: ProviderExecutionLifecycleRegistry;
   readonly storage: ProviderHostStorage;
   readonly settings: Pick<
-    SettingsCoordinator<ClaudianSettings>,
+    SettingsCoordinator<MandaturaSettings>,
     'getCommittedSettings' | 'mutate' | 'mutateConditionally'
   >;
   readonly environment: Pick<
@@ -53,14 +53,14 @@ export interface ClaudianProviderHostDeps {
  * Provider-facing capabilities assembled from application domains. Providers see
  * only this narrow host, never plugin lifecycle, views, or conversation ownership.
  */
-export class ClaudianProviderHost implements ProviderHost {
+export class MandaturaProviderHost implements ProviderHost {
   readonly app: App;
   readonly manifest?: { version?: string };
   readonly executionLifecycleRegistry: ProviderExecutionLifecycleRegistry;
   readonly storage: ProviderHostStorage;
   readonly #runtimeHosts = new Map<ProviderId, ProviderRuntimeHost>();
 
-  constructor(private readonly deps: ClaudianProviderHostDeps) {
+  constructor(private readonly deps: MandaturaProviderHostDeps) {
     this.app = deps.app;
     this.manifest = deps.manifest;
     this.executionLifecycleRegistry = deps.executionLifecycleRegistry;
@@ -71,18 +71,18 @@ export class ClaudianProviderHost implements ProviderHost {
     return getVaultPath(this.app);
   }
 
-  get settings(): Readonly<ClaudianSettings> {
+  get settings(): Readonly<MandaturaSettings> {
     return this.deps.settings.getCommittedSettings();
   }
 
   mutateSettings(
-    mutation: (settings: ClaudianSettings) => void | Promise<void>,
+    mutation: (settings: MandaturaSettings) => void | Promise<void>,
   ): Promise<void> {
     return this.deps.settings.mutate(mutation);
   }
 
   mutateSettingsConditionally(
-    mutation: (settings: ClaudianSettings) => boolean | Promise<boolean>,
+    mutation: (settings: MandaturaSettings) => boolean | Promise<boolean>,
   ): Promise<void> {
     return this.deps.settings.mutateConditionally(mutation);
   }
@@ -105,7 +105,7 @@ export class ClaudianProviderHost implements ProviderHost {
 
   applyProviderRuntimeSettings(
     providerIds: ProviderId[],
-    mutation: (settings: ClaudianSettings) => void | Promise<void>,
+    mutation: (settings: MandaturaSettings) => void | Promise<void>,
     onApplied?: () => void | Promise<void>,
   ): Promise<void> {
     return this.deps.environment.applyProviderRuntimeSettings(providerIds, mutation, onApplied);

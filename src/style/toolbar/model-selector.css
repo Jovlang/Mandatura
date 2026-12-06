@@ -2,7 +2,7 @@
  * Input toolbar: one row of native chip buttons whose menus open on click.
  * Shared chip and menu styles live here; each control's file adds its own modifiers.
  */
-.claudian-input-toolbar {
+.mandatura-input-toolbar {
   display: flex;
   flex-shrink: 0;
   flex-wrap: nowrap;
@@ -12,7 +12,7 @@
   padding: 4px 6px 6px;
 }
 
-.claudian-input-toolbar > button.claudian-input-toolbar-submit {
+.mandatura-input-toolbar > button.mandatura-input-toolbar-submit {
   display: grid;
   place-items: center;
   flex: 0 0 auto;
@@ -22,20 +22,20 @@
   border-radius: 50%;
 }
 
-.claudian-input-toolbar > button.claudian-input-toolbar-submit:focus-visible {
+.mandatura-input-toolbar > button.mandatura-input-toolbar-submit:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 1px;
 }
 
 /* Narrow composers keep the model name and drop reasoning and fast-mode details (input box container). */
 @container (max-width: 300px) {
-  .claudian-toolbar-chip .claudian-toolbar-chip-secondary {
+  .mandatura-toolbar-chip .mandatura-toolbar-chip-secondary {
     display: none;
   }
 }
 
 /* Each menu is placed and sized against its own button. */
-.claudian-toolbar-chip-anchor {
+.mandatura-toolbar-chip-anchor {
   position: relative;
   display: flex;
   flex: 0 0 auto;
@@ -43,12 +43,12 @@
 }
 
 /* Only the model chip gives up width; its name truncates first. */
-.claudian-toolbar-chip-anchor--model {
+.mandatura-toolbar-chip-anchor--model {
   flex: 0 1 auto;
 }
 
-.claudian-input-toolbar button.claudian-toolbar-chip,
-.claudian-input-toolbar button.claudian-toolbar-chip:is(:hover, :focus, :focus-visible, :active) {
+.mandatura-input-toolbar button.mandatura-toolbar-chip,
+.mandatura-input-toolbar button.mandatura-toolbar-chip:is(:hover, :focus, :focus-visible, :active) {
   /* The button already shows its value, so Obsidian's aria-label hover tooltip would only repeat it. */
   --no-tooltip: true;
 
@@ -65,23 +65,23 @@
   background: transparent;
   box-shadow: none;
   color: var(--text-muted);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   font-weight: normal;
   white-space: nowrap;
   cursor: pointer;
 }
 
 /* Chips brighten their text on hover, focus and while open; they take no fill. */
-.claudian-input-toolbar button.claudian-toolbar-chip:is(:hover, :focus-visible, [aria-expanded='true']) {
+.mandatura-input-toolbar button.mandatura-toolbar-chip:is(:hover, :focus-visible, [aria-expanded='true']) {
   color: var(--text-normal);
 }
 
-.claudian-input-toolbar button.claudian-toolbar-chip:focus-visible {
+.mandatura-input-toolbar button.mandatura-toolbar-chip:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 1px;
 }
 
-.claudian-toolbar-chip-primary {
+.mandatura-toolbar-chip-primary {
   min-width: 0;
   overflow: hidden;
   color: var(--text-normal);
@@ -89,34 +89,34 @@
   text-overflow: ellipsis;
 }
 
-.claudian-toolbar-chip-secondary {
+.mandatura-toolbar-chip-secondary {
   flex: 0 0 auto;
 }
 
-.claudian-toolbar-chip-icon,
-.claudian-toolbar-chip-chevron {
+.mandatura-toolbar-chip-icon,
+.mandatura-toolbar-chip-chevron {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
 }
 
-.claudian-toolbar-chip-icon:empty {
+.mandatura-toolbar-chip-icon:empty {
   display: none;
 }
 
-.claudian-toolbar-chip-icon svg {
+.mandatura-toolbar-chip-icon svg {
   width: 12px;
   height: 12px;
 }
 
-.claudian-toolbar-chip-chevron svg {
+.mandatura-toolbar-chip-chevron svg {
   width: 12px;
   height: 12px;
   opacity: 0.6;
 }
 
 /* The chevron points up while its menu is open above the button. */
-.claudian-toolbar-chip[aria-expanded='true']:not([data-menu-placement='below']) .claudian-toolbar-chip-chevron {
+.mandatura-toolbar-chip[aria-expanded='true']:not([data-menu-placement='below']) .mandatura-toolbar-chip-chevron {
   transform: rotate(180deg);
 }
 
@@ -124,7 +124,7 @@
  * Menu surface, opening above its button from the button's start edge. It fits its longest
  * row: never narrower than the button, never wider than the input box.
  */
-.claudian-toolbar-popover {
+.mandatura-toolbar-popover {
   /* The surface's own aria-label would otherwise pop up as a tooltip over every control inside it. */
   --no-tooltip: true;
 
@@ -152,45 +152,45 @@
 
 
 /* Floating menus choose the side with room and stay within the viewport's vertical edges. */
-.claudian-toolbar-popover.claudian-toolbar-popover--floating {
+.mandatura-toolbar-popover.mandatura-toolbar-popover--floating {
   position: fixed;
-  top: var(--claudian-toolbar-popover-top, auto);
-  bottom: var(--claudian-toolbar-popover-bottom);
-  max-height: min(var(--claudian-toolbar-popover-max-height, 420px), 60vh);
+  top: var(--mandatura-toolbar-popover-top, auto);
+  bottom: var(--mandatura-toolbar-popover-bottom);
+  max-height: min(var(--mandatura-toolbar-popover-max-height, 420px), 60vh);
   inset-inline-start: auto;
-  right: var(--claudian-toolbar-popover-right);
-  min-width: var(--claudian-toolbar-popover-min-width);
+  right: var(--mandatura-toolbar-popover-right);
+  min-width: var(--mandatura-toolbar-popover-min-width);
   max-width: 280px;
 }
 
-.claudian-toolbar-popover[hidden] {
+.mandatura-toolbar-popover[hidden] {
   display: none;
 }
 
-.claudian-toolbar-popover-section + .claudian-toolbar-popover-section,
-.claudian-toolbar-popover-group + .claudian-toolbar-popover-group {
+.mandatura-toolbar-popover-section + .mandatura-toolbar-popover-section,
+.mandatura-toolbar-popover-group + .mandatura-toolbar-popover-group {
   margin-top: 4px;
   padding-top: 4px;
   border-top: 1px solid var(--background-modifier-border);
 }
 
-.claudian-toolbar-popover-heading {
+.mandatura-toolbar-popover-heading {
   padding: 6px 8px 3px;
   color: var(--text-faint);
-  font-size: calc(10 * var(--claudian-font-px));
+  font-size: calc(10 * var(--mandatura-font-px));
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
-.claudian-toolbar-popover-empty {
+.mandatura-toolbar-popover-empty {
   padding: 6px 8px;
   color: var(--text-muted);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
 }
 
-.claudian-toolbar-popover button.claudian-toolbar-popover-option,
-.claudian-toolbar-popover button.claudian-toolbar-popover-option:is(:hover, :focus, :focus-visible, :active) {
+.mandatura-toolbar-popover button.mandatura-toolbar-popover-option,
+.mandatura-toolbar-popover button.mandatura-toolbar-popover-option:is(:hover, :focus, :focus-visible, :active) {
   appearance: none;
   display: flex;
   align-items: center;
@@ -204,29 +204,29 @@
   background: transparent;
   box-shadow: none;
   color: var(--text-normal);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   font-weight: normal;
   text-align: start;
   cursor: pointer;
 }
 
-.claudian-toolbar-popover button.claudian-toolbar-popover-option:is(:hover, :focus-visible) {
+.mandatura-toolbar-popover button.mandatura-toolbar-popover-option:is(:hover, :focus-visible) {
   background: var(--background-modifier-hover);
 }
 
 /* Every provider icon carries that provider's logo colour; names stay normal text. */
-.claudian-toolbar-chip .claudian-model-provider-icon,
-.claudian-model-provider-tab .claudian-model-provider-icon {
-  color: var(--claudian-provider-logo);
+.mandatura-toolbar-chip .mandatura-model-provider-icon,
+.mandatura-model-provider-tab .mandatura-model-provider-icon {
+  color: var(--mandatura-provider-logo);
 }
 
 /* Hover and focus share a fill, so keyboard focus also needs an outline. */
-.claudian-toolbar-popover button.claudian-toolbar-popover-option:focus-visible {
+.mandatura-toolbar-popover button.mandatura-toolbar-popover-option:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: -2px;
 }
 
-.claudian-toolbar-popover-option-label {
+.mandatura-toolbar-popover-option-label {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -234,7 +234,7 @@
   white-space: nowrap;
 }
 
-.claudian-toolbar-popover-option-copy {
+.mandatura-toolbar-popover-option-copy {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -242,31 +242,31 @@
   min-width: 0;
 }
 
-.claudian-toolbar-popover-option-detail {
+.mandatura-toolbar-popover-option-detail {
   color: var(--text-muted);
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--mandatura-font-px));
   line-height: 1.3;
 }
 
-.claudian-toolbar-popover-option-icon,
-.claudian-toolbar-popover-option-check {
+.mandatura-toolbar-popover-option-icon,
+.mandatura-toolbar-popover-option-check {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
 }
 
-.claudian-toolbar-popover-option-icon svg,
-.claudian-toolbar-popover-option-check svg {
+.mandatura-toolbar-popover-option-icon svg,
+.mandatura-toolbar-popover-option-check svg {
   width: 13px;
   height: 13px;
 }
 
 /* Only the tick marks the current choice; the row keeps a plain surface. */
-.claudian-toolbar-popover-option-check {
-  color: var(--claudian-selection-check);
+.mandatura-toolbar-popover-option-check {
+  color: var(--mandatura-selection-check);
 }
 
-.claudian-model-provider-icon {
+.mandatura-model-provider-icon {
   flex-shrink: 0;
 }
 
@@ -276,17 +276,17 @@
  * the height fits the model heading and four models with a one-line description, and longer
  * lists scroll. Fixed line heights keep that sum exact under any theme.
  */
-.claudian-toolbar-popover.claudian-model-popover {
-  --claudian-model-provider-tab-size: 28px;
-  --claudian-model-provider-tab-min-size: 20px;
-  --claudian-model-provider-gap: 2px;
-  --claudian-model-heading-height: calc(4px + 13px + 6px);
-  --claudian-model-row-height: calc(4px + 16px + 1px + 14px + 4px);
+.mandatura-toolbar-popover.mandatura-model-popover {
+  --mandatura-model-provider-tab-size: 28px;
+  --mandatura-model-provider-tab-min-size: 20px;
+  --mandatura-model-provider-gap: 2px;
+  --mandatura-model-heading-height: calc(4px + 13px + 6px);
+  --mandatura-model-row-height: calc(4px + 16px + 1px + 14px + 4px);
 
   flex-direction: row;
   align-items: stretch;
   height: min(
-    calc(var(--claudian-model-heading-height) + 4 * var(--claudian-model-row-height) + 2px + 12px + 2px),
+    calc(var(--mandatura-model-heading-height) + 4 * var(--mandatura-model-row-height) + 2px + 12px + 2px),
     60vh
   );
   max-width: calc(100cqi - 12px);
@@ -295,11 +295,11 @@
   border-radius: 12px;
 }
 
-.claudian-toolbar-popover.claudian-model-popover.claudian-toolbar-popover--floating {
+.mandatura-toolbar-popover.mandatura-model-popover.mandatura-toolbar-popover--floating {
   max-width: min(560px, calc(100vw - 24px));
 }
 
-.claudian-model-column {
+.mandatura-model-column {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -308,14 +308,14 @@
   padding: 0 6px 2px;
 }
 
-.claudian-model-column .claudian-toolbar-popover-heading {
+.mandatura-model-column .mandatura-toolbar-popover-heading {
   padding-top: 4px;
   padding-bottom: 6px;
-  line-height: calc(13 * var(--claudian-font-px));
+  line-height: calc(13 * var(--mandatura-font-px));
 }
 
 /* Upstream groups in the model list are set apart by their headings alone, with no divider. */
-.claudian-model-list > .claudian-toolbar-popover-group + .claudian-toolbar-popover-group {
+.mandatura-model-list > .mandatura-toolbar-popover-group + .mandatura-toolbar-popover-group {
   margin-top: 4px;
   padding-top: 0;
   border-top: 0;
@@ -325,28 +325,28 @@
  * A sub-heading sits close to the models under it, compact enough that three groups holding four
  * undescribed models fit the popover's fixed height.
  */
-.claudian-model-list .claudian-model-group {
+.mandatura-model-list .mandatura-model-group {
   padding-top: 1px;
   padding-bottom: 0;
 }
 
-.claudian-model-providers {
+.mandatura-model-providers {
   flex: 0 0 auto;
   align-items: center;
   justify-content: flex-start;
-  gap: var(--claudian-model-provider-gap);
+  gap: var(--mandatura-model-provider-gap);
 
   /* Icons stack from the top of the column. */
   padding: 0 8px 2px;
   border-inline-end: 1px solid var(--background-modifier-border);
 }
 
-.claudian-model-options {
+.mandatura-model-options {
   flex: 0 1 220px;
   width: 220px;
 }
 
-.claudian-model-parts {
+.mandatura-model-parts {
   flex: 0 0 116px;
   width: 116px;
   transition: opacity 0.15s ease;
@@ -354,33 +354,33 @@
 }
 
 /* While another provider is browsed, the current model's settings fade and cannot be changed. */
-.claudian-model-parts--inert {
+.mandatura-model-parts--inert {
   opacity: 0.45;
 }
 
 /* The columns' own sections stack without the menu's separators. */
-.claudian-model-parts > .claudian-toolbar-popover-section + .claudian-toolbar-popover-section {
+.mandatura-model-parts > .mandatura-toolbar-popover-section + .mandatura-toolbar-popover-section {
   margin-top: 0;
   border-top: 0;
 }
 
-.claudian-toolbar-popover button.claudian-toolbar-popover-option {
+.mandatura-toolbar-popover button.mandatura-toolbar-popover-option {
   border-radius: 7px;
 }
 
-.claudian-model-option .claudian-toolbar-popover-option-label {
+.mandatura-model-option .mandatura-toolbar-popover-option-label {
   font-weight: 500;
-  line-height: calc(16 * var(--claudian-font-px));
+  line-height: calc(16 * var(--mandatura-font-px));
 }
 
 /* A description wraps to two lines at most; its full text stays in the row's tooltip. */
-.claudian-model-option .claudian-toolbar-popover-option-detail {
+.mandatura-model-option .mandatura-toolbar-popover-option-detail {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
-  line-height: calc(14 * var(--claudian-font-px));
+  line-height: calc(14 * var(--mandatura-font-px));
 }
 
 /*
@@ -388,36 +388,36 @@
  * Tabs shrink from their full size so every provider fits the popover's fixed height; only a list too long even at
  * the minimum scrolls.
  */
-.claudian-toolbar-popover button.claudian-model-provider-tab,
-.claudian-toolbar-popover button.claudian-model-provider-tab:is(:hover, :focus, :focus-visible, :active) {
+.mandatura-toolbar-popover button.mandatura-model-provider-tab,
+.mandatura-toolbar-popover button.mandatura-model-provider-tab:is(:hover, :focus, :focus-visible, :active) {
   position: relative;
   justify-content: center;
-  flex: 0 1 var(--claudian-model-provider-tab-size);
+  flex: 0 1 var(--mandatura-model-provider-tab-size);
   width: auto;
   height: auto;
-  min-height: var(--claudian-model-provider-tab-min-size);
+  min-height: var(--mandatura-model-provider-tab-min-size);
   margin: 0;
   padding: 0;
   background: transparent;
   opacity: 0.5;
 }
 
-.claudian-toolbar-popover button.claudian-model-provider-tab:is(:hover, :focus-visible, [aria-selected='true']) {
+.mandatura-toolbar-popover button.mandatura-model-provider-tab:is(:hover, :focus-visible, [aria-selected='true']) {
   opacity: 1;
 }
 
-.claudian-model-provider-tile {
+.mandatura-model-provider-tile {
   display: grid;
   place-items: center;
-  color: var(--claudian-provider-logo);
+  color: var(--mandatura-provider-logo);
 }
 
-.claudian-model-provider-tile svg {
+.mandatura-model-provider-tile svg {
   width: 13px;
   height: 13px;
 }
 
-.claudian-model-provider-tab[aria-selected='true']::before {
+.mandatura-model-provider-tab[aria-selected='true']::before {
   content: '';
   position: absolute;
   inset-inline-start: -8px;
@@ -425,5 +425,5 @@
   bottom: 4px;
   width: 2.5px;
   border-radius: 2px;
-  background: var(--claudian-provider-logo);
+  background: var(--mandatura-provider-logo);
 }

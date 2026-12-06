@@ -269,31 +269,31 @@ export class SessionInteractions {
   #syncSuppression(): void {
     const el = this.deps.getSuppressedEl?.();
     if (!el) return;
-    if (this.active && [...this.pending.values()].some(entry => entry.inline !== null)) el.addClass('claudian-hidden');
-    else el.removeClass('claudian-hidden');
+    if (this.active && [...this.pending.values()].some(entry => entry.inline !== null)) el.addClass('mandatura-hidden');
+    else el.removeClass('mandatura-hidden');
   }
 }
 
 function createApprovalHeader(parentEl: HTMLElement, request: ApprovalPromptRequest): HTMLElement {
   const { toolName } = request;
-  const headerEl = parentEl.createDiv({ cls: 'claudian-ask-approval-info' });
+  const headerEl = parentEl.createDiv({ cls: 'mandatura-ask-approval-info' });
   headerEl.remove();
 
-  const toolEl = headerEl.createDiv({ cls: 'claudian-ask-approval-tool' });
-  const iconEl = toolEl.createSpan({ cls: 'claudian-ask-approval-icon' });
+  const toolEl = headerEl.createDiv({ cls: 'mandatura-ask-approval-tool' });
+  const iconEl = toolEl.createSpan({ cls: 'mandatura-ask-approval-icon' });
   iconEl.setAttribute('aria-hidden', 'true');
   setToolIcon(iconEl, toolName);
-  toolEl.createSpan({ cls: 'claudian-ask-approval-tool-name', text: toolName });
+  toolEl.createSpan({ cls: 'mandatura-ask-approval-tool-name', text: toolName });
 
   if (request.decisionReason) {
-    headerEl.createDiv({ cls: 'claudian-ask-approval-reason', text: request.decisionReason });
+    headerEl.createDiv({ cls: 'mandatura-ask-approval-reason', text: request.decisionReason });
   }
   if (request.blockedPath) {
-    headerEl.createDiv({ cls: 'claudian-ask-approval-blocked-path', text: request.blockedPath });
+    headerEl.createDiv({ cls: 'mandatura-ask-approval-blocked-path', text: request.blockedPath });
   }
 
   const descriptionEl = headerEl.createDiv({
-    cls: 'claudian-ask-approval-desc',
+    cls: 'mandatura-ask-approval-desc',
     text: request.description,
   });
   descriptionEl.setAttribute('aria-label', t('chat.approval.details', { tool: toolName }));

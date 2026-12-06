@@ -6,7 +6,7 @@ let nextNameId = 0;
 export class AccessibleSetting extends Setting {
   private nameControl(control: HTMLElement): void {
     if (control.hasAttribute('aria-label') || control.hasAttribute('aria-labelledby')) return;
-    this.nameEl.id ||= `claudian-setting-name-${++nextNameId}`;
+    this.nameEl.id ||= `mandatura-setting-name-${++nextNameId}`;
     control.setAttribute('aria-labelledby', this.nameEl.id);
   }
 
@@ -69,7 +69,7 @@ function exposeToggleState(control: ToggleComponent): HTMLInputElement {
   // host's Enter/Space handler still receives the bubbling keyboard events.
   toggleEl.tabIndex = -1;
   input.tabIndex = 0;
-  toggleEl.classList.add('claudian-setting-toggle');
+  toggleEl.classList.add('mandatura-setting-toggle');
   const syncValue = (): void => {
     input.checked = control.getValue();
     input.setAttribute('aria-checked', String(control.getValue()));

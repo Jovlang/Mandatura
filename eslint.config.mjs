@@ -95,7 +95,7 @@ const CHAT_LAYERS = [
   ['renderers', ['rendering', 'interactions', 'navigation']],
   ['presentation', ['state', 'composer', 'linked-content', 'zen']],
   ['session', ['execution', 'turns', 'conversation', 'side-chat', 'input', 'sessions', 'session-messaging']],
-  ['shell', ['projects', 'tabs', 'session-manager', 'workspace', 'view', 'ClaudianView']],
+  ['shell', ['projects', 'tabs', 'session-manager', 'workspace', 'view', 'MandaturaView']],
 ];
 const CHAT_HUBS = new Set(['ChatFeatureHost', 'ChatSettings']);
 const CHAT_ROOT = 'src/features/chat/';
@@ -279,8 +279,8 @@ const strictObsidianRules = {
   'obsidianmd/ui/sentence-case': [
     obsidianRuleSeverity,
     {
-      ignoreWords: ['Claudian', 'Codex', 'Grok', 'OpenCode', 'Pi', 'WSL'],
-      brands: [...DEFAULT_BRANDS, 'Claude Code', 'Claudian', 'Codex', 'Grok Build', 'OpenCode', 'Pi'],
+      ignoreWords: ['Mandatura', 'Codex', 'Grok', 'OpenCode', 'Pi', 'WSL'],
+      brands: [...DEFAULT_BRANDS, 'Claude Code', 'Mandatura', 'Codex', 'Grok Build', 'OpenCode', 'Pi'],
       acronyms: [...DEFAULT_ACRONYMS, 'TOML', 'WSL'],
       ignoreRegex: ['\\.(?:claude|codex|opencode)/'],
       enforceCamelCaseLower: true,

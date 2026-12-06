@@ -120,14 +120,14 @@ const ROW_ACTION_ICONS: Readonly<Record<SessionRowActionKind, string>> = {
 
 /** Row button classes for the kinds that render inline. */
 const INLINE_BUTTON_CLASSES: Readonly<Partial<Record<SessionRowActionKind, string>>> = {
-  'open-in-new-tab': 'claudian-open-new-tab-btn',
-  'assign-device': 'claudian-assign-device-btn',
-  pin: 'claudian-pin-btn',
-  unpin: 'claudian-pin-btn',
+  'open-in-new-tab': 'mandatura-open-new-tab-btn',
+  'assign-device': 'mandatura-assign-device-btn',
+  pin: 'mandatura-pin-btn',
+  unpin: 'mandatura-pin-btn',
   rename: '',
-  archive: 'claudian-archive-btn',
-  restore: 'claudian-restore-btn',
-  delete: 'claudian-delete-btn',
+  archive: 'mandatura-archive-btn',
+  restore: 'mandatura-restore-btn',
+  delete: 'mandatura-delete-btn',
 };
 
 type SynchronousRowActionKind = 'rename' | 'mark-unread' | 'mark-read';
@@ -269,7 +269,7 @@ export class SessionActions {
       const cls = INLINE_BUTTON_CLASSES[rowAction.kind];
       if (cls === undefined) continue;
       const button = actionsEl.createEl('button', {
-        cls: ['claudian-action-btn', cls].filter(Boolean).join(' '),
+        cls: ['mandatura-action-btn', cls].filter(Boolean).join(' '),
         attr: { type: 'button' },
       });
       setIcon(button, ROW_ACTION_ICONS[rowAction.kind]);

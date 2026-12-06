@@ -48,8 +48,8 @@ export class ModelSelector {
   ) {
     this.callbacks = callbacks;
     this.menu = new ToolbarMenu(parentEl, {
-      anchorCls: 'claudian-toolbar-chip-anchor--model claudian-model-selector',
-      buttonCls: 'claudian-model-btn',
+      anchorCls: 'mandatura-toolbar-chip-anchor--model mandatura-model-selector',
+      buttonCls: 'mandatura-model-btn',
       menuLabel: t('chat.modelPicker.options'),
       popupRole: 'dialog',
       closeOnSelect: false,
@@ -62,17 +62,17 @@ export class ModelSelector {
         for (const refresh of this.partRefreshers) refresh();
       },
     });
-    this.menu.menuEl.addClass('claudian-model-popover');
-    this.iconSlotEl = this.menu.createChipPart('claudian-toolbar-chip-icon');
-    this.labelEl = this.menu.createChipPart('claudian-toolbar-chip-primary claudian-model-label');
+    this.menu.menuEl.addClass('mandatura-model-popover');
+    this.iconSlotEl = this.menu.createChipPart('mandatura-toolbar-chip-icon');
+    this.labelEl = this.menu.createChipPart('mandatura-toolbar-chip-primary mandatura-model-label');
     this.providersEl = this.menu.menuEl.createDiv({
-      cls: 'claudian-model-column claudian-model-providers',
+      cls: 'mandatura-model-column mandatura-model-providers',
       attr: { role: 'tablist', 'aria-label': t('chat.modelPicker.provider'), 'aria-orientation': 'vertical' },
     });
     this.optionsEl = this.menu.menuEl.createDiv({
-      cls: 'claudian-model-column claudian-model-options',
+      cls: 'mandatura-model-column mandatura-model-options',
     });
-    this.partsEl = this.menu.menuEl.createDiv({ cls: 'claudian-model-column claudian-model-parts claudian-hidden' });
+    this.partsEl = this.menu.menuEl.createDiv({ cls: 'mandatura-model-column mandatura-model-parts mandatura-hidden' });
     this.updateDisplay();
     this.renderOptions();
   }
@@ -81,15 +81,15 @@ export class ModelSelector {
   attachPart(key: string, chipCls: string, refresh: () => void): ModelMenuPart {
     this.partRefreshers.push(refresh);
     this.partDescriptions.set(key, null);
-    const sectionEl = this.partsEl.createDiv({ cls: 'claudian-toolbar-popover-section claudian-hidden' });
+    const sectionEl = this.partsEl.createDiv({ cls: 'mandatura-toolbar-popover-section mandatura-hidden' });
     return {
       chipEl: this.menu.createChipPart(chipCls),
       sectionEl,
       menu: this.menu,
       showSection: (visible) => {
-        sectionEl.toggleClass('claudian-hidden', !visible);
-        const anyVisible = Array.from(this.partsEl.children).some(el => !el.hasClass('claudian-hidden'));
-        this.partsEl.toggleClass('claudian-hidden', !anyVisible);
+        sectionEl.toggleClass('mandatura-hidden', !visible);
+        const anyVisible = Array.from(this.partsEl.children).some(el => !el.hasClass('mandatura-hidden'));
+        this.partsEl.toggleClass('mandatura-hidden', !anyVisible);
       },
       describe: (text) => {
         this.partDescriptions.set(key, text);
@@ -130,7 +130,7 @@ export class ModelSelector {
     this.iconSlotEl.empty();
     if (icon) {
       createProviderIconSvg(icon, {
-        className: 'claudian-model-provider-icon',
+        className: 'mandatura-model-provider-icon',
         height: 12,
         parent: this.iconSlotEl,
         width: 12,
@@ -163,10 +163,10 @@ export class ModelSelector {
 
     this.optionsEl.empty();
     const headingId = nextToolbarId('heading');
-    this.optionsEl.createDiv({ cls: 'claudian-toolbar-popover-heading', text: t('chat.modelPicker.model'), attr: { id: headingId } });
+    this.optionsEl.createDiv({ cls: 'mandatura-toolbar-popover-heading', text: t('chat.modelPicker.model'), attr: { id: headingId } });
     if (!models.length) {
       this.optionsEl.createDiv({
-        cls: 'claudian-toolbar-popover-empty',
+        cls: 'mandatura-toolbar-popover-empty',
         text: t('chat.modelPicker.empty'),
         attr: { role: 'status' },
       });
@@ -174,7 +174,7 @@ export class ModelSelector {
 
     const listEl = models.length
       ? this.optionsEl.createDiv({
-        cls: 'claudian-model-list',
+        cls: 'mandatura-model-list',
         attr: { id: this.listId, role: 'listbox', 'aria-labelledby': headingId },
       })
       : null;
@@ -187,11 +187,11 @@ export class ModelSelector {
       if (model.group && model.group !== lastGroup) {
         const groupHeadingId = nextToolbarId('heading');
         groupEl = listEl.createDiv({
-          cls: 'claudian-toolbar-popover-group',
+          cls: 'mandatura-toolbar-popover-group',
           attr: { role: 'group', 'aria-labelledby': groupHeadingId },
         });
         groupEl.createDiv({
-          cls: 'claudian-toolbar-popover-heading claudian-model-group',
+          cls: 'mandatura-toolbar-popover-heading mandatura-model-group',
           text: model.group,
           attr: { id: groupHeadingId },
         });
@@ -207,7 +207,7 @@ export class ModelSelector {
         tabbable: hasSelection ? selected : index === 0,
         label: model.label,
         detail: model.description,
-        cls: 'claudian-model-option',
+        cls: 'mandatura-model-option',
         title: model.description,
         showCheck: true,
         onSelect: () => {
@@ -219,7 +219,7 @@ export class ModelSelector {
         },
       });
       // The model's name is the option's name; its title already carries the description.
-      itemEl.querySelector('.claudian-toolbar-popover-option-detail')?.setAttribute('aria-hidden', 'true');
+      itemEl.querySelector('.mandatura-toolbar-popover-option-detail')?.setAttribute('aria-hidden', 'true');
     }
     this.menu.restoreFocus();
   }
@@ -231,7 +231,7 @@ export class ModelSelector {
   #setShowsCurrentModel(shows: boolean): void {
     if (shows) this.partsEl.removeAttribute('inert');
     else this.partsEl.setAttribute('inert', '');
-    this.partsEl.toggleClass('claudian-model-parts--inert', !shows);
+    this.partsEl.toggleClass('mandatura-model-parts--inert', !shows);
     if (shows === this.#showsCurrentModel) return;
     this.#showsCurrentModel = shows;
     for (const refresh of this.partRefreshers) refresh();
@@ -240,7 +240,7 @@ export class ModelSelector {
   /** One icon tab per provider, each named by its provider's display name. */
   #renderProviders(providers: ReadonlyMap<string, ProviderUIOption>): void {
     this.providersEl.empty();
-    this.providersEl.toggleClass('claudian-hidden', providers.size <= 1);
+    this.providersEl.toggleClass('mandatura-hidden', providers.size <= 1);
     if (providers.size <= 1) return;
     for (const [providerId, model] of providers) {
       const selected = providerId === this.#browsedProviderId;
@@ -251,7 +251,7 @@ export class ModelSelector {
         checked: selected,
         tabbable: selected,
         label: name,
-        cls: 'claudian-model-provider-tab',
+        cls: 'mandatura-model-provider-tab',
         title: name,
         onSelect: () => {
           if (this.#browsedProviderId === providerId) return;
@@ -264,11 +264,11 @@ export class ModelSelector {
       tabEl.setAttribute('aria-label', name);
       tabEl.setAttribute('aria-controls', this.listId);
       tabEl.dataset.provider = providerId;
-      const iconEl = tabEl.createSpan({ cls: 'claudian-model-provider-tile' });
+      const iconEl = tabEl.createSpan({ cls: 'mandatura-model-provider-tile' });
       const icon = model.providerIcon ?? this.callbacks.getUIConfig().getProviderIcon?.();
       if (icon) {
         createProviderIconSvg(icon, {
-          className: 'claudian-model-provider-icon',
+          className: 'mandatura-model-provider-icon',
           height: 13,
           parent: iconEl,
           width: 13,

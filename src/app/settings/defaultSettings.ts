@@ -1,17 +1,17 @@
 import { DEFAULT_REASONING_VALUE } from '../../core/providers/reasoning';
 import { DEFAULT_CHAT_PROVIDER_ID } from '../../core/providers/types';
-import type { ClaudianSettings, ProviderConfigMap } from '../../core/types/settings';
+import type { MandaturaSettings, ProviderConfigMap } from '../../core/types/settings';
 
 /**
  * Application defaults. Provider-owned defaults are assembled by the composition
  * root and injected, so app settings never import concrete providers.
  */
-export function createDefaultClaudianSettings(providerConfigs: ProviderConfigMap): ClaudianSettings {
-  return structuredClone({ ...DEFAULT_CLAUDIAN_SETTINGS, providerConfigs });
+export function createDefaultMandaturaSettings(providerConfigs: ProviderConfigMap): MandaturaSettings {
+  return structuredClone({ ...DEFAULT_MANDATURA_SETTINGS, providerConfigs });
 }
 
 /** Provider-neutral defaults; `providerConfigs` stays empty until providers inject theirs. */
-export const DEFAULT_CLAUDIAN_SETTINGS: ClaudianSettings = {
+export const DEFAULT_MANDATURA_SETTINGS: MandaturaSettings = {
   userName: '',
 
   permissionMode: 'normal',

@@ -1,4 +1,4 @@
-.claudian-tab-content-container {
+.mandatura-tab-content-container {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -6,7 +6,7 @@
   overflow: hidden;
 }
 
-.claudian-tab-content {
+.mandatura-tab-content {
   position: relative; /* For scroll-to-bottom button positioning */
   display: flex;
   flex-direction: column;

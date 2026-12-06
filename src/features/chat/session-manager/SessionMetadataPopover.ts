@@ -133,7 +133,7 @@ export class SessionMetadataPopover {
     this.popoverEl = hoverEl;
     this.target = item;
 
-    const popoverId = `claudian-session-metadata-${++this.sequence}`;
+    const popoverId = `mandatura-session-metadata-${++this.sequence}`;
     hoverEl.setAttribute('id', popoverId);
     descriptionTarget.setAttribute('aria-describedby', popoverId);
 
@@ -145,7 +145,7 @@ export class SessionMetadataPopover {
         contentIsNote: options.contentIsNote,
         language,
       });
-    view.linkedContent.parentElement!.classList.toggle('claudian-hidden', !hasLinkedContent);
+    view.linkedContent.parentElement!.classList.toggle('mandatura-hidden', !hasLinkedContent);
     view.linkedContent.textContent = hasLinkedContent ? getLinkedContentTitle(linkedContentPath) : '';
     view.linkedContent.title = hasLinkedContent ? linkedContentPath : '';
     view.provider.textContent = options.getModelLabel?.(conversation) ?? conversation.selectedModel ?? '';
@@ -153,7 +153,7 @@ export class SessionMetadataPopover {
     view.lastActive.textContent = formatSessionLastActive(conversation.lastActivityAt);
     const lineage = options.getLineage?.(conversation);
     const { parent } = view;
-    parent.row.classList.toggle('claudian-hidden', !lineage?.parent);
+    parent.row.classList.toggle('mandatura-hidden', !lineage?.parent);
     if (lineage?.parent) {
       const iconId = lineageIcon(lineage.parent.kind);
       if (parent.iconId !== iconId) {
@@ -166,7 +166,7 @@ export class SessionMetadataPopover {
     }
     const count = (kind: string): number => lineage?.children.filter(child => child.origin?.kind === kind).length ?? 0;
     const showCount = (value: HTMLElement, total: number, singular: string, plural: string): void => {
-      value.parentElement!.classList.toggle('claudian-hidden', total === 0);
+      value.parentElement!.classList.toggle('mandatura-hidden', total === 0);
       value.textContent = `${total} ${total === 1 ? singular : plural}`;
     };
     showCount(view.started, count('session-tool'), 'agent session', 'agent sessions');
@@ -177,15 +177,15 @@ export class SessionMetadataPopover {
     if (view.providerIconKey !== iconKey) {
       view.providerIcon?.remove();
       const row = view.provider.parentElement!;
-      row.classList.toggle('claudian-session-metadata-row--provider-no-icon', !icon);
+      row.classList.toggle('mandatura-session-metadata-row--provider-no-icon', !icon);
       view.providerIcon = icon ? createProviderIconSvg(icon, {
-        className: 'claudian-session-metadata-provider-icon', dataProvider: conversation.providerId,
+        className: 'mandatura-session-metadata-provider-icon', dataProvider: conversation.providerId,
         height: 14, width: 14, parent: row,
       }) : null;
       if (view.providerIcon) row.prepend(view.providerIcon);
       view.providerIconKey = iconKey;
     }
-    hoverEl.removeClass('claudian-hidden');
+    hoverEl.removeClass('mandatura-hidden');
     document.body.appendChild(hoverEl);
     this.#position(targetRect, hoverEl);
     const cancelClose = (): void => this.#cancelClose();
@@ -282,18 +282,18 @@ export class SessionMetadataPopover {
   ): HTMLElement {
     const row = parent.createDiv({
       cls: [
-        'claudian-session-metadata-row',
-        label ? '' : 'claudian-session-metadata-row--unlabeled',
+        'mandatura-session-metadata-row',
+        label ? '' : 'mandatura-session-metadata-row--unlabeled',
       ].filter(Boolean).join(' '),
     });
-    const iconEl = row.createSpan({ cls: 'claudian-session-metadata-icon' });
+    const iconEl = row.createSpan({ cls: 'mandatura-session-metadata-icon' });
     setIcon(iconEl, icon);
     if (label) {
-      row.createSpan({ cls: 'claudian-session-metadata-label', text: label });
+      row.createSpan({ cls: 'mandatura-session-metadata-label', text: label });
     }
     const valueEl = row.createSpan({
       cls: [
-        'claudian-session-metadata-value',
+        'mandatura-session-metadata-value',
         options.className ?? '',
       ].filter(Boolean).join(' '),
       text: value,
@@ -307,8 +307,8 @@ export class SessionMetadataPopover {
     const row = value.parentElement!;
     return {
       row,
-      icon: row.querySelector<HTMLElement>('.claudian-session-metadata-icon')!,
-      label: row.querySelector<HTMLElement>('.claudian-session-metadata-label')!,
+      icon: row.querySelector<HTMLElement>('.mandatura-session-metadata-icon')!,
+      label: row.querySelector<HTMLElement>('.mandatura-session-metadata-label')!,
       value,
       iconId: 'bot',
     };
@@ -316,13 +316,13 @@ export class SessionMetadataPopover {
 
   #getView(document: Document) {
     if (this.view?.el.ownerDocument === document) return this.view;
-    const el = document.body.createDiv({ cls: 'claudian-session-metadata-popover' });
+    const el = document.body.createDiv({ cls: 'mandatura-session-metadata-popover' });
     el.setAttribute('role', 'tooltip');
     const linkedContent = this.#renderRow(el, 'file-text', null, '', {
-      className: 'claudian-session-metadata-value--content',
+      className: 'mandatura-session-metadata-value--content',
     });
-    const providerRow = el.createDiv({ cls: 'claudian-session-metadata-row claudian-session-metadata-row--provider' });
-    const provider = providerRow.createSpan({ cls: 'claudian-session-metadata-value claudian-session-metadata-value--provider' });
+    const providerRow = el.createDiv({ cls: 'mandatura-session-metadata-row mandatura-session-metadata-row--provider' });
+    const provider = providerRow.createSpan({ cls: 'mandatura-session-metadata-value mandatura-session-metadata-value--provider' });
     this.view = {
       el, linkedContent, provider,
       created: this.#renderRow(el, 'calendar-days', 'Created', ''),
@@ -342,7 +342,7 @@ export class SessionMetadataPopover {
     this.cleanup = null;
     this.popoverEl = null;
     this.target = null;
-    popover?.addClass('claudian-hidden');
+    popover?.addClass('mandatura-hidden');
     popover?.remove();
   }
 }

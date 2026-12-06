@@ -1,9 +1,9 @@
 import '@test/helpers/registeredCodex';
 
-import { DEFAULT_CLAUDIAN_SETTINGS } from '@test/helpers/defaultSettings';
+import { DEFAULT_MANDATURA_SETTINGS } from '@test/helpers/defaultSettings';
 import { modelCatalogCases as cases } from '@test/helpers/providerModelCatalogs';
 
-import { ClaudianSettingsStorage } from '@/app/settings/ClaudianSettingsStorage';
+import { MandaturaSettingsStorage } from '@/app/settings/MandaturaSettingsStorage';
 import { SettingsCoordinator } from '@/app/settings/SettingsCoordinator';
 import { ProviderRegistry } from '@/core/providers/ProviderRegistry';
 import type { VaultFileAdapter } from '@/core/storage/VaultFileAdapter';
@@ -12,7 +12,7 @@ import { getCodexProviderSettings } from '@/providers/codex/settings';
 
 
 it.each(cases)('$id persists selected metadata without saving the available catalog', async ({ id, populate, read }) => {
-  const settings = structuredClone(DEFAULT_CLAUDIAN_SETTINGS);
+  const settings = structuredClone(DEFAULT_MANDATURA_SETTINGS);
   populate(settings);
   let content = '';
   const adapter = {
@@ -21,7 +21,7 @@ it.each(cases)('$id persists selected metadata without saving the available cata
     write: vi.fn(async (_path: string, value: string) => { content = value; }),
     delete: vi.fn(async () => undefined),
   } as unknown as VaultFileAdapter;
-  const storage = new ClaudianSettingsStorage(adapter, DEFAULT_CLAUDIAN_SETTINGS);
+  const storage = new MandaturaSettingsStorage(adapter, DEFAULT_MANDATURA_SETTINGS);
   const expectedMetadata = read(settings)[0];
   await storage.save(settings);
   expect(content).not.toContain('unselected-catalog-entry');
@@ -34,7 +34,7 @@ it.each(cases)('$id persists selected metadata without saving the available cata
 });
 
 it.each(cases)('$id keeps an unavailable saved selection unchanged', ({ id: providerId, populate, selected }) => {
-  const settings = structuredClone(DEFAULT_CLAUDIAN_SETTINGS);
+  const settings = structuredClone(DEFAULT_MANDATURA_SETTINGS);
   settings.model = selected;
   populate(settings);
   const current = settings.providerConfigs[providerId]!;
@@ -45,13 +45,13 @@ it.each(cases)('$id keeps an unavailable saved selection unchanged', ({ id: prov
 });
 
 it.each(cases)('$id does not restore removed models from an older selected snapshot', async ({ id, populate, read }) => {
-  const settings = structuredClone(DEFAULT_CLAUDIAN_SETTINGS);
+  const settings = structuredClone(DEFAULT_MANDATURA_SETTINGS);
   populate(settings);
   let content = '';
-  const storage = new ClaudianSettingsStorage({
+  const storage = new MandaturaSettingsStorage({
     exists: async () => Boolean(content), read: async () => content,
     write: async (_path: string, value: string) => { content = value; }, delete: async () => undefined,
-  } as unknown as VaultFileAdapter, DEFAULT_CLAUDIAN_SETTINGS);
+  } as unknown as VaultFileAdapter, DEFAULT_MANDATURA_SETTINGS);
   await storage.save(settings);
   const restored = await storage.load();
   const config = restored.providerConfigs[id]!;
@@ -66,7 +66,7 @@ it.each(cases)('$id does not restore removed models from an older selected snaps
 });
 
 it.each(cases)('$id keeps runtime catalog and selection intact when persistence fails', async ({ id, populate, read }) => {
-  const settings = structuredClone(DEFAULT_CLAUDIAN_SETTINGS);
+  const settings = structuredClone(DEFAULT_MANDATURA_SETTINGS);
   populate(settings);
   const before = read(settings);
   const coordinator = new SettingsCoordinator(settings, async () => { throw new Error('Disk full'); });
@@ -77,7 +77,7 @@ it.each(cases)('$id keeps runtime catalog and selection intact when persistence 
 
 it('materializes legacy implicit selections before a new catalog arrives', async () => {
   for (const id of ['codex'] as const) {
-    const settings = structuredClone(DEFAULT_CLAUDIAN_SETTINGS);
+    const settings = structuredClone(DEFAULT_MANDATURA_SETTINGS);
     cases.find(entry => entry.id === id)!.populate(settings);
     settings.providerConfigs[id]!.visibleModels = null;
     const normalized = structuredClone(settings);
@@ -88,7 +88,7 @@ it('materializes legacy implicit selections before a new catalog arrives', async
 });
 
 it.each(['codex'] as const)('does not implicitly enable %s discovery on a fresh profile', async id => {
-  const storage = new ClaudianSettingsStorage({ exists: async () => false } as unknown as VaultFileAdapter, DEFAULT_CLAUDIAN_SETTINGS);
+  const storage = new MandaturaSettingsStorage({ exists: async () => false } as unknown as VaultFileAdapter, DEFAULT_MANDATURA_SETTINGS);
   const settings = await storage.load();
   const selected = settings.providerConfigs[id]!.visibleModels;
   expect(selected).toEqual([]);
@@ -98,7 +98,7 @@ it.each(['codex'] as const)('does not implicitly enable %s discovery on a fresh 
 });
 
 it.each(cases)('$id removes deselected aliases, preferences and saved effort projections from disk', async ({ id, populate, selected }) => {
-  const settings = structuredClone(DEFAULT_CLAUDIAN_SETTINGS);
+  const settings = structuredClone(DEFAULT_MANDATURA_SETTINGS);
   populate(settings);
   const config = settings.providerConfigs[id]!;
   const selectedId = (config.visibleModels as string[])[0];
@@ -111,10 +111,10 @@ it.each(cases)('$id removes deselected aliases, preferences and saved effort pro
   settings.savedProviderServiceTier = { [id]: 'fast' };
   settings.savedProviderPermissionMode = { [id]: 'normal' };
   let content = '';
-  const storage = new ClaudianSettingsStorage({
+  const storage = new MandaturaSettingsStorage({
     exists: async () => false,
     write: async (_path: string, value: string) => { content = value; },
-  } as unknown as VaultFileAdapter, DEFAULT_CLAUDIAN_SETTINGS);
+  } as unknown as VaultFileAdapter, DEFAULT_MANDATURA_SETTINGS);
 
   await storage.save(settings);
 
@@ -130,19 +130,19 @@ it.each(cases)('$id removes deselected aliases, preferences and saved effort pro
 });
 
 it('cleans stale projections for every provider together when loading saved settings', async () => {
-  const settings = structuredClone(DEFAULT_CLAUDIAN_SETTINGS);
+  const settings = structuredClone(DEFAULT_MANDATURA_SETTINGS);
   for (const { id, populate } of cases) {
     populate(settings);
     settings.savedProviderModel[id] = 'unselected-catalog-entry';
     settings.savedProviderEffort[id] = 'medium';
   }
   let content = JSON.stringify(settings);
-  const storage = new ClaudianSettingsStorage({
+  const storage = new MandaturaSettingsStorage({
     exists: async () => true,
     delete: async () => undefined,
     read: async () => content,
     write: async (_path: string, value: string) => { content = value; },
-  } as unknown as VaultFileAdapter, DEFAULT_CLAUDIAN_SETTINGS);
+  } as unknown as VaultFileAdapter, DEFAULT_MANDATURA_SETTINGS);
   const restored = await storage.load();
   for (const { id, read } of cases) {
     expect(restored.savedProviderModel[id]).toBeUndefined();
@@ -156,7 +156,7 @@ it('cleans stale projections for every provider together when loading saved sett
 it.each(cases.flatMap(entry => [false, true].map(unavailable => ({ ...entry, unavailable }))))(
   '$id retains saved projections for an explicitly selected model (unavailable: $unavailable)',
   async ({ id, populate, unavailable }) => {
-    const settings = structuredClone(DEFAULT_CLAUDIAN_SETTINGS);
+    const settings = structuredClone(DEFAULT_MANDATURA_SETTINGS);
     populate(settings);
     const selected = ProviderRegistry.getChatUIConfig(id).getModelOptions(settings)[0].value;
     settings.savedProviderModel = { [id]: selected };
@@ -166,10 +166,10 @@ it.each(cases.flatMap(entry => [false, true].map(unavailable => ({ ...entry, una
       config.discoveredModels = [];
     }
     let content = '';
-    await new ClaudianSettingsStorage({
+    await new MandaturaSettingsStorage({
       exists: async () => false,
       write: async (_path: string, value: string) => { content = value; },
-    } as unknown as VaultFileAdapter, DEFAULT_CLAUDIAN_SETTINGS).save(settings);
+    } as unknown as VaultFileAdapter, DEFAULT_MANDATURA_SETTINGS).save(settings);
     expect(JSON.parse(content).savedProviderModel[id]).toBe(selected);
     expect(JSON.parse(content).savedProviderEffort[id]).toBe('low');
   },

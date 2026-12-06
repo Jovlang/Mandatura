@@ -17,13 +17,13 @@ import type {
   ProviderSessionEvent,
 } from '@/core/execution';
 import type { ProviderHost } from '@/core/providers/ProviderHost';
-import type { ClaudianSettings } from '@/core/types';
+import type { MandaturaSettings } from '@/core/types';
 import { t } from '@/i18n/i18n';
 import { CodexAppServerProcess } from '@/providers/codex/runtime/CodexAppServerProcess';
 
 /** The backend resolves its runtime per session; tests pin one instance. */
 const fixedRuntime = (runtime: CodexAppServerRuntime) => (): CodexAppServerRuntime => runtime;
-type MutableTestHost = ProviderHost & { settings: ClaudianSettings };
+type MutableTestHost = ProviderHost & { settings: MandaturaSettings };
 
 const nativeRequest = vi.fn<(method: string, params: CodexNativeRequest['params']) => unknown>();
 const nativeUnsubscribe = vi.fn<(params: CodexNativeRequest['params']) => Promise<{ status: string }>>().mockResolvedValue({ status: 'unsubscribed' });
@@ -710,7 +710,7 @@ describe('CodexExecutionBackend', () => {
     expect(nativeRequest).toHaveBeenCalledWith('thread/resume', expect.objectContaining({
       threadId: 'thread-fork',
       experimentalRawEvents: true,
-      baseInstructions: expect.stringContaining('predates BetterAgent client-hosted workspace dependency tools'),
+      baseInstructions: expect.stringContaining('predates Mandatura client-hosted workspace dependency tools'),
     }));
 
     const forkedSnapshot = session.getSnapshot();

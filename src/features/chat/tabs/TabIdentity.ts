@@ -6,7 +6,7 @@ import {
 import { getProviderForModel } from '@/core/providers/modelRouting';
 import { ProviderRegistry } from '@/core/providers/ProviderRegistry';
 import type { ProviderId } from '@/core/providers/types';
-import type { ClaudianSettings, Conversation } from '@/core/types';
+import type { Conversation,MandaturaSettings } from '@/core/types';
 import type { ChatFeatureHost, TabId } from '@/features/chat/ChatFeatureHost';
 import type { TabLifecycleState } from '@/features/chat/tabs/ChatTab';
 
@@ -38,7 +38,7 @@ export function generateTabId(): TabId {
 
 /** Selects an identity without constructing a tab's UI, controllers, or provider resources. */
 export function createTabIdentity(
-  settings: ClaudianSettings,
+  settings: MandaturaSettings,
   conversation: Pick<Conversation, 'id' | 'providerId'> | null | undefined,
   options: {
     tabId: string;

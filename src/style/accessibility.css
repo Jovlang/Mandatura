@@ -1,45 +1,45 @@
 /* Accessibility - Focus Visible Styles */
 
 /* outline + offset + border-radius */
-.claudian-tool-header:focus-visible,
-.claudian-thinking-header:focus-visible,
-.claudian-citations-header:focus-visible,
-.claudian-subagent-header:focus-visible,
-.claudian-input-nav-btn:focus-visible {
+.mandatura-tool-header:focus-visible,
+.mandatura-thinking-header:focus-visible,
+.mandatura-citations-header:focus-visible,
+.mandatura-subagent-header:focus-visible,
+.mandatura-input-nav-btn:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
 /* outline + offset only */
-.claudian-action-btn:focus-visible,
-.claudian-context-chip-main:focus-visible,
-.claudian-context-chip-remove:focus-visible,
-.claudian-context-more:focus-visible,
-.claudian-image-modal-close:focus-visible,
-.claudian-cancel-btn:focus-visible,
-.claudian-save-btn:focus-visible,
-.claudian-code-lang-label:focus-visible,
-.claudian-inline-preview-action:focus-visible {
+.mandatura-action-btn:focus-visible,
+.mandatura-context-chip-main:focus-visible,
+.mandatura-context-chip-remove:focus-visible,
+.mandatura-context-more:focus-visible,
+.mandatura-image-modal-close:focus-visible,
+.mandatura-cancel-btn:focus-visible,
+.mandatura-save-btn:focus-visible,
+.mandatura-code-lang-label:focus-visible,
+.mandatura-inline-preview-action:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .claudian-live-sorting > .claudian-live-sort-item {
+  .mandatura-live-sorting > .mandatura-live-sort-item {
     transition: none;
   }
 
-  .claudian-inline-spinner,
-  .claudian-session-group-header--attention .claudian-session-group-label,
-  .claudian-history-item--attention .claudian-history-item-title,
-  .claudian-session-status-indicator--unread {
+  .mandatura-inline-spinner,
+  .mandatura-session-group-header--attention .mandatura-session-group-label,
+  .mandatura-history-item--attention .mandatura-history-item-title,
+  .mandatura-session-status-indicator--unread {
     animation: none;
   }
 }
 
 /* outline + negative offset + border-radius */
-.claudian-history-item-content:focus-visible {
+.mandatura-history-item-content:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: -2px;
   border-radius: 4px;

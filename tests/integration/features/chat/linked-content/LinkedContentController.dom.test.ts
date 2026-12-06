@@ -78,7 +78,7 @@ function createHarness(options: {
 }
 
 function labels(root: HTMLElement): string[] {
-  return [...root.querySelectorAll<HTMLElement>('.claudian-composer-dropdown-label')]
+  return [...root.querySelectorAll<HTMLElement>('.mandatura-composer-dropdown-label')]
     .map(element => element.textContent);
 }
 
@@ -92,11 +92,11 @@ describe('LinkedContentController DOM', () => {
 
     harness.controller.mountWelcome(welcomeEl as unknown as HTMLElement);
 
-    expect(welcomeEl.children[1].hasClass('claudian-welcome-greeting')).toBe(true);
-    expect(welcomeEl.children[2].hasClass('claudian-welcome-linked-content')).toBe(true);
-    const selectorRow = welcomeEl.querySelector<HTMLElement>('.claudian-linked-content-selector-row')!;
-    const selector = welcomeEl.querySelector<HTMLElement>('.claudian-linked-content-selector')!;
-    expect(welcomeEl.querySelector<HTMLElement>('.claudian-linked-content-selector-prefix')?.textContent)
+    expect(welcomeEl.children[1].hasClass('mandatura-welcome-greeting')).toBe(true);
+    expect(welcomeEl.children[2].hasClass('mandatura-welcome-linked-content')).toBe(true);
+    const selectorRow = welcomeEl.querySelector<HTMLElement>('.mandatura-linked-content-selector-row')!;
+    const selector = welcomeEl.querySelector<HTMLElement>('.mandatura-linked-content-selector')!;
+    expect(welcomeEl.querySelector<HTMLElement>('.mandatura-linked-content-selector-prefix')?.textContent)
       .toBe('Linked content:');
     expect(selector.textContent).toBe('None');
     expect(selector.getAttribute('aria-label')).toBeNull();
@@ -114,19 +114,19 @@ describe('LinkedContentController DOM', () => {
     const focus = vi.spyOn(selector, 'focus');
     selector.click();
 
-    const picker = welcomeEl.querySelector<HTMLElement>('.claudian-linked-content-picker')!;
+    const picker = welcomeEl.querySelector<HTMLElement>('.mandatura-linked-content-picker')!;
     expect(selectorRow.hasClass('is-editing')).toBe(true);
-    expect(picker.hasClass('claudian-composer-dropdown')).toBe(true);
+    expect(picker.hasClass('mandatura-composer-dropdown')).toBe(true);
     expect(picker.hasClass('is-visible')).toBe(false);
-    expect(picker.querySelector<HTMLInputElement>('.claudian-linked-content-picker-search')!).toBeNull();
-    expect(welcomeEl.querySelector<HTMLElement>('.claudian-linked-content-picker-option')!).toBeNull();
+    expect(picker.querySelector<HTMLInputElement>('.mandatura-linked-content-picker-search')!).toBeNull();
+    expect(welcomeEl.querySelector<HTMLElement>('.mandatura-linked-content-picker-option')!).toBeNull();
     expect(labels(welcomeEl)).toEqual([]);
-    const search = welcomeEl.querySelector<HTMLInputElement>('.claudian-linked-content-picker-search')!;
+    const search = welcomeEl.querySelector<HTMLInputElement>('.mandatura-linked-content-picker-search')!;
     expect(search.getAttribute('role')).toBe('combobox');
     expect(search.getAttribute('aria-expanded')).toBe('false');
     expect(search.getAttribute('aria-label')).toBeNull();
     expect(search.getAttribute('aria-labelledby')).toBe(
-      welcomeEl.querySelector<HTMLElement>('.claudian-linked-content-selector-prefix')?.getAttribute('id'),
+      welcomeEl.querySelector<HTMLElement>('.mandatura-linked-content-selector-prefix')?.getAttribute('id'),
     );
     expect(search.style.width).toBe('38px');
     expect(search.style.height).toBe('17px');
@@ -135,8 +135,8 @@ describe('LinkedContentController DOM', () => {
     expect(search.getAttribute('aria-expanded')).toBe('true');
     expect(search.style.width).toBe('38px');
     expect(picker.hasClass('is-visible')).toBe(true);
-    expect(welcomeEl.querySelector<HTMLElement>('.claudian-linked-content-picker-option')
-      ?.hasClass('claudian-composer-dropdown-item')).toBe(true);
+    expect(welcomeEl.querySelector<HTMLElement>('.mandatura-linked-content-picker-option')
+      ?.hasClass('mandatura-composer-dropdown-item')).toBe(true);
     expect(labels(welcomeEl)).toEqual(['Projects']);
     fireEvent.keyDown(search, { key: 'Enter' });
 
@@ -154,7 +154,7 @@ describe('LinkedContentController DOM', () => {
     const harness = createHarness({ entries: [createFolder('Projects')] });
     const welcome = createWelcomeElement(document.body.createDiv(), 'Hello');
     harness.controller.mountWelcome(welcome);
-    const selector = welcome.querySelector<HTMLElement>('.claudian-linked-content-selector')!;
+    const selector = welcome.querySelector<HTMLElement>('.mandatura-linked-content-selector')!;
     const hostKeydown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -164,7 +164,7 @@ describe('LinkedContentController DOM', () => {
     window.addEventListener('keydown', hostKeydown, true);
     try {
       selector.click();
-      const picker = welcome.querySelector<HTMLElement>('.claudian-linked-content-picker')!;
+      const picker = welcome.querySelector<HTMLElement>('.mandatura-linked-content-picker')!;
       const escape = createEvent.keyDown(picker, { key: 'Escape', bubbles: true, cancelable: true });
       fireEvent(picker, escape);
       expect(escape.defaultPrevented).toBe(true);
@@ -181,12 +181,12 @@ describe('LinkedContentController DOM', () => {
     const harness = createHarness({ entries: [note, folder] });
     const rowEl = document.body.createDiv();
     harness.controller.mountInfoRow(new ComposerInfoRow(rowEl as unknown as HTMLElement));
-    const linkedSlot = () => [...rowEl.querySelectorAll<HTMLElement>('.claudian-input-info-linked')][0]!;
+    const linkedSlot = () => [...rowEl.querySelectorAll<HTMLElement>('.mandatura-input-info-linked')][0]!;
 
     harness.controller.selectExplicit(note.path);
     let item = linkedSlot();
-    expect(item.querySelector<HTMLInputElement>('.claudian-input-info-linked-remove')!).not.toBeNull();
-    const noteButton = item.querySelector<HTMLInputElement>('.claudian-input-info-linked-main')!;
+    expect(item.querySelector<HTMLInputElement>('.mandatura-input-info-linked-remove')!).not.toBeNull();
+    const noteButton = item.querySelector<HTMLInputElement>('.mandatura-input-info-linked-main')!;
     expect(noteButton?.getAttribute('aria-label')).toBe('Linked content: Notes/Plan.md');
     expect(noteButton?.getAttribute('title')).toBeNull();
     noteButton?.click();
@@ -196,19 +196,19 @@ describe('LinkedContentController DOM', () => {
 
     harness.controller.selectExplicit(folder.path);
     item = linkedSlot();
-    item.querySelector<HTMLInputElement>('.claudian-input-info-linked-main')?.click();
+    item.querySelector<HTMLInputElement>('.mandatura-input-info-linked-main')?.click();
     await flushPromises();
     expect(harness.app.workspace.revealLeaf).toHaveBeenCalledWith(harness.explorerLeaf);
     expect(harness.revealInFolder).toHaveBeenCalledWith(folder);
 
     harness.controller.selectExplicit('Missing/Plan.md');
     item = linkedSlot();
-    expect(item.hasClass('claudian-input-info-linked--missing')).toBe(true);
-    expect(item.querySelector<HTMLInputElement>('.claudian-input-info-linked-label')?.textContent)
+    expect(item.hasClass('mandatura-input-info-linked--missing')).toBe(true);
+    expect(item.querySelector<HTMLInputElement>('.mandatura-input-info-linked-label')?.textContent)
       .toContain('Missing content');
-    expect(item.querySelector<HTMLInputElement>('.claudian-input-info-linked-main')?.getAttribute('aria-label'))
+    expect(item.querySelector<HTMLInputElement>('.mandatura-input-info-linked-main')?.getAttribute('aria-label'))
       .toBe('Linked content: Missing/Plan.md. Missing content');
-    item.querySelector<HTMLInputElement>('.claudian-input-info-linked-main')?.click();
+    item.querySelector<HTMLInputElement>('.mandatura-input-info-linked-main')?.click();
     expect(Notice).toHaveBeenCalledWith('Linked content is missing: Missing/Plan.md');
   });
 
@@ -232,22 +232,22 @@ describe('LinkedContentController DOM', () => {
     harness.controller.mountInfoRow(new ComposerInfoRow(rowEl as unknown as HTMLElement));
 
     harness.controller.selectExplicit(note.path);
-    rowEl.querySelector<HTMLInputElement>('.claudian-input-info-linked-remove')?.click();
+    rowEl.querySelector<HTMLInputElement>('.mandatura-input-info-linked-remove')?.click();
 
     expect(harness.controller.getSnapshot()).toEqual({
       mode: 'explicit-draft',
       path: null,
     });
-    expect(rowEl.querySelector<HTMLInputElement>('.claudian-input-info-linked-main')!).toBeNull();
+    expect(rowEl.querySelector<HTMLInputElement>('.mandatura-input-info-linked-main')!).toBeNull();
 
     harness.controller.selectExplicit(note.path);
     const submission = harness.controller.beginSubmission();
-    expect(rowEl.querySelector<HTMLInputElement>('.claudian-input-info-linked-main')!).not.toBeNull();
-    expect(rowEl.querySelector<HTMLInputElement>('.claudian-input-info-linked-remove')!).toBeNull();
+    expect(rowEl.querySelector<HTMLInputElement>('.mandatura-input-info-linked-main')!).not.toBeNull();
+    expect(rowEl.querySelector<HTMLInputElement>('.mandatura-input-info-linked-remove')!).toBeNull();
     harness.controller.commitSubmission(submission);
 
-    expect(rowEl.querySelector<HTMLInputElement>('.claudian-input-info-linked-main')!).not.toBeNull();
-    expect(rowEl.querySelector<HTMLInputElement>('.claudian-input-info-linked-remove')!).toBeNull();
+    expect(rowEl.querySelector<HTMLInputElement>('.mandatura-input-info-linked-main')!).not.toBeNull();
+    expect(rowEl.querySelector<HTMLInputElement>('.mandatura-input-info-linked-remove')!).toBeNull();
   });
 
   it('reconciles locked Linked content presentation when content disappears and returns', () => {
@@ -257,35 +257,35 @@ describe('LinkedContentController DOM', () => {
     harness.controller.mountInfoRow(new ComposerInfoRow(rowEl as unknown as HTMLElement));
     harness.controller.lock(note.path);
 
-    expect(rowEl.querySelector<HTMLInputElement>('.claudian-input-info-linked--missing')!).toBeNull();
+    expect(rowEl.querySelector<HTMLInputElement>('.mandatura-input-info-linked--missing')!).toBeNull();
 
     harness.entries.delete(note.path);
     harness.controller.handleDeleted(note.path);
-    expect(rowEl.querySelector<HTMLInputElement>('.claudian-input-info-linked--missing')!).not.toBeNull();
-    expect(rowEl.querySelector<HTMLInputElement>('.claudian-input-info-linked-label')?.textContent)
+    expect(rowEl.querySelector<HTMLInputElement>('.mandatura-input-info-linked--missing')!).not.toBeNull();
+    expect(rowEl.querySelector<HTMLInputElement>('.mandatura-input-info-linked-label')?.textContent)
       .toContain('Missing content');
 
     harness.entries.set(note.path, note);
     harness.controller.handleCreated(note.path);
-    expect(rowEl.querySelector<HTMLInputElement>('.claudian-input-info-linked--missing')!).toBeNull();
-    expect(rowEl.querySelector<HTMLInputElement>('.claudian-input-info-linked-label')?.textContent).toBe('Plan');
+    expect(rowEl.querySelector<HTMLInputElement>('.mandatura-input-info-linked--missing')!).toBeNull();
+    expect(rowEl.querySelector<HTMLInputElement>('.mandatura-input-info-linked-label')?.textContent).toBe('Plan');
   });
 
   it('removes owned DOM and event listeners on destruction', () => {
     const harness = createHarness({ entries: [createFolder('Projects')] });
     const welcome = createWelcomeElement(document.body.createDiv(), 'Hello') as unknown as HTMLElement;
     harness.controller.mountWelcome(welcome as unknown as HTMLElement);
-    const selector = welcome.querySelector<HTMLElement>('.claudian-linked-content-selector')!;
+    const selector = welcome.querySelector<HTMLElement>('.mandatura-linked-content-selector')!;
     selector.click();
-    const search = welcome.querySelector<HTMLInputElement>('.claudian-linked-content-picker-search')!;
+    const search = welcome.querySelector<HTMLInputElement>('.mandatura-linked-content-picker-search')!;
     search.value = 'Projects';
     fireEvent.input(search);
 
     harness.controller.destroy();
 
     selector.click();
-    expect(welcome.querySelector<HTMLElement>('.claudian-linked-content-selector')!).toBeNull();
-    expect(welcome.querySelector<HTMLElement>('.claudian-linked-content-picker')!).toBeNull();
+    expect(welcome.querySelector<HTMLElement>('.mandatura-linked-content-selector')!).toBeNull();
+    expect(welcome.querySelector<HTMLElement>('.mandatura-linked-content-picker')!).toBeNull();
   });
 });
 

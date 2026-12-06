@@ -160,15 +160,15 @@ export class ThinkingIndicator {
   #render(target: HTMLElement, timerWindow: Window, overrideText?: string, overrideCls?: string): void {
     const { state } = this.deps;
     const cls = overrideCls
-      ? `claudian-thinking ${overrideCls}`
-      : 'claudian-thinking';
+      ? `mandatura-thinking ${overrideCls}`
+      : 'mandatura-thinking';
     const el = target.createDiv({ cls });
     this.#el = el;
     const text = overrideText || t(FLAVOR_TEXT_KEYS[Math.floor(Math.random() * FLAVOR_TEXT_KEYS.length)]);
     el.createSpan({ text });
     state.waitingStatus = text;
 
-    const timerSpan = el.createSpan({ cls: 'claudian-thinking-hint' });
+    const timerSpan = el.createSpan({ cls: 'mandatura-thinking-hint' });
     const updateTimer = () => {
       if (!state.responseStartTime) return;
       // A disconnected span means the indicator was replaced; stop its orphaned interval.

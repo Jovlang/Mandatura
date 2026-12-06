@@ -10,32 +10,32 @@ import { resolveConversationModel } from '@/core/providers/conversationModel';
 import type { ProviderHost } from '@/core/providers/ProviderHost';
 import type { ProviderId } from '@/core/providers/types';
 import type {
-  ClaudianSettings,
   Conversation,
   ConversationMeta,
   ConversationMutablePatch,
   ConversationOrigin,
   ConversationSummary,
+  MandaturaSettings,
   StoredChatModelSelection,
 } from '@/core/types';
 import type { ChatFeatureHost, ChatSessionRuntimes } from '@/features/chat/ChatFeatureHost';
-import type { ClaudianView } from '@/features/chat/ClaudianView';
 import type { ConversationLifecycle } from '@/features/chat/conversation/ConversationLifecycle';
+import type { MandaturaView } from '@/features/chat/MandaturaView';
 import type { SessionRuntimePool } from '@/features/chat/sessions/SessionRuntimePool';
 import type { FeatureHost } from '@/features/FeatureHost';
 
 import type { AgentSkillResources } from './AgentSkillResources';
-import type { ClaudianViews } from './ClaudianViews';
+import type { MandaturaViews } from './MandaturaViews';
 
 export interface FeatureHostDomains {
   readonly app: App;
   readonly providerHost: ProviderHost;
   readonly storage: SharedAppStorage;
-  readonly settings: Pick<SettingsCoordinator<ClaudianSettings>, 'getCommittedSettings' | 'mutate'>;
+  readonly settings: Pick<SettingsCoordinator<MandaturaSettings>, 'getCommittedSettings' | 'mutate'>;
   readonly environment: Pick<EnvironmentSettingsService, 'getActiveEnvironmentVariables'>;
   readonly agentSkills: AgentSkillResources;
   readonly conversations: Pick<ConversationService, 'getConversationSummary'>;
-  readonly views: ClaudianViews;
+  readonly views: MandaturaViews;
   notifyProviderChatOptionsChanged(providerId: ProviderId): Promise<void>;
 }
 
@@ -48,7 +48,7 @@ export interface ChatFeatureHostDomains extends FeatureHostDomains {
 }
 
 /** Feature-neutral application capabilities for settings, inline edit, and chat. */
-export class ClaudianFeatureHost implements FeatureHost {
+export class MandaturaFeatureHost implements FeatureHost {
   readonly app: App;
   readonly providerHost: ProviderHost;
   readonly storage: SharedAppStorage;
@@ -59,15 +59,15 @@ export class ClaudianFeatureHost implements FeatureHost {
     this.storage = domains.storage;
   }
 
-  get settings(): Readonly<ClaudianSettings> {
+  get settings(): Readonly<MandaturaSettings> {
     return this.domains.settings.getCommittedSettings();
   }
 
-  getCommittedSettings(): Readonly<ClaudianSettings> {
+  getCommittedSettings(): Readonly<MandaturaSettings> {
     return this.domains.settings.getCommittedSettings();
   }
 
-  mutateSettings(mutation: (settings: ClaudianSettings) => void | Promise<void>): Promise<void> {
+  mutateSettings(mutation: (settings: MandaturaSettings) => void | Promise<void>): Promise<void> {
     return this.domains.settings.mutate(mutation);
   }
 
@@ -99,7 +99,7 @@ export class ClaudianFeatureHost implements FeatureHost {
 }
 
 /** Chat capabilities: conversations, execution persistence, tab workspace state, and views. */
-export class ClaudianChatFeatureHost extends ClaudianFeatureHost implements ChatFeatureHost {
+export class MandaturaChatFeatureHost extends MandaturaFeatureHost implements ChatFeatureHost {
   readonly sessionRuntimes: ChatSessionRuntimes;
   readonly chatModelSelection: ChatModelSelectionCoordinator;
   readonly executionPersistence: ConversationRepository;
@@ -189,15 +189,15 @@ export class ClaudianChatFeatureHost extends ClaudianFeatureHost implements Chat
     return this.domains.conversations.ensureConversationMetadataLoaded(conversationIds);
   }
 
-  getView(): ClaudianView | null {
+  getView(): MandaturaView | null {
     return this.domains.views.getView();
   }
 
-  getAllViews(): ClaudianView[] {
+  getAllViews(): MandaturaView[] {
     return this.domains.views.getAllViews();
   }
 
-  findConversationAcrossViews(conversationId: string): { view: ClaudianView; tabId: string } | null {
+  findConversationAcrossViews(conversationId: string): { view: MandaturaView; tabId: string } | null {
     return this.domains.views.findConversationAcrossViews(conversationId);
   }
 }

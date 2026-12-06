@@ -131,7 +131,7 @@ export interface ChatExecutionCoordinatorDeps {
     event: ProviderSessionEvent,
     context: ChatExecutionEventContext,
   ) => void | Promise<void>;
-  /** When a write starts, false means native history changed outside Claudian since the session last matched it. */
+  /** When a write starts, false means native history changed outside Mandatura since the session last matched it. */
   readonly onNativeHistoryWriteChanged?: (writing: boolean) => void | boolean | Promise<void | boolean>;
   readonly onBackgroundWorkChanged?: (isWorking: boolean) => void;
   readonly onError?: (error: unknown) => void;
@@ -831,7 +831,7 @@ export class ChatExecutionCoordinator {
   }
 
   /**
-   * Native history changed outside Claudian, so the provider process's context predates it. Releases it
+   * Native history changed outside Mandatura, so the provider process's context predates it. Releases it
    * now when idle; otherwise (a native task still runs in it) it stays bound for that work, and the next
    * send replaces it once it can be released, or is refused while it cannot.
    */

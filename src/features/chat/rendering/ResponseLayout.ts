@@ -17,7 +17,7 @@ export function getResponseElementKind(element: HTMLElement): ResponseElementKin
 }
 
 export function createResponseTextBlock(parent: HTMLElement): HTMLElement {
-  return markResponseElement(parent.createDiv({ cls: 'claudian-text-block' }), 'text');
+  return markResponseElement(parent.createDiv({ cls: 'mandatura-text-block' }), 'text');
 }
 
 /**
@@ -25,9 +25,9 @@ export function createResponseTextBlock(parent: HTMLElement): HTMLElement {
  * Hook output is plain text, never Markdown.
  */
 export function renderStopHook(parent: HTMLElement, content: string, elapsedSeconds?: number): HTMLElement {
-  const element = markResponseElement(parent.createDiv({ cls: 'claudian-stop-hook' }), 'hook');
-  element.createDiv({ cls: 'claudian-stop-hook-label', text: t('chat.stopHook') });
-  if (content) element.createDiv({ cls: 'claudian-stop-hook-content', text: content });
+  const element = markResponseElement(parent.createDiv({ cls: 'mandatura-stop-hook' }), 'hook');
+  element.createDiv({ cls: 'mandatura-stop-hook-label', text: t('chat.stopHook') });
+  if (content) element.createDiv({ cls: 'mandatura-stop-hook-content', text: content });
   if (elapsedSeconds !== undefined) stopHookElapsed.set(element, elapsedSeconds);
   return element;
 }
@@ -39,9 +39,9 @@ export function getStopHookElapsedSeconds(element: HTMLElement): number | undefi
 
 /** The interrupt indicator's text, shared by its plain line and the interrupted turn's disclosure header. */
 export function appendInterruptLabel(parent: HTMLElement): void {
-  parent.createSpan({ cls: 'claudian-interrupted', text: t('chat.interrupted') });
+  parent.createSpan({ cls: 'mandatura-interrupted', text: t('chat.interrupted') });
   parent.appendText(' ');
-  parent.createSpan({ cls: 'claudian-interrupted-hint', text: t('chat.interruptedHint') });
+  parent.createSpan({ cls: 'mandatura-interrupted-hint', text: t('chat.interruptedHint') });
 }
 
 /** Live session notifications are separate from the automatic response they precede. */

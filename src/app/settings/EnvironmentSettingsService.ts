@@ -9,7 +9,7 @@ import {
 import type { ProviderRegistry } from '@/core/providers/ProviderRegistry';
 import type { ProviderSettingsCoordinator } from '@/core/providers/ProviderSettingsCoordinator';
 import type { ProviderId } from '@/core/providers/types';
-import type { ClaudianSettings } from '@/core/types';
+import type { MandaturaSettings } from '@/core/types';
 import type { EnvironmentScope } from '@/core/types/settings';
 import { SerialQueue } from '@/utils/SerialQueue';
 
@@ -22,7 +22,7 @@ export interface EnvironmentUpdate {
 }
 
 export interface EnvironmentSettingsServiceDeps {
-  getSettings(): Readonly<ClaudianSettings>;
+  getSettings(): Readonly<MandaturaSettings>;
   readonly runtimeSettings: Pick<RuntimeSettingsCoordinator, 'commit'>;
   readonly executionLifecycle: Pick<ProviderExecutionLifecycleRegistry, 'runTransition'>;
   readonly providers: Pick<typeof ProviderRegistry, 'getRegisteredProviderIds' | 'resolveSettingsProviderId'>;
@@ -70,7 +70,7 @@ export class EnvironmentSettingsService {
 
   async applyProviderRuntimeSettings(
     providerIds: ProviderId[],
-    mutation: SettingsMutation<ClaudianSettings>,
+    mutation: SettingsMutation<MandaturaSettings>,
     onApplied?: () => void | Promise<void>,
   ): Promise<void> {
     const uniqueProviderIds = Array.from(new Set(providerIds));
@@ -122,7 +122,7 @@ export class EnvironmentSettingsService {
   }
 
   #getChangedScopes(
-    settings: Readonly<ClaudianSettings>,
+    settings: Readonly<MandaturaSettings>,
     nextEnvironmentByScope: ReadonlyMap<EnvironmentScope, string>,
   ): EnvironmentScope[] {
     return [...nextEnvironmentByScope].flatMap(([scope, envText]) => (

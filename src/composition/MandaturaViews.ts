@@ -5,20 +5,20 @@ import {
   decodeTabWorkspaceViewState,
   TAB_WORKSPACE_VIEW_STATE_KEY,
 } from '@/core/bootstrap/tabManagerState';
-import { VIEW_TYPE_CLAUDIAN } from '@/core/types';
+import { VIEW_TYPE_MANDATURA } from '@/core/types';
 import type { ChatViewPlacement } from '@/core/types/settings';
-import type { ClaudianView } from '@/features/chat/ClaudianView';
+import type { MandaturaView } from '@/features/chat/MandaturaView';
 import type { TabComposerPort } from '@/features/chat/tabs/ChatTab';
 
 /** Identifies a mounted chat view without relying on class identity across reloads. */
-export function isClaudianView(value: unknown): value is ClaudianView {
+export function isMandaturaView(value: unknown): value is MandaturaView {
   return !!value
     && typeof value === 'object'
     && typeof (value as { getTabManager?: unknown }).getTabManager === 'function';
 }
 
 /** Locates and opens the chat views mounted in the Obsidian workspace. */
-export class ClaudianViews {
+export class MandaturaViews {
   /** The chat the toggle last hid, restored by its next show; only a preference, never a guard. */
   #toggleHiddenLeaf: WorkspaceLeaf | null = null;
 
@@ -28,23 +28,23 @@ export class ClaudianViews {
   ) {}
 
   /** The focused chat view, else the first mounted one. */
-  getView(): ClaudianView | null {
-    const leaves = this.workspace.getLeavesOfType(VIEW_TYPE_CLAUDIAN);
-    return this.#getActiveView(leaves) ?? leaves.map(leaf => leaf.view).find(isClaudianView) ?? null;
+  getView(): MandaturaView | null {
+    const leaves = this.workspace.getLeavesOfType(VIEW_TYPE_MANDATURA);
+    return this.#getActiveView(leaves) ?? leaves.map(leaf => leaf.view).find(isMandaturaView) ?? null;
   }
 
-  #getActiveView(leaves: readonly WorkspaceLeaf[]): ClaudianView | null {
+  #getActiveView(leaves: readonly WorkspaceLeaf[]): MandaturaView | null {
     const activeView = this.workspace.getActiveViewOfType(ItemView);
-    return isClaudianView(activeView) && leaves.some(leaf => leaf.view === activeView) ? activeView : null;
+    return isMandaturaView(activeView) && leaves.some(leaf => leaf.view === activeView) ? activeView : null;
   }
 
-  getAllViews(): ClaudianView[] {
-    const leaves = this.workspace.getLeavesOfType(VIEW_TYPE_CLAUDIAN);
-    return leaves.map(leaf => leaf.view).filter(isClaudianView);
+  getAllViews(): MandaturaView[] {
+    const leaves = this.workspace.getLeavesOfType(VIEW_TYPE_MANDATURA);
+    return leaves.map(leaf => leaf.view).filter(isMandaturaView);
   }
 
   /** Chooses a visible composer without opening or revealing a chat. */
-  getInputFocusView(): ClaudianView | null {
+  getInputFocusView(): MandaturaView | null {
     const views = this.getAllViews().filter(view => view.getActiveTab()?.composer.isVisible());
     const preferred = this.getView();
     return views.find(view => view.getActiveTab()?.composer.isFocused())
@@ -55,14 +55,14 @@ export class ClaudianViews {
 
   /** A chat tucked behind another tab of an expanded sidebar, preferring the current chat view. */
   getBackgroundSidebarLeaf(): WorkspaceLeaf | null {
-    const hidden = this.workspace.getLeavesOfType(VIEW_TYPE_CLAUDIAN).filter(leaf => (
-      this.#getExpandedSidebar(leaf) && !(isClaudianView(leaf.view) && leaf.view.containerEl.isShown())
+    const hidden = this.workspace.getLeavesOfType(VIEW_TYPE_MANDATURA).filter(leaf => (
+      this.#getExpandedSidebar(leaf) && !(isMandaturaView(leaf.view) && leaf.view.containerEl.isShown())
     ));
     const preferred = this.getView();
     return hidden.find(leaf => leaf.view === preferred) ?? hidden[0] ?? null;
   }
 
-  findConversationAcrossViews(conversationId: string): { view: ClaudianView; tabId: string } | null {
+  findConversationAcrossViews(conversationId: string): { view: MandaturaView; tabId: string } | null {
     for (const view of this.getAllViews()) {
       const tabManager = view.getTabManager();
       if (!tabManager) continue;
@@ -80,8 +80,8 @@ export class ClaudianViews {
   /** Sessions held by any chat pane's tabs, including unloaded panes and pending restoration. */
   getWorkspaceConversationIds(): ReadonlySet<string> {
     const ids = new Set<string>();
-    for (const leaf of this.workspace.getLeavesOfType(VIEW_TYPE_CLAUDIAN)) {
-      const liveTabs = isClaudianView(leaf.view) ? leaf.view.getTabManager()?.getTabIdentities() ?? [] : [];
+    for (const leaf of this.workspace.getLeavesOfType(VIEW_TYPE_MANDATURA)) {
+      const liveTabs = isMandaturaView(leaf.view) ? leaf.view.getTabManager()?.getTabIdentities() ?? [] : [];
       // Deferred leaves keep their saved state; mounted views report pending restoration through getState().
       const savedTabs = decodeTabWorkspaceViewState(
         leaf.getViewState().state?.[TAB_WORKSPACE_VIEW_STATE_KEY],
@@ -98,10 +98,10 @@ export class ClaudianViews {
    * sidebar chat yields to a sibling tab so the sidebar stays open.
    */
   async toggleView(): Promise<void> {
-    const leaves = this.workspace.getLeavesOfType(VIEW_TYPE_CLAUDIAN);
+    const leaves = this.workspace.getLeavesOfType(VIEW_TYPE_MANDATURA);
     // Main-area chats are revealed rather than closed, since closing shuts down their sessions.
     const shown = leaves.filter(candidate => (
-      isClaudianView(candidate.view) && candidate.view.containerEl.isShown() && this.#getExpandedSidebar(candidate)
+      isMandaturaView(candidate.view) && candidate.view.containerEl.isShown() && this.#getExpandedSidebar(candidate)
     ));
     const preferred = this.getView();
     const leaf = shown.find(candidate => candidate.view === preferred) ?? shown[0];
@@ -128,7 +128,7 @@ export class ClaudianViews {
    */
   async activateView(preferred?: WorkspaceLeaf, focusComposer?: (composer: TabComposerPort) => void): Promise<void> {
     const { workspace } = this;
-    const leaves = workspace.getLeavesOfType(VIEW_TYPE_CLAUDIAN);
+    const leaves = workspace.getLeavesOfType(VIEW_TYPE_MANDATURA);
     const existingLeaf = preferred ?? this.#getActiveView(leaves)?.leaf ?? leaves[0];
     const leaf = existingLeaf
       ?? this.#getLeafForPlacement(this.getPlacement());
@@ -144,13 +144,13 @@ export class ClaudianViews {
     try {
       if (!existingLeaf) {
         await leaf.setViewState({
-          type: VIEW_TYPE_CLAUDIAN,
+          type: VIEW_TYPE_MANDATURA,
           active: true,
         });
       }
 
       await workspace.revealLeaf(leaf);
-      if (!focusSuperseded && isClaudianView(leaf.view)) {
+      if (!focusSuperseded && isMandaturaView(leaf.view)) {
         if (!focusComposer) {
           leaf.view.focusActiveInput();
         } else {
@@ -174,7 +174,7 @@ export class ClaudianViews {
   #findMostRecentSibling(leaf: WorkspaceLeaf): WorkspaceLeaf | null {
     const siblings: WorkspaceLeaf[] = [];
     // The workspace identifies deferred chat leaves before their views are mounted.
-    const chatLeaves = this.workspace.getLeavesOfType(VIEW_TYPE_CLAUDIAN);
+    const chatLeaves = this.workspace.getLeavesOfType(VIEW_TYPE_MANDATURA);
     this.workspace.iterateAllLeaves((candidate) => {
       if (candidate !== leaf && candidate.parent === leaf.parent && !chatLeaves.includes(candidate)) siblings.push(candidate);
     });

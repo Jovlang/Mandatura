@@ -1,7 +1,7 @@
-const LIST_SELECTOR = '.claudian-history-list';
-const ITEM_SELECTOR = '.claudian-history-item';
+const LIST_SELECTOR = '.mandatura-history-list';
+const ITEM_SELECTOR = '.mandatura-history-item';
 /** Conversation rows that can anchor scroll position across a rerender. */
-const ANCHOR_SELECTOR = '.claudian-history-item[data-conversation-id]';
+const ANCHOR_SELECTOR = '.mandatura-history-item[data-conversation-id]';
 
 type ScrollAnchor = {
   key: string;
@@ -65,11 +65,11 @@ export function captureSessionListPosition(container: HTMLElement, sectionScroll
   if (!list) return INITIAL_SESSION_LIST_POSITION;
 
   const sessionList = sectionScrolling
-    ? list.querySelector<HTMLElement>('.claudian-session-list-items') ?? list
+    ? list.querySelector<HTMLElement>('.mandatura-session-list-items') ?? list
     : list;
   const pinnedList = list
-    .querySelector<HTMLElement>('.claudian-history-section--pinned')
-    ?.querySelector<HTMLElement>('.claudian-history-section-items');
+    .querySelector<HTMLElement>('.mandatura-history-section--pinned')
+    ?.querySelector<HTMLElement>('.mandatura-history-section-items');
   const recordedVisibleCount = Number(list.dataset.visibleCount);
   return {
     visibleCount: Number.isFinite(recordedVisibleCount) && recordedVisibleCount > 0

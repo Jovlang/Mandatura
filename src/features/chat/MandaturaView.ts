@@ -5,7 +5,7 @@ import { StartupProfiler } from '@/core/performance/StartupProfiler';
 import { getHiddenCommandSet } from '@/core/providers/commands/hiddenCommands';
 import { ProviderRegistry } from '@/core/providers/ProviderRegistry';
 import type { ProviderId } from '@/core/providers/types';
-import { VIEW_TYPE_CLAUDIAN } from '@/core/types';
+import { VIEW_TYPE_MANDATURA } from '@/core/types';
 import type { ChatFeatureHost } from '@/features/chat/ChatFeatureHost';
 import { SessionManagerSurface } from '@/features/chat/session-manager/SessionManagerSurface';
 import { SessionNavigation } from '@/features/chat/session-manager/SessionNavigation';
@@ -32,7 +32,7 @@ type LoadableView = {
   load: () => Promise<void> | void;
 };
 
-export class ClaudianView extends ItemView {
+export class MandaturaView extends ItemView {
   private plugin: ChatFeatureHost;
 
   // Tab management
@@ -101,7 +101,7 @@ export class ClaudianView extends ItemView {
     });
 
     // Hover Editor compatibility: Define load as an instance method that can't be
-    // overwritten by prototype patching. Hover Editor patches ClaudianView.prototype.load
+    // overwritten by prototype patching. Hover Editor patches MandaturaView.prototype.load
     // after our class is defined, but instance methods take precedence over prototype methods.
     const prototype = Object.getPrototypeOf(this) as LoadableView;
     const originalLoad = prototype.load.bind(this);
@@ -124,7 +124,7 @@ export class ClaudianView extends ItemView {
   }
 
   getViewType(): string {
-    return VIEW_TYPE_CLAUDIAN;
+    return VIEW_TYPE_MANDATURA;
   }
 
   getDisplayText(): string {
@@ -225,7 +225,7 @@ export class ClaudianView extends ItemView {
 
     this.viewContainerEl = container;
     this.viewContainerEl.empty();
-    this.viewContainerEl.addClass('claudian-container');
+    this.viewContainerEl.addClass('mandatura-container');
 
     const layoutElements = this.buildViewLayout(this.viewContainerEl);
     if (!this.tabContentEl) return;
@@ -366,13 +366,13 @@ export class ClaudianView extends ItemView {
   // ============================================
 
   private buildViewLayout(containerEl: HTMLElement): DualPaneLayoutElements {
-    containerEl.addClass('claudian-chat-body');
-    const chatPanelEl = containerEl.createDiv({ cls: 'claudian-chat-panel' });
-    this.tabContentEl = chatPanelEl.createDiv({ cls: 'claudian-tab-content-container' });
+    containerEl.addClass('mandatura-chat-body');
+    const chatPanelEl = containerEl.createDiv({ cls: 'mandatura-chat-panel' });
+    this.tabContentEl = chatPanelEl.createDiv({ cls: 'mandatura-tab-content-container' });
     const controls = this.buildComposerActions();
     this.presentation.mount(chatPanelEl, controls.actions);
 
-    const sidebarEl = containerEl.createDiv({ cls: 'claudian-session-sidebar' });
+    const sidebarEl = containerEl.createDiv({ cls: 'mandatura-session-sidebar' });
     this.sessions.mountSidebar(sidebarEl, controls.backEl);
     return { containerEl, sidebarEl, history: { chatPanelEl, toggleEl: controls.toggleEl, backEl: controls.backEl } };
   }
@@ -384,7 +384,7 @@ export class ClaudianView extends ItemView {
   } {
     const button = (icon: string, label: string): HTMLButtonElement => {
       const el = createEl('button', {
-        cls: 'claudian-input-nav-btn',
+        cls: 'mandatura-input-nav-btn',
         attr: { type: 'button', 'aria-label': label },
       });
       const glyph = el.createSpan({ attr: { 'aria-hidden': 'true' } });
@@ -406,7 +406,7 @@ export class ClaudianView extends ItemView {
     });
 
     const actions = [newChat, toggleEl, more];
-    for (const action of actions) action.addClass('claudian-composer-action');
+    for (const action of actions) action.addClass('mandatura-composer-action');
     const backEl = button('arrow-left', t('chat.tabNavigation.backToConversation'));
     return { actions, backEl, toggleEl };
   }

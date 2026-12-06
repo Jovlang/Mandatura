@@ -44,7 +44,7 @@ export interface ProviderApprovalInteractionRequest
   readonly description: string;
   readonly decisionReason?: string;
   readonly blockedPath?: string;
-  /** The native choices, in native order; Claudian invents none for a provider. */
+  /** The native choices, in native order; Mandatura invents none for a provider. */
   readonly decisionOptions: readonly ProviderApprovalDecisionOption[];
   /** Set only by feature-originated pickers whose every option carries an `action`. */
   readonly presentation?: 'action-picker';

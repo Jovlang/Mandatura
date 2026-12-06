@@ -17,8 +17,8 @@ export class ComposerInfoRow {
   private readonly linkedSlotEl: HTMLElement;
 
   constructor(private readonly containerEl: HTMLElement) {
-    this.containerEl.addClass('claudian-input-info-row');
-    this.linkedSlotEl = this.containerEl.createDiv({ cls: 'claudian-input-info-linked' });
+    this.containerEl.addClass('mandatura-input-info-row');
+    this.linkedSlotEl = this.containerEl.createDiv({ cls: 'mandatura-input-info-linked' });
   }
 
   setLinkedContent(item: ComposerInfoItem | null): void {
@@ -32,28 +32,28 @@ export class ComposerInfoRow {
   #renderSlot(slotEl: HTMLElement, item: ComposerInfoItem | null): void {
     const active = slotEl.ownerDocument.activeElement;
     const focusClass = active && slotEl.contains(active)
-      ? active.classList.contains('claudian-input-info-linked-remove')
-        ? 'claudian-input-info-linked-remove' : 'claudian-input-info-linked-main'
+      ? active.classList.contains('mandatura-input-info-linked-remove')
+        ? 'mandatura-input-info-linked-remove' : 'mandatura-input-info-linked-main'
       : null;
     slotEl.empty();
-    slotEl.toggleClass('claudian-input-info-linked--missing', item?.missing === true);
+    slotEl.toggleClass('mandatura-input-info-linked--missing', item?.missing === true);
     if (!item) return;
     const label = item.ariaLabel ?? item.label;
     const mainEl = slotEl.createEl('button', {
-      cls: 'claudian-input-info-linked-main',
+      cls: 'mandatura-input-info-linked-main',
       attr: { type: 'button', 'aria-label': label },
     });
     mainEl.addEventListener('click', () => item.onActivate(mainEl));
     if (item.icon) {
-      const iconEl = mainEl.createSpan({ cls: 'claudian-input-info-linked-icon' });
+      const iconEl = mainEl.createSpan({ cls: 'mandatura-input-info-linked-icon' });
       iconEl.setAttribute('aria-hidden', 'true');
       setIcon(iconEl, item.icon);
     }
-    mainEl.createSpan({ cls: 'claudian-input-info-linked-label', text: item.label });
+    mainEl.createSpan({ cls: 'mandatura-input-info-linked-label', text: item.label });
 
     if (item.onRemove) {
       const removeEl = slotEl.createEl('button', {
-        cls: 'claudian-input-info-linked-remove',
+        cls: 'mandatura-input-info-linked-remove',
         text: '×',
         attr: { type: 'button', 'aria-label': t('chat.removeItem', { item: label }) },
       });

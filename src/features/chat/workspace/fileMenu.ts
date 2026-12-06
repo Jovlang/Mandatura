@@ -15,7 +15,7 @@ export interface FileMenuHost {
   registerEvent(eventRef: EventRef): void;
 }
 
-export async function addFileToClaudian(host: FileMenuHost, file: TFile): Promise<boolean> {
+export async function addFileToMandatura(host: FileMenuHost, file: TFile): Promise<boolean> {
   try {
     await host.activateView();
     const appended = host.getView()?.appendToActiveInput(formatComposerWikilink(file.path)) ?? false;
@@ -37,7 +37,7 @@ export function registerFileMenu(host: FileMenuHost): void {
       menu.addItem((item) => item
         .setTitle(t('plugin.addFile'))
         .setIcon('message-square-plus')
-        .onClick(() => addFileToClaudian(host, file)));
+        .onClick(() => addFileToMandatura(host, file)));
     }),
   );
 }

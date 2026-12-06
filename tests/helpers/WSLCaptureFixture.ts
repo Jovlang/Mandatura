@@ -18,7 +18,7 @@ export async function createWSLCaptureFixture(
   executable: string,
   onFinished: (cleanup: () => Promise<void>) => void = onTestFinished,
 ) {
-  const root = await fs.mkdtemp(path.join(tmpdir(), 'claudian-capture-'));
+  const root = await fs.mkdtemp(path.join(tmpdir(), 'mandatura-capture-'));
   // Bash and BusyBox select their sh behavior from argv[0], including through a symlink.
   const shell = path.join(root, 'sh');
   await fs.symlink(executable, shell);
@@ -71,7 +71,7 @@ export async function createWSLCaptureFixture(
   const fixture = {
     root, launchOptions, start, captureFile, captureStarted,
     async startup(body: string) {
-      await fs.writeFile(path.join(root, '.bashrc'), `printf '%s' "$CLAUDIAN_WSL_ENV_FILE" > "$HOME/capture-path.tmp"
+      await fs.writeFile(path.join(root, '.bashrc'), `printf '%s' "$MANDATURA_WSL_ENV_FILE" > "$HOME/capture-path.tmp"
 printf '%s' "$$" > "$HOME/capture-pid.tmp"
 mv "$HOME/capture-pid.tmp" "$HOME/capture-pid"
 mv "$HOME/capture-path.tmp" "$HOME/capture-path"

@@ -13,7 +13,7 @@ function getRuntimeContext(
   const trimmedUserName = userName?.trim();
   const vaultOwner = trimmedUserName ? `**${trimmedUserName}**'s` : "the user's";
   const lines = [
-    `You are BetterAgent, operating inside ${vaultOwner} Obsidian Vault. The current working directory is the Vault root.`,
+    `You are Mandatura, operating inside ${vaultOwner} Obsidian Vault. The current working directory is the Vault root.`,
   ];
   if (vaultPath) {
     lines.push(`Vault absolute path: ${vaultPath}`);

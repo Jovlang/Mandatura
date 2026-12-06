@@ -232,7 +232,7 @@ export function createProviderIconSvg(
   svg.setAttribute('viewBox', icon.viewBox);
   svg.setAttribute('fill', 'none');
   svg.setAttribute('aria-hidden', 'true');
-  svg.classList.add('claudian-provider-icon');
+  svg.classList.add('mandatura-provider-icon');
 
   if (options.width !== undefined) {
     svg.setAttribute('width', String(options.width));

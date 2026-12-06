@@ -7,25 +7,25 @@ export function renderWelcomeContent(
 ): void {
   welcomeEl.empty();
   welcomeEl.createDiv({
-    cls: 'claudian-welcome-brand claudian-welcome-text',
+    cls: 'mandatura-welcome-brand mandatura-welcome-text',
     text: t('plugin.name'),
   });
 
   if (greeting) {
     welcomeEl.createDiv({
-      cls: 'claudian-welcome-greeting claudian-welcome-text',
+      cls: 'mandatura-welcome-greeting mandatura-welcome-text',
       text: greeting,
     });
   }
 
-  welcomeEl.createDiv({ cls: 'claudian-welcome-linked-content' });
+  welcomeEl.createDiv({ cls: 'mandatura-welcome-linked-content' });
 }
 
 export function createWelcomeElement(
   parentEl: HTMLElement,
   greeting?: string,
 ): HTMLElement {
-  const welcomeEl = parentEl.createDiv({ cls: 'claudian-welcome' });
+  const welcomeEl = parentEl.createDiv({ cls: 'mandatura-welcome' });
   renderWelcomeContent(welcomeEl, greeting);
   return welcomeEl;
 }

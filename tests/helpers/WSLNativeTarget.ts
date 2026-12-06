@@ -15,6 +15,6 @@ export function hasNativeWSL(): boolean {
       } catch { /* Optional on developer machines. */ }
     }
   }
-  if (!available && process.env.CLAUDIAN_REQUIRE_WSL === '1') throw new Error('The WSL CI job requires a running distro; native tests must not skip.');
+  if (!available && process.env.MANDATURA_REQUIRE_WSL === '1') throw new Error('The WSL CI job requires a running distro; native tests must not skip.');
   return available;
 }

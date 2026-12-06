@@ -1,5 +1,5 @@
 /**
- * Claudian - Date Utilities
+ * Mandatura - Date Utilities
  *
  * Date formatting helpers for system prompts.
  */

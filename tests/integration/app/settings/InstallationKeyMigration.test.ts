@@ -1,20 +1,20 @@
 import { DesktopVault } from '@test/helpers/core/DesktopVault';
 
-const CLAUDIAN_SETTINGS_PATH = '.betteragent/claudian-settings.json';
+const MANDATURA_SETTINGS_PATH = '.mandatura/mandatura-settings.json';
 let vault: DesktopVault;
 const platform = process.platform;
 let originalSeed: string | null;
 
 beforeEach(async () => {
-  originalSeed = window.localStorage.getItem('claudian.deviceSettingsKey');
-  window.localStorage.setItem('claudian.deviceSettingsKey', 'device:legacy');
+  originalSeed = window.localStorage.getItem('mandatura.deviceSettingsKey');
+  window.localStorage.setItem('mandatura.deviceSettingsKey', 'device:legacy');
   vi.resetModules();
   vault = await DesktopVault.create();
 });
 afterEach(async () => {
   Object.defineProperty(process, 'platform', { value: platform });
-  if (originalSeed === null) window.localStorage.removeItem('claudian.deviceSettingsKey');
-  else window.localStorage.setItem('claudian.deviceSettingsKey', originalSeed);
+  if (originalSeed === null) window.localStorage.removeItem('mandatura.deviceSettingsKey');
+  else window.localStorage.setItem('mandatura.deviceSettingsKey', originalSeed);
   vi.resetModules();
   await vault.dispose();
 });
@@ -22,10 +22,10 @@ afterEach(async () => {
 async function migrationFixture() {
   await import('@test/helpers/registeredCodex');
   const identity = await import('@/core/device/InstallationKey');
-  const { ClaudianSettingsStorage } = await import('@/app/settings/ClaudianSettingsStorage');
-  const { DEFAULT_CLAUDIAN_SETTINGS } = await import('@test/helpers/defaultSettings');
+  const { MandaturaSettingsStorage } = await import('@/app/settings/MandaturaSettingsStorage');
+  const { DEFAULT_MANDATURA_SETTINGS } = await import('@test/helpers/defaultSettings');
   const { getCodexProviderSettings } = await import('@/providers/codex/settings');
-  return { identity, storage: new ClaudianSettingsStorage(vault.files, DEFAULT_CLAUDIAN_SETTINGS), getCodexProviderSettings };
+  return { identity, storage: new MandaturaSettingsStorage(vault.files, DEFAULT_MANDATURA_SETTINGS), getCodexProviderSettings };
 }
 
 it('migrates the real persisted legacy seed to its portable key without overwriting existing settings', async () => {
@@ -34,7 +34,7 @@ it('migrates the real persisted legacy seed to its portable key without overwrit
       const portableKey = identity.getInstallationKey();
       expect(portableKey).toBe('device-4f4ce3d74445ceee8c159e76a40da475ce1db9742019ba1d6f35f0142b99671b');
       expect(identity.getLegacyDeviceSettingsKey()).toBe('device:legacy');
-      await vault.write(CLAUDIAN_SETTINGS_PATH, JSON.stringify({
+      await vault.write(MANDATURA_SETTINGS_PATH, JSON.stringify({
         lastSelectedChatModel: null,
         providerConfigs: {
           codex: {
@@ -51,7 +51,7 @@ it('migrates the real persisted legacy seed to its portable key without overwrit
 
       const result = await storage.load();
       const codexSettings = getCodexProviderSettings(result);
-      const persisted = JSON.parse(await vault.read(CLAUDIAN_SETTINGS_PATH));
+      const persisted = JSON.parse(await vault.read(MANDATURA_SETTINGS_PATH));
 
       expect(codexSettings.cliPathsByHost).toEqual({
         [portableKey]: '/portable/codex',

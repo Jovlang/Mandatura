@@ -37,7 +37,7 @@ interface SessionStatus {
 /**
  * Whether a session's cached history and provider session match its native history. `current` holds the
  * revision they last matched: read when a presentation first loads them and whenever their own main work
- * settles. `stale` means it changed outside Claudian; only a completed reload clears it, from the revision
+ * settles. `stale` means it changed outside Mandatura; only a completed reload clears it, from the revision
  * read just before that reload's hydration.
  */
 type NativeHistoryFreshness =
@@ -117,7 +117,7 @@ export class SessionRuntimePool {
 
   /**
    * A local write must follow the revision read that distinguishes earlier external work. False when
-   * native history changed outside Claudian since the session last matched it.
+   * native history changed outside Mandatura since the session last matched it.
    */
   async awaitNativeHistoryBaseline(runtime: ChatSessionRuntime): Promise<boolean> {
     const record = this.records.get(runtime);
@@ -144,7 +144,7 @@ export class SessionRuntimePool {
 
   /**
    * Before a presentation shows a conversation's idle session, drops its cached history and provider
-   * session when native history changed outside Claudian since they last matched it, so the history is
+   * session when native history changed outside Mandatura since they last matched it, so the history is
    * read again and the next send resumes from it. Detached sessions are evicted; the presentation that
    * holds `attachment` keeps its model, which loads the history again in place, refusing main sends until
    * the check and reload end. A revision that can no longer be read after one was known counts as
@@ -248,7 +248,7 @@ export class SessionRuntimePool {
 
   /**
    * The read after the session's own work absorbs what that work wrote. A change already made outside
-   * Claudian before the work started must not be absorbed with it, so it is checked for first.
+   * Mandatura before the work started must not be absorbed with it, so it is checked for first.
    */
   private checkBeforeOwnWork(record: SessionRecord): void {
     const id = record.runtime.conversationId;

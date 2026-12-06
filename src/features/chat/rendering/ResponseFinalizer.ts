@@ -45,13 +45,13 @@ export class ResponseFinalizer {
       automaticNotification, earlierMessages, hasContinuation, finalBlockCount } = getResponseLayout(msg, messages, collapse, index);
     const precedingNotificationHistory = notificationPredecessor
       ? this.findMessageEl(notificationPredecessor.id)?.querySelector<HTMLElement>(
-        '.claudian-task-notification .claudian-work-history',
+        '.mandatura-task-notification .mandatura-work-history',
       ) ?? null : null;
     if (automaticNotification && canCollapse) {
       let history: HTMLElement | null = precedingNotificationHistory;
       for (const child of Array.from(contentEl.children) as HTMLElement[]) {
         if (getResponseElementKind(child) === 'notification') {
-          history = child.querySelector<HTMLElement>('.claudian-work-history');
+          history = child.querySelector<HTMLElement>('.mandatura-work-history');
         } else if (history && getResponseElementKind(child) !== 'text'
           && getResponseElementKind(child) !== 'citations') {
           history.appendChild(child);
@@ -62,11 +62,11 @@ export class ResponseFinalizer {
       // Keep the disclosure at the start of its response and fold consumed
       // notifications with the work around them, preserving transcript order.
       const workContentEl = hasContinuation && earlierMessages.length
-        ? this.findMessageEl(earlierMessages[0].id)?.querySelector<HTMLElement>('.claudian-message-content') ?? contentEl : contentEl;
+        ? this.findMessageEl(earlierMessages[0].id)?.querySelector<HTMLElement>('.mandatura-message-content') ?? contentEl : contentEl;
       const earlierEls = earlierMessages.flatMap(message => {
         const el = this.findMessageEl(message.id);
         if (!el) return [];
-        const previousContent = el.querySelector<HTMLElement>('.claudian-message-content');
+        const previousContent = el.querySelector<HTMLElement>('.mandatura-message-content');
         const previousChildren = previousContent ? Array.from(previousContent.children) as HTMLElement[] : [];
         // A Stop hook inside an earlier message splits the turn there, keeping that message's reply in place.
         return previousContent === workContentEl
@@ -125,9 +125,9 @@ export class ResponseFinalizer {
     folded: readonly HTMLElement[],
     label: string | ((header: HTMLElement) => void),
   ): void {
-    const wrapper = parent.createDiv({ cls: 'claudian-work', attr: { 'data-work-message-id': msg.id } });
+    const wrapper = parent.createDiv({ cls: 'mandatura-work', attr: { 'data-work-message-id': msg.id } });
     parent.insertBefore(wrapper, before);
-    const history = this.#createDisclosure(wrapper, 'claudian-work-history', label);
+    const history = this.#createDisclosure(wrapper, 'mandatura-work-history', label);
     for (const el of folded) {
       // An interrupted turn's header is its interrupt indicator, which the body no longer repeats.
       if (getResponseElementKind(el) === 'interrupt') el.remove();
@@ -137,8 +137,8 @@ export class ResponseFinalizer {
 
   /** A collapsed notification whose Markdown renders on first expansion. */
   renderTaskNotification(contentEl: HTMLElement, content: string): void {
-    const wrapper = markResponseElement(contentEl.createDiv({ cls: 'claudian-task-notification' }), 'notification');
-    const history = this.#createDisclosure(wrapper, 'claudian-task-notification', t('chat.taskNotification'), () => {
+    const wrapper = markResponseElement(contentEl.createDiv({ cls: 'mandatura-task-notification' }), 'notification');
+    const history = this.#createDisclosure(wrapper, 'mandatura-task-notification', t('chat.taskNotification'), () => {
       void this.renderContent(body, content);
     });
     const body = history.createDiv({ text: content });
@@ -150,11 +150,11 @@ export class ResponseFinalizer {
     label: string | ((header: HTMLElement) => void),
     onFirstExpand?: () => void,
   ): HTMLElement {
-    const header = wrapper.createEl('button', { cls: 'claudian-work-header' });
+    const header = wrapper.createEl('button', { cls: 'mandatura-work-header' });
     if (typeof label === 'string') header.setText(label);
     else label(header);
     const history = wrapper.createDiv({
-      cls: 'claudian-work-history', attr: { id: `${idPrefix}-${nextHistoryId++}` },
+      cls: 'mandatura-work-history', attr: { id: `${idPrefix}-${nextHistoryId++}` },
     });
     setupDisclosureButton(header, history, { onFirstExpand });
     return history;

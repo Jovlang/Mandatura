@@ -1,5 +1,5 @@
 import type { ProviderId } from '@/core/providers/types';
-import type { ClaudianSettings } from '@/core/types';
+import type { MandaturaSettings } from '@/core/types';
 import type { ChatViewHost } from '@/features/chat/ChatFeatureHost';
 
 export interface ChatViewPublisherDeps {
@@ -17,7 +17,7 @@ export class ChatViewPublisher {
    * Refreshes chat presentation after a settings commit. Every refresh is attempted; failures
    * are reported together and never roll the committed settings back.
    */
-  publishSettings(settings: Readonly<ClaudianSettings>, previous: Readonly<ClaudianSettings>): void {
+  publishSettings(settings: Readonly<MandaturaSettings>, previous: Readonly<MandaturaSettings>): void {
     const errors: unknown[] = [];
     const publish = (refresh: () => void): void => {
       try { refresh(); } catch (error) { errors.push(error); }

@@ -36,7 +36,7 @@ class ConfirmModal extends AccessibleModal {
 
   onOpen() {
     this.setTitle(t('common.confirm'));
-    this.modalEl.addClass('claudian-confirm-modal');
+    this.modalEl.addClass('mandatura-confirm-modal');
     if (this.modalClass) this.modalEl.addClass(this.modalClass);
 
     this.contentEl.createEl('p', { text: this.message });

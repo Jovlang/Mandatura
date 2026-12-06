@@ -16,25 +16,25 @@ export function renderCitationGroup(
   parentEl: HTMLElement,
   citations: CitationGroup,
 ): HTMLElement {
-  const wrapperEl = markResponseElement(parentEl.createDiv({ cls: 'claudian-citations' }), 'citations');
-  const headerEl = wrapperEl.createDiv({ cls: 'claudian-citations-header' });
+  const wrapperEl = markResponseElement(parentEl.createDiv({ cls: 'mandatura-citations' }), 'citations');
+  const headerEl = wrapperEl.createDiv({ cls: 'mandatura-citations-header' });
 
-  headerEl.createSpan({ cls: 'claudian-citations-chevron', text: '\u203a' });
-  headerEl.createSpan({ cls: 'claudian-citations-label', text: t('chat.citations.memoryUsed') });
+  headerEl.createSpan({ cls: 'mandatura-citations-chevron', text: '\u203a' });
+  headerEl.createSpan({ cls: 'mandatura-citations-label', text: t('chat.citations.memoryUsed') });
   headerEl.createSpan({
-    cls: 'claudian-citations-count',
+    cls: 'mandatura-citations-count',
     text: t(citations.entries.length === 1 ? 'chat.citations.source' : 'chat.citations.sources', { count: citations.entries.length }),
   });
 
-  const contentEl = wrapperEl.createDiv({ cls: 'claudian-citations-content' });
+  const contentEl = wrapperEl.createDiv({ cls: 'mandatura-citations-content' });
   for (const entry of citations.entries) {
-    const entryEl = contentEl.createDiv({ cls: 'claudian-citation-entry' });
+    const entryEl = contentEl.createDiv({ cls: 'mandatura-citation-entry' });
     entryEl.createDiv({
-      cls: 'claudian-citation-location',
+      cls: 'mandatura-citation-location',
       text: formatCitationLocation(entry),
     });
     if (entry.note) {
-      entryEl.createDiv({ cls: 'claudian-citation-note', text: entry.note });
+      entryEl.createDiv({ cls: 'mandatura-citation-note', text: entry.note });
     }
   }
 

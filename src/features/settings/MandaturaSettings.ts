@@ -7,7 +7,7 @@ import { ProviderWorkspaceRegistry } from '@/core/providers/ProviderWorkspaceReg
 import type { ProviderId, ProviderSettingsTabRenderHandle } from '@/core/providers/types';
 import type {
   ChatViewPlacement,
-  ClaudianSettings,
+  MandaturaSettings,
   SessionAutoArchiveAfter,
 } from '@/core/types/settings';
 import { type SkillsSettingsHost, SkillsSettingsTab } from '@/features/agent-skills/SkillsSettingsTab';
@@ -28,7 +28,7 @@ type SettingsTabId = 'general' | 'providers' | 'skills';
 /** The shared host plus the capabilities of panels this tab renders. */
 export type SettingsFeatureHost = FeatureHost & SkillsSettingsHost;
 
-export class ClaudianSettingTab extends PluginSettingTab {
+export class MandaturaSettingTab extends PluginSettingTab {
   private readonly host: SettingsFeatureHost;
   private activeTab: SettingsTabId = 'general';
   private activeProviderTab: ProviderId | null = null;
@@ -37,7 +37,7 @@ export class ClaudianSettingTab extends PluginSettingTab {
   private renderGeneration = 0;
   private readonly providerSettingsRenders = new Map<ProviderId, ProviderSettingsTabRenderHandle>();
   private skillsTab: SkillsSettingsTab | null = null;
-  private readonly textEdits: DebouncedSettingsWriter<ClaudianSettings>;
+  private readonly textEdits: DebouncedSettingsWriter<MandaturaSettings>;
 
   constructor(app: App, plugin: Plugin, host: SettingsFeatureHost) {
     super(app, plugin);
@@ -70,10 +70,10 @@ export class ClaudianSettingTab extends PluginSettingTab {
     this.disposeSkillsTab();
     const renderGeneration = ++this.renderGeneration;
     containerEl.empty();
-    containerEl.addClass('claudian-settings');
+    containerEl.addClass('mandatura-settings');
     const settingItems = containerEl.parentElement;
     if (settingItems?.classList.contains('setting-items')) {
-      settingItems.classList.add('claudian-settings-items');
+      settingItems.classList.add('mandatura-settings-items');
     }
     this.refreshTitleModelOptions = null;
     this.syncProviderEnablement = null;
@@ -89,18 +89,18 @@ export class ClaudianSettingTab extends PluginSettingTab {
       this.activeProviderTab = preferredProvider;
     }
 
-    const tabBar = containerEl.createDiv({ cls: 'claudian-settings-tabs' });
+    const tabBar = containerEl.createDiv({ cls: 'mandatura-settings-tabs' });
     const tabButtons = new Map<SettingsTabId, HTMLButtonElement>();
     const tabContents = new Map<SettingsTabId, HTMLDivElement>();
     const providersContent = containerEl.createDiv({
-      cls: `claudian-settings-tab-content${this.activeTab === 'providers' ? ' claudian-settings-tab-content--active' : ''}`,
+      cls: `mandatura-settings-tab-content${this.activeTab === 'providers' ? ' mandatura-settings-tab-content--active' : ''}`,
     });
     tabContents.set('providers', providersContent);
     const providerTabBar = providerTabs.length > 1
-      ? providersContent.createDiv({ cls: 'claudian-settings-provider-tabs' })
+      ? providersContent.createDiv({ cls: 'mandatura-settings-provider-tabs' })
       : null;
     const providerContentHost = providersContent.createDiv({
-      cls: 'claudian-settings-provider-content-host',
+      cls: 'mandatura-settings-provider-content-host',
     });
     const providerButtons = new Map<ProviderId, HTMLButtonElement>();
     const providerContents = new Map<ProviderId, HTMLDivElement>();
@@ -108,7 +108,7 @@ export class ClaudianSettingTab extends PluginSettingTab {
     // Disabled providers keep only their installation card; later sections collapse until enabled.
     const syncProviderEnablement = (providerId: ProviderId): void => {
       providerContents.get(providerId)?.toggleClass(
-        'claudian-settings-provider-content--disabled',
+        'mandatura-settings-provider-content--disabled',
         !ProviderRegistry.isEnabled(providerId, this.host.settings),
       );
     };
@@ -121,7 +121,7 @@ export class ClaudianSettingTab extends PluginSettingTab {
       renderedProviderIds.add(providerId);
       providerContent.empty();
       providerContent.createDiv({
-        cls: 'claudian-settings-provider-loading',
+        cls: 'mandatura-settings-provider-loading',
         text: `Loading ${ProviderRegistry.getProviderDisplayName(providerId)} settings...`,
       });
 
@@ -153,7 +153,7 @@ export class ClaudianSettingTab extends PluginSettingTab {
         providerContent.empty();
         const message = error instanceof Error ? error.message : 'Unknown error';
         providerContent.createDiv({
-          cls: 'claudian-setting-validation claudian-setting-validation-error',
+          cls: 'mandatura-setting-validation mandatura-setting-validation-error',
           text: t('settings.providerSettings.loadFailed', { message }),
         });
       }
@@ -164,7 +164,7 @@ export class ClaudianSettingTab extends PluginSettingTab {
         ? ProviderRegistry.getProviderDisplayName(providerTabs[0])
         : t(`settings.tabs.${id}`);
       const button = tabBar.createEl('button', {
-        cls: `claudian-settings-tab${id === this.activeTab ? ' claudian-settings-tab--active' : ''}`,
+        cls: `mandatura-settings-tab${id === this.activeTab ? ' mandatura-settings-tab--active' : ''}`,
         text: label,
       });
       button.addEventListener('click', () => {
@@ -172,8 +172,8 @@ export class ClaudianSettingTab extends PluginSettingTab {
         this.skillsTab?.flush();
         this.activeTab = id;
         for (const tabId of tabIds) {
-          tabButtons.get(tabId)?.toggleClass('claudian-settings-tab--active', tabId === id);
-          tabContents.get(tabId)?.toggleClass('claudian-settings-tab-content--active', tabId === id);
+          tabButtons.get(tabId)?.toggleClass('mandatura-settings-tab--active', tabId === id);
+          tabContents.get(tabId)?.toggleClass('mandatura-settings-tab-content--active', tabId === id);
         }
         if (id === 'providers' && this.activeProviderTab) {
           void renderProviderTab(this.activeProviderTab);
@@ -185,7 +185,7 @@ export class ClaudianSettingTab extends PluginSettingTab {
 
     for (const id of tabIds.filter(id => id !== 'providers')) {
       const content = containerEl.createDiv({
-        cls: `claudian-settings-tab-content claudian-settings-${id}${id === this.activeTab ? ' claudian-settings-tab-content--active' : ''}`,
+        cls: `mandatura-settings-tab-content mandatura-settings-${id}${id === this.activeTab ? ' mandatura-settings-tab-content--active' : ''}`,
       });
       tabContents.set(id, content);
     }
@@ -208,7 +208,7 @@ export class ClaudianSettingTab extends PluginSettingTab {
 
     for (const providerId of providerTabs) {
       const content = providerContentHost.createDiv({
-        cls: `claudian-settings-provider-content${providerId === this.activeProviderTab ? ' claudian-settings-provider-content--active' : ''}`,
+        cls: `mandatura-settings-provider-content${providerId === this.activeProviderTab ? ' mandatura-settings-provider-content--active' : ''}`,
       });
       providerContents.set(providerId, content);
       if (!providerTabBar) continue;
@@ -217,21 +217,21 @@ export class ClaudianSettingTab extends PluginSettingTab {
       // A tab shows its provider's icon; the name stays its accessible name and hover tooltip.
       const button = providerTabBar.createEl('button', {
         attr: { 'aria-label': providerName, 'data-provider': providerId, type: 'button' },
-        cls: `claudian-settings-provider-tab${providerIcon ? ' claudian-settings-provider-tab--icon' : ''}${providerId === this.activeProviderTab ? ' claudian-settings-provider-tab--active' : ''}`,
+        cls: `mandatura-settings-provider-tab${providerIcon ? ' mandatura-settings-provider-tab--icon' : ''}${providerId === this.activeProviderTab ? ' mandatura-settings-provider-tab--active' : ''}`,
         ...(providerIcon ? {} : { text: providerName }),
       });
       if (providerIcon) {
-        createProviderIconSvg(providerIcon, { className: 'claudian-settings-provider-icon', dataProvider: providerId, parent: button });
+        createProviderIconSvg(providerIcon, { className: 'mandatura-settings-provider-icon', dataProvider: providerId, parent: button });
       }
       button.addEventListener('click', () => {
         this.activeProviderTab = providerId;
         for (const candidate of providerTabs) {
           providerButtons.get(candidate)?.toggleClass(
-            'claudian-settings-provider-tab--active',
+            'mandatura-settings-provider-tab--active',
             candidate === providerId,
           );
           providerContents.get(candidate)?.toggleClass(
-            'claudian-settings-provider-content--active',
+            'mandatura-settings-provider-content--active',
             candidate === providerId,
           );
         }
@@ -247,7 +247,7 @@ export class ClaudianSettingTab extends PluginSettingTab {
     return () => {
       if (renderGeneration !== this.renderGeneration) return;
       void this.textEdits.flush();
-      settingItems?.classList.remove('claudian-settings-items');
+      settingItems?.classList.remove('mandatura-settings-items');
       this.renderGeneration += 1;
       this.disposeProviderSettingsRenders();
       this.disposeSkillsTab();
@@ -354,7 +354,7 @@ export class ClaudianSettingTab extends PluginSettingTab {
     new AccessibleSetting(container)
       .setName(t('settings.pluginRenderedFenceLanguages.name'))
       .setDesc(t('settings.pluginRenderedFenceLanguages.desc'))
-      .setClass('claudian-settings-textarea')
+      .setClass('mandatura-settings-textarea')
       .addTextArea((text) => {
         text
           .setValue(textDraft.pluginRenderedFenceLanguages.join('\n'))
@@ -404,7 +404,7 @@ export class ClaudianSettingTab extends PluginSettingTab {
         .addDropdown((dropdown) => {
           dropdown.selectEl.setAttribute('aria-label', t('settings.titleModel.name'));
           const warning = dropdown.selectEl.parentElement!.createDiv();
-          warning.className = 'claudian-setting-validation claudian-setting-validation-warning';
+          warning.className = 'mandatura-setting-validation mandatura-setting-validation-warning';
           warning.setAttribute('role', 'status');
           warning.setAttribute('aria-live', 'polite');
           warning.textContent = t('settings.titleModel.unavailableWarning');
@@ -482,7 +482,7 @@ export class ClaudianSettingTab extends PluginSettingTab {
     new AccessibleSetting(container)
       .setName(t('settings.systemPrompt.name'))
       .setDesc(t('settings.systemPrompt.desc'))
-      .setClass('claudian-settings-textarea')
+      .setClass('mandatura-settings-textarea')
       .addTextArea((text) => {
         text
           .setPlaceholder(t('settings.systemPrompt.name'))
@@ -502,7 +502,7 @@ export class ClaudianSettingTab extends PluginSettingTab {
     new AccessibleSetting(container)
       .setName(t('settings.excludedTags.name'))
       .setDesc(t('settings.excludedTags.desc'))
-      .setClass('claudian-settings-textarea')
+      .setClass('mandatura-settings-textarea')
       .addTextArea((text) => {
         text
           .setPlaceholder('System\nprivate\ndraft')
@@ -532,7 +532,7 @@ export class ClaudianSettingTab extends PluginSettingTab {
               settings.mediaFolder = value.trim();
             });
           });
-        text.inputEl.addClass('claudian-settings-media-input');
+        text.inputEl.addClass('mandatura-settings-media-input');
         text.inputEl.addEventListener('blur', () => {
           void this.textEdits.flush();
         });
@@ -554,7 +554,7 @@ export class ClaudianSettingTab extends PluginSettingTab {
     new AccessibleSetting(container)
       .setName(t('settings.navMappings.name'))
       .setDesc(t('settings.navMappings.desc'))
-      .setClass('claudian-settings-textarea')
+      .setClass('mandatura-settings-textarea')
       .addTextArea((text) => {
         let pendingValue = buildNavMappingText(this.host.settings.keyboardNavigation);
         let saveTimeout: number | null = null;

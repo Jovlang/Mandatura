@@ -1,6 +1,6 @@
 import '@test/helpers/registeredCodex';
 
-import { DEFAULT_CLAUDIAN_SETTINGS } from '@test/helpers/defaultSettings';
+import { DEFAULT_MANDATURA_SETTINGS } from '@test/helpers/defaultSettings';
 import { FakeSideBackend, waitFor } from '@test/helpers/features/chat/SideChatSessionHarness';
 import { testDate } from '@test/helpers/testClock';
 
@@ -31,7 +31,7 @@ function fixture() {
     deleteCurrentMetadata: vi.fn().mockResolvedValue(undefined),
     assignMetadataToDevice: vi.fn().mockResolvedValue(undefined),
   };
-  const settings = structuredClone(DEFAULT_CLAUDIAN_SETTINGS);
+  const settings = structuredClone(DEFAULT_MANDATURA_SETTINGS);
   const repository = new ConversationRepository({
     providers: ProviderRegistry,
     providerSettings: ProviderSettingsCoordinator,

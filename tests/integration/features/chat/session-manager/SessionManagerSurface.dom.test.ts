@@ -72,7 +72,7 @@ it('follows the left sidebar theme token through theme changes and releases its 
   const navigation = document.body.createDiv({ cls: 'mod-left-split' });
   navigation.style.setProperty('--nav-item-background-active', 'rgba(100, 100, 100, 0.2)');
   const { host, surface, workspace } = await createSurface();
-  const background = () => host.style.getPropertyValue('--claudian-session-background-active');
+  const background = () => host.style.getPropertyValue('--mandatura-session-background-active');
   try {
     expect(background()).toBe('rgba(100, 100, 100, 0.2)');
     navigation.style.setProperty('--nav-item-background-active', 'transparent');
@@ -211,7 +211,7 @@ it.each([false, true])('keeps session navigation named and operable without tool
     fireEvent.keyDown(sidebar.getByRole('button', { name: 'Archive' }), { key: 'Enter' });
   }
   const archiveName = archived ? 'Sessions' : 'Archive';
-  const list = host.querySelector('.claudian-history-list')!;
+  const list = host.querySelector('.mandatura-history-list')!;
   expect(within(list as HTMLElement).getByText(archived ? 'Archived' : 'Sessions')).toBeTruthy();
 
   for (const name of ['New', 'Search', archiveName]) {

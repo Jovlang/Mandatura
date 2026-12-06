@@ -32,7 +32,7 @@ export async function checkHost(cdp, { vault, artifactDir, signal, check }) {
         events: state.events.slice(state.start),
       };
     };
-    window.__claudianSmokeScopes = state;
+    window.__mandaturaSmokeScopes = state;
     for (const method of ['pushScope','popScope']) {
       state.original[method] = app.keymap[method];
       app.keymap[method] = function(scope) {
@@ -47,7 +47,7 @@ export async function checkHost(cdp, { vault, artifactDir, signal, check }) {
 
   const ownerRun = randomUUID();
   let ownerAction = 0;
-  const scopeSnapshot = () => evaluate('__claudianSmokeScopes.snapshot()');
+  const scopeSnapshot = () => evaluate('__mandaturaSmokeScopes.snapshot()');
   async function assertOwner(node, owner, marker) {
     const snapshot = await scopeSnapshot();
     assert.equal(snapshot.window, owner, 'The registry retains the captured window');
@@ -65,10 +65,10 @@ export async function checkHost(cdp, { vault, artifactDir, signal, check }) {
 
   async function modal(label, open, name, { field, ready } = {}) {
     return check(label, async () => {
-      const marker = { key: `__claudianSmokeOwner_${ownerRun}_${++ownerAction}`, token: randomUUID() };
+      const marker = { key: `__mandaturaSmokeOwner_${ownerRun}_${++ownerAction}`, token: randomUUID() };
       try {
         const baseline = await evaluate(`(() => {
-          const state = __claudianSmokeScopes;
+          const state = __mandaturaSmokeScopes;
           state.ownerWindow = activeWindow;
           state.start = state.events.length;
           const key = ${JSON.stringify(marker.key)};
@@ -84,8 +84,8 @@ export async function checkHost(cdp, { vault, artifactDir, signal, check }) {
         if (field) {
           await cdp.onNode(await cdp.waitFor('textbox', field), `function(){
             const win=this.ownerDocument.defaultView;
-            win.__claudianSmokeFieldEvents=[];this.focus();
-            this.addEventListener('keydown',event=>win.__claudianSmokeFieldEvents.push({key:event.key,prevented:event.defaultPrevented,connected:this.isConnected,targetSame:event.target===this}));
+            win.__mandaturaSmokeFieldEvents=[];this.focus();
+            this.addEventListener('keydown',event=>win.__mandaturaSmokeFieldEvents.push({key:event.key,prevented:event.defaultPrevented,connected:this.isConnected,targetSame:event.target===this}));
           }`);
         }
         if (ready) await ready();
@@ -108,12 +108,12 @@ export async function checkHost(cdp, { vault, artifactDir, signal, check }) {
         assert.deepEqual(events.slice(0, -1), beforeEscape.events, 'No unknown Scope transitions during Escape');
         assert.deepEqual(events.at(-1), { method: 'popScope', id: modalId, window: baseline.window }, 'Escape releases the same owned modal Scope exactly once');
         assertStack(restored, baseline, 'Escape restores the exact current and ordered previous Scope identities');
-        const fieldEvents = field ? await cdp.evaluate(dialog.page, 'window.__claudianSmokeFieldEvents') : undefined;
+        const fieldEvents = field ? await cdp.evaluate(dialog.page, 'window.__mandaturaSmokeFieldEvents') : undefined;
         if (field) assert.deepEqual(fieldEvents, [{ key: 'Escape', prevented: true, connected: false, targetSame: true }], 'Host capture must close once before the original event reaches the detached field');
         return { name, baseline, beforeEscape, restored, events, ...(fieldEvents ? { fieldEvents } : {}) };
       } finally {
         await evaluate(`(() => {
-          const owner = __claudianSmokeScopes.ownerWindow;
+          const owner = __mandaturaSmokeScopes.ownerWindow;
           const key = ${JSON.stringify(marker.key)};
           if (Object.hasOwn(owner, key) && owner[key] === ${JSON.stringify(marker.token)}) delete owner[key];
         })()`);
@@ -124,16 +124,16 @@ export async function checkHost(cdp, { vault, artifactDir, signal, check }) {
   await check('plugin-load', async () => {
     // Bootstrap already seeded restricted-mode trust before enabling either plugin.
     assert.equal(await evaluate('app.plugins.isEnabled()'), true);
-    await until(() => evaluate('!!app.plugins.plugins.betteragent && !!window.__claudianSmokeProbe'), 'plugins enabled', signal);
-    return evaluate('({hostVersion:__claudianSmokeProbe.hostVersion,pluginVersion:app.plugins.plugins.betteragent.manifest.version})');
+    await until(() => evaluate('!!app.plugins.plugins.mandatura && !!window.__mandaturaSmokeProbe'), 'plugins enabled', signal);
+    return evaluate('({hostVersion:__mandaturaSmokeProbe.hostVersion,pluginVersion:app.plugins.plugins.mandatura.manifest.version})');
   });
-  await check('claudian-view', async () => {
-    await evaluate(`app.commands.executeCommandById('betteragent:open-view')`);
+  await check('mandatura-view', async () => {
+    await evaluate(`app.commands.executeCommandById('mandatura:open-view')`);
     await cdp.waitFor('textbox', 'Message');
-    assert.equal(await evaluate('app.workspace.getLeavesOfType("claudian-view").length'), 1);
+    assert.equal(await evaluate('app.workspace.getLeavesOfType("mandatura-view").length'), 1);
   });
   await check('settings-accessibility', async () => {
-    await evaluate(`app.setting.open();app.setting.openTabById('betteragent');true`);
+    await evaluate(`app.setting.open();app.setting.openTabById('mandatura');true`);
     const toggle = await cdp.waitFor('switch', 'Auto-generate conversation titles');
     const nodes = await cdp.tree(toggle.page);
     const switches = nodes.filter(node => !node.ignored && node.role?.value === 'switch');
@@ -169,31 +169,31 @@ export async function checkHost(cdp, { vault, artifactDir, signal, check }) {
   }, 'Image preview: smoke.png');
 
   // These use the exported production modules in the actual host. They do not test provider execution.
-  await modal('fork-module', () => evaluate('__claudianSmokeProbe.fork();true'), 'Fork conversation');
-  assert.equal(await evaluate('__claudianSmokeProbe.pending.then(()=>__claudianSmokeProbe.result)'), null);
+  await modal('fork-module', () => evaluate('__mandaturaSmokeProbe.fork();true'), 'Fork conversation');
+  assert.equal(await evaluate('__mandaturaSmokeProbe.pending.then(()=>__mandaturaSmokeProbe.result)'), null);
   await check('host-component-lifecycle', async () => {
-    const results = await evaluate('__claudianSmokeProbe.lifecycle()');
+    const results = await evaluate('__mandaturaSmokeProbe.lifecycle()');
     for (const [contract, passed] of Object.entries(results)) assert.equal(passed, true, contract);
     return results;
   });
   await check('view-close-reopen', async () => {
-    await evaluate(`window.__claudianSmokeOldView=app.workspace.getLeavesOfType('claudian-view')[0].view;app.workspace.getLeavesOfType('claudian-view')[0].detach();`);
+    await evaluate(`window.__mandaturaSmokeOldView=app.workspace.getLeavesOfType('mandatura-view')[0].view;app.workspace.getLeavesOfType('mandatura-view')[0].detach();`);
     await until(async () => !await cdp.locate('textbox', 'Message', false), 'view closes', signal);
-    assert.equal(await evaluate('app.workspace.getLeavesOfType("claudian-view").length'), 0);
-    await evaluate(`app.commands.executeCommandById('betteragent:open-view')`);
+    assert.equal(await evaluate('app.workspace.getLeavesOfType("mandatura-view").length'), 0);
+    await evaluate(`app.commands.executeCommandById('mandatura:open-view')`);
     await cdp.waitFor('textbox', 'Message');
-    assert.equal(await evaluate('app.workspace.getLeavesOfType("claudian-view").length'), 1);
-    assert.equal(await evaluate('app.workspace.getLeavesOfType("claudian-view")[0].view !== __claudianSmokeOldView'), true);
+    assert.equal(await evaluate('app.workspace.getLeavesOfType("mandatura-view").length'), 1);
+    assert.equal(await evaluate('app.workspace.getLeavesOfType("mandatura-view")[0].view !== __mandaturaSmokeOldView'), true);
   });
   await check('inline-editor', async () => {
-    await evaluate(`(async()=>{const leaf=app.workspace.getLeaf('tab');await leaf.openFile(app.vault.getAbstractFileByPath('Smoke.md'));app.workspace.setActiveLeaf(leaf,{focus:true});app.commands.executeCommandById('betteragent:inline-edit');})()`);
+    await evaluate(`(async()=>{const leaf=app.workspace.getLeaf('tab');await leaf.openFile(app.vault.getAbstractFileByPath('Smoke.md'));app.workspace.setActiveLeaf(leaf,{focus:true});app.commands.executeCommandById('mandatura:inline-edit');})()`);
     const input = await cdp.waitFor('textbox', 'Insert instructions');
     await cdp.escape(input.page);
     await until(async () => !await cdp.locate('textbox', 'Insert instructions', false), 'inline editor closes', signal);
   });
   await check('plugin-unload', async () => {
-    await evaluate(`(async()=>{await app.plugins.disablePlugin('claudian-smoke-probe');await app.plugins.disablePlugin('betteragent');for(const [method,original] of Object.entries(__claudianSmokeScopes.original))app.keymap[method]=original;})()`);
-    assert.equal(await evaluate('!!app.plugins.plugins.betteragent'), false);
+    await evaluate(`(async()=>{await app.plugins.disablePlugin('mandatura-smoke-probe');await app.plugins.disablePlugin('mandatura');for(const [method,original] of Object.entries(__mandaturaSmokeScopes.original))app.keymap[method]=original;})()`);
+    assert.equal(await evaluate('!!app.plugins.plugins.mandatura'), false);
   });
   await check('renderer-errors', () => {
     writeFileSync(path.join(artifactDir, 'renderer-errors.json'), JSON.stringify(cdp.errors, null, 2));

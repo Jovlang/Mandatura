@@ -483,8 +483,8 @@ export class StreamController {
     if (!state.currentContentEl) return;
     // Compaction is over; later waiting in this response shows ordinary flavor.
     this.thinkingIndicator.endExplicit();
-    const el = state.currentContentEl.createDiv({ cls: 'claudian-compact-boundary' });
-    el.createSpan({ cls: 'claudian-compact-boundary-label', text: 'Conversation compacted' });
+    const el = state.currentContentEl.createDiv({ cls: 'mandatura-compact-boundary' });
+    el.createSpan({ cls: 'mandatura-compact-boundary-label', text: 'Conversation compacted' });
   }
 
   // ============================================

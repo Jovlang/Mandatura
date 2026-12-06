@@ -18,7 +18,7 @@ import { enableTemporaryPlugins, stagePluginBootstrap } from './obsidian-smoke/b
 import { checkHost } from './obsidian-smoke/checks.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PREFIX = 'claudian-obsidian-smoke-';
+const PREFIX = 'mandatura-obsidian-smoke-';
 // The child omits HOME, so protect and inspect the OS account home independently of the parent env.
 const ACCOUNT_HOME = realpathSync(userInfo().homedir);
 const CLI_SOCKET = path.join(ACCOUNT_HOME, '.obsidian-cli.sock');
@@ -206,10 +206,10 @@ export async function runSmoke(options) {
       const installed = path.join(vault, '.obsidian', 'plugins', pluginId);
       for (const name of ['main.js', 'styles.css', 'manifest.json']) assert.deepEqual(readFileSync(path.join(installed, name)), readFileSync(path.join(checkout, name)), `${name} installed into temp vault`);
     });
-    const probeDir = path.join(vault, '.obsidian/plugins/claudian-smoke-probe');
+    const probeDir = path.join(vault, '.obsidian/plugins/mandatura-smoke-probe');
     mkdirSync(probeDir, { recursive: true });
     await build({ absWorkingDir: checkout, entryPoints: ['scripts/obsidian-smoke/probe.mjs'], outfile: path.join(probeDir, 'main.js'), bundle: true, platform: 'node', format: 'cjs', external: ['obsidian'], logLevel: 'silent' });
-    writeFileSync(path.join(probeDir, 'manifest.json'), JSON.stringify({ id: 'claudian-smoke-probe', name: 'Local smoke probe', version: '1.0.0', minAppVersion: '1.0.0', author: 'Claudian tests', isDesktopOnly: true }));
+    writeFileSync(path.join(probeDir, 'manifest.json'), JSON.stringify({ id: 'mandatura-smoke-probe', name: 'Local smoke probe', version: '1.0.0', minAppVersion: '1.0.0', author: 'Mandatura tests', isDesktopOnly: true }));
     writeFileSync(path.join(vault, 'Smoke.md'), '# Smoke fixture\n\nTemporary local host check.\n');
     const skillDir = path.join(vault, '.agents/skills/smoke-skill');
     mkdirSync(skillDir, { recursive: true });

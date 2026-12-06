@@ -19,11 +19,11 @@ export class ServiceTierToggle {
     this.callbacks = callbacks;
     this.part = modelSelector.attachPart(
       'serviceTier',
-      'claudian-toolbar-chip-secondary claudian-service-tier-indicator',
+      'mandatura-toolbar-chip-secondary mandatura-service-tier-indicator',
       () => this.updateDisplay(),
     );
     setIcon(this.part.chipEl, 'zap');
-    this.part.sectionEl.addClass('claudian-service-tier-toggle');
+    this.part.sectionEl.addClass('mandatura-service-tier-toggle');
     this.updateDisplay();
   }
 
@@ -39,7 +39,7 @@ export class ServiceTierToggle {
     const standard = policy?.options[0];
     const selected = policy?.options.find(option => option.value === policy.selectedValue);
     const accelerated = !!standard && !!selected && selected !== standard;
-    this.part.chipEl.toggleClass('claudian-hidden', !accelerated);
+    this.part.chipEl.toggleClass('mandatura-hidden', !accelerated);
     this.part.describe(!accelerated
       ? null
       : selected.value === policy?.fastValue
@@ -68,7 +68,7 @@ export class ServiceTierToggle {
       checked: isActive,
       tabbable: true,
       label: t('chat.modelPicker.fast'),
-      cls: 'claudian-toolbar-popover-switch-row',
+      cls: 'mandatura-toolbar-popover-switch-row',
       title: [t('chat.modelPicker.fastLabel', { label: currentLabel }), description].filter(Boolean).join('\n'),
       leadingIcon: 'zap',
       onSelect: () => {
@@ -77,7 +77,7 @@ export class ServiceTierToggle {
         }, t('chat.modelPicker.changeTierFailed'));
       },
     });
-    itemEl.createSpan({ cls: `claudian-toggle-switch${isActive ? ' active' : ''}` });
+    itemEl.createSpan({ cls: `mandatura-toggle-switch${isActive ? ' active' : ''}` });
   }
 
   /**
@@ -86,7 +86,7 @@ export class ServiceTierToggle {
    */
   #renderTierSegments(policy: ProviderServiceTierToggleConfig): void {
     const listEl = this.part.sectionEl.createDiv({
-      cls: 'claudian-service-tiers',
+      cls: 'mandatura-service-tiers',
       attr: { role: 'listbox', 'aria-label': t('chat.modelPicker.speed'), 'aria-orientation': 'horizontal' },
     });
     policy.options.forEach((option, index) => {
@@ -97,7 +97,7 @@ export class ServiceTierToggle {
         checked: selected,
         tabbable: selected,
         label: option.label,
-        cls: `claudian-service-tier${selected ? ' selected' : ''}`,
+        cls: `mandatura-service-tier${selected ? ' selected' : ''}`,
         title: [option.label, option.description].filter(Boolean).join('\n'),
         onSelect: () => {
           runToolbarAction(async () => {
@@ -107,7 +107,7 @@ export class ServiceTierToggle {
         },
       });
       if (option.description) itemEl.setAttribute('aria-description', option.description);
-      const glyphEl = itemEl.createSpan({ cls: 'claudian-service-tier-glyph', attr: { 'aria-hidden': 'true' } });
+      const glyphEl = itemEl.createSpan({ cls: 'mandatura-service-tier-glyph', attr: { 'aria-hidden': 'true' } });
       if (index === 0) {
         setIcon(glyphEl.createSpan(), 'zap-off');
       } else {

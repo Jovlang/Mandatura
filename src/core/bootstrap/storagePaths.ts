@@ -1,14 +1,11 @@
 import { type InstallationKey, isInstallationKey } from '@/core/device/InstallationKey';
 
-export const BETTERAGENT_STORAGE_PATH = '.betteragent';
-export const LEGACY_CLAUDIAN_STORAGE_PATH = '.claudian';
+export const MANDATURA_STORAGE_PATH = '.mandatura';
 
-export const CLAUDIAN_SETTINGS_PATH = `${BETTERAGENT_STORAGE_PATH}/claudian-settings.json`;
+export const MANDATURA_SETTINGS_PATH = `${MANDATURA_STORAGE_PATH}/mandatura-settings.json`;
 
-export const LEGACY_SESSIONS_PATH = '.claude/sessions';
-export const SESSIONS_PATH = `${BETTERAGENT_STORAGE_PATH}/sessions`;
+export const SESSIONS_PATH = `${MANDATURA_STORAGE_PATH}/sessions`;
 export const DEVICE_SESSIONS_PATH = `${SESSIONS_PATH}/devices`;
-/** Folder of project record files (`<id>.json`). */
 
 const SAFE_METADATA_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 

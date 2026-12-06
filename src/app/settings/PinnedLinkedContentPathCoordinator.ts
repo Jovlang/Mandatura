@@ -1,10 +1,10 @@
 import { normalizeLinkedContentPath } from '../../core/path/LinkedContentPath';
-import type { ClaudianSettings } from '../../core/types';
+import type { MandaturaSettings } from '../../core/types';
 import type { SettingsCoordinator } from './SettingsCoordinator';
 
 export class PinnedLinkedContentPathCoordinator {
   constructor(
-    private readonly settingsCoordinator: SettingsCoordinator<ClaudianSettings>,
+    private readonly settingsCoordinator: SettingsCoordinator<MandaturaSettings>,
   ) {}
 
   async setPinned(contentPath: string, isPinned: boolean): Promise<boolean> {

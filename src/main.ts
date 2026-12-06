@@ -2,7 +2,7 @@ import { Notice, Plugin } from 'obsidian';
 
 import type { NativeSessionArchiveSync } from './app/conversations/NativeSessionArchiveSync';
 import type { SessionMetadataLoader } from './app/conversations/SessionMetadataLoader';
-import { createDefaultClaudianSettings } from './app/settings/defaultSettings';
+import { createDefaultMandaturaSettings } from './app/settings/defaultSettings';
 import { EnvironmentSettingsService } from './app/settings/EnvironmentSettingsService';
 import { ProviderChatOptionsReconciler } from './app/settings/ProviderChatOptionsReconciler';
 import { migrateSelectedModelMetadata } from './app/settings/SelectedModelMetadataMigration';
@@ -10,9 +10,9 @@ import type { SettingsCoordinator } from './app/settings/SettingsCoordinator';
 import { startApplication } from './app/startup/ApplicationStartup';
 import type { SharedStorageService } from './app/storage/SharedStorageService';
 import { AgentSkillResources } from './composition/AgentSkillResources';
-import { ClaudianChatFeatureHost, ClaudianFeatureHost } from './composition/ClaudianFeatureHosts';
-import { ClaudianProviderHost } from './composition/ClaudianProviderHost';
-import { ClaudianViews } from './composition/ClaudianViews';
+import { MandaturaChatFeatureHost, MandaturaFeatureHost } from './composition/MandaturaFeatureHosts';
+import { MandaturaProviderHost } from './composition/MandaturaProviderHost';
+import { MandaturaViews } from './composition/MandaturaViews';
 import { ProviderExecutionLifecycleRegistry } from './core/execution';
 import { StartupProfiler } from './core/performance/StartupProfiler';
 import { resolveLoginShellPath } from './core/process/loginShellPath';
@@ -20,11 +20,11 @@ import { ProviderRegistry } from './core/providers/ProviderRegistry';
 import { ProviderSettingsCoordinator } from './core/providers/ProviderSettingsCoordinator';
 import { ProviderWorkspaceRegistry } from './core/providers/ProviderWorkspaceRegistry';
 import type { ProviderId } from './core/providers/types';
-import type { ClaudianSettings } from './core/types';
-import { VIEW_TYPE_CLAUDIAN } from './core/types';
-import { ClaudianView } from './features/chat/ClaudianView';
+import type { MandaturaSettings } from './core/types';
+import { VIEW_TYPE_MANDATURA } from './core/types';
 import { ConversationLifecycle } from './features/chat/conversation/ConversationLifecycle';
 import { InactiveSessionArchiver } from './features/chat/conversation/InactiveSessionArchiver';
+import { MandaturaView } from './features/chat/MandaturaView';
 import { createChatSessionRuntime } from './features/chat/sessions/createChatSessionRuntime';
 import { SessionRuntimePool } from './features/chat/sessions/SessionRuntimePool';
 import { ChatFontScale } from './features/chat/view/ChatFontScale';
@@ -35,7 +35,7 @@ import { registerFileMenu } from './features/chat/workspace/fileMenu';
 import { VaultContentEvents } from './features/chat/workspace/VaultContentEvents';
 import { createInlineEditCommand } from './features/inline-edit/inlineEditCommand';
 import { InlineEditSessionOwner } from './features/inline-edit/InlineEditSessionOwner';
-import { ClaudianSettingTab } from './features/settings/ClaudianSettings';
+import { MandaturaSettingTab } from './features/settings/MandaturaSettings';
 import { t } from './i18n/i18n';
 import { DEFAULT_CODEX_PROVIDER_CONFIG } from './providers/codex/config';
 import { CODEX_PERMISSION_MODE_POLICY } from './providers/codex/permissionModes';
@@ -45,15 +45,15 @@ ProviderRegistry.register('codex', codexProviderRegistration);
 ProviderWorkspaceRegistry.register('codex', codexProviderRegistration.workspace);
 StartupProfiler.finishModuleEvaluation();
 
-export default class ClaudianPlugin extends Plugin {
+export default class MandaturaPlugin extends Plugin {
   readonly executionLifecycleRegistry = new ProviderExecutionLifecycleRegistry();
-  providerHost!: ClaudianProviderHost;
-  private featureHost!: ClaudianFeatureHost;
-  private chatHost!: ClaudianChatFeatureHost;
+  providerHost!: MandaturaProviderHost;
+  private featureHost!: MandaturaFeatureHost;
+  private chatHost!: MandaturaChatFeatureHost;
   private sessionRuntimes!: SessionRuntimePool;
   /** Live committed settings, following Obsidian's plugin convention. */
-  settings!: Readonly<ClaudianSettings>;
-  private settingsCoordinator!: SettingsCoordinator<ClaudianSettings>;
+  settings!: Readonly<MandaturaSettings>;
+  private settingsCoordinator!: SettingsCoordinator<MandaturaSettings>;
   private storage!: SharedStorageService;
   private sessionMetadata!: SessionMetadataLoader;
   private nativeSessionArchives!: NativeSessionArchiveSync;
@@ -61,8 +61,8 @@ export default class ClaudianPlugin extends Plugin {
   private inactiveSessionArchiver!: InactiveSessionArchiver;
   private conversationLifecycle!: ConversationLifecycle;
   private vaultContentEvents!: VaultContentEvents;
-  private settingsTab: ClaudianSettingTab | null = null;
-  private readonly views = new ClaudianViews(
+  private settingsTab: MandaturaSettingTab | null = null;
+  private readonly views = new MandaturaViews(
     this.app.workspace,
     () => this.settings.chatViewPlacement,
   );
@@ -102,8 +102,8 @@ export default class ClaudianPlugin extends Plugin {
       // Provider workspace services are initialized lazily on first use.
 
       this.registerView(
-        VIEW_TYPE_CLAUDIAN,
-        (leaf) => new ClaudianView(leaf, this.chatHost)
+        VIEW_TYPE_MANDATURA,
+        (leaf) => new MandaturaView(leaf, this.chatHost)
       );
       registerFileMenu({
         app: this.app,
@@ -149,7 +149,7 @@ export default class ClaudianPlugin extends Plugin {
         },
       });
 
-      this.settingsTab = new ClaudianSettingTab(this.app, this, this.featureHost);
+      this.settingsTab = new MandaturaSettingTab(this.app, this, this.featureHost);
       this.addSettingTab(this.settingsTab);
       this.sessionMetadata.scheduleRemainingLoad();
       this.app.workspace.onLayoutReady(() => {
@@ -196,7 +196,7 @@ export default class ClaudianPlugin extends Plugin {
     const domains = await startApplication({
       plugin: this,
       defaultSettings: {
-        ...createDefaultClaudianSettings({ codex: { ...DEFAULT_CODEX_PROVIDER_CONFIG, enabled: true } }),
+        ...createDefaultMandaturaSettings({ codex: { ...DEFAULT_CODEX_PROVIDER_CONFIG, enabled: true } }),
         settingsProvider: 'codex',
         model: '',
         permissionMode: CODEX_PERMISSION_MODE_POLICY.defaultValue,
@@ -244,7 +244,7 @@ export default class ClaudianPlugin extends Plugin {
         await Promise.all(providerIds.map(notifyProviderChatOptionsChanged));
       },
     });
-    this.providerHost = new ClaudianProviderHost({
+    this.providerHost = new MandaturaProviderHost({
       app: this.app,
       manifest: this.manifest,
       executionLifecycleRegistry: this.executionLifecycleRegistry,
@@ -264,7 +264,7 @@ export default class ClaudianPlugin extends Plugin {
       views: this.views,
       notifyProviderChatOptionsChanged,
     };
-    this.featureHost = new ClaudianFeatureHost(featureDomains);
+    this.featureHost = new MandaturaFeatureHost(featureDomains);
     this.sessionRuntimes = new SessionRuntimePool({
       createRuntime: identity => createChatSessionRuntime(this.chatHost, identity),
       releaseHistory: (id, canRelease) => domains.conversationRepository.releaseHistory(id, canRelease),
@@ -285,7 +285,7 @@ export default class ClaudianPlugin extends Plugin {
       conversations: domains.conversations,
       notifyConversationListChanged: () => this.chatViews.notifyConversationListChanged(),
     });
-    this.chatHost = new ClaudianChatFeatureHost({
+    this.chatHost = new MandaturaChatFeatureHost({
       ...featureDomains,
       sessionRuntimes: this.sessionRuntimes,
       conversationLifecycle: this.conversationLifecycle,

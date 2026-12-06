@@ -51,7 +51,7 @@ export const CHAT_VIEW_PLACEMENTS = [
   'main-tab',
 ] as const;
 
-/** Workspace location used when opening the Claudian chat view. */
+/** Workspace location used when opening the Mandatura chat view. */
 export type ChatViewPlacement = typeof CHAT_VIEW_PLACEMENTS[number];
 
 export type SessionManagerOrganization = 'list' | 'linked-content';
@@ -79,13 +79,13 @@ export interface StoredInlineEditModelSelection extends StoredChatModelSelection
 }
 
 /**
- * Application settings stored in .betteragent/claudian-settings.json.
+ * Application settings stored in .mandatura/mandatura-settings.json.
  *
  * Provider-specific fields (model, effortLevel, serviceTier, etc.) use
  * `string` here.  The active provider casts internally when it needs
  * narrower types.
  */
-export interface ClaudianSettings {
+export interface MandaturaSettings {
   // User preferences
   userName: string;
 

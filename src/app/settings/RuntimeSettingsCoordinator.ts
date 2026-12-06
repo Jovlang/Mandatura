@@ -1,13 +1,13 @@
 import { ProviderRegistry } from '@/core/providers/ProviderRegistry';
 import { ProviderSettingsCoordinator, type SettingsReconciliationResult } from '@/core/providers/ProviderSettingsCoordinator';
 import type { ProviderId } from '@/core/providers/types';
-import type { ClaudianSettings } from '@/core/types';
+import type { MandaturaSettings } from '@/core/types';
 
 import { type SettingsCoordinator, type SettingsMutation, SettingsPostCommitError } from './SettingsCoordinator';
 
 interface RuntimeSettingsCoordinatorOptions {
-  readonly settings: SettingsCoordinator<ClaudianSettings>;
-  readonly getSettings: () => ClaudianSettings;
+  readonly settings: SettingsCoordinator<MandaturaSettings>;
+  readonly getSettings: () => MandaturaSettings;
   readonly getVaultPath?: () => string | null;
 }
 
@@ -27,7 +27,7 @@ export class RuntimeSettingsCoordinator {
 
   async commit(
     providerIds: ProviderId[],
-    mutation: SettingsMutation<ClaudianSettings>,
+    mutation: SettingsMutation<MandaturaSettings>,
     options: {
       failureMessage: string;
       onSettingsCommitted?: (

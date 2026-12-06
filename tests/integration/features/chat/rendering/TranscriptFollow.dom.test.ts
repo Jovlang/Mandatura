@@ -95,7 +95,7 @@ it('stops following once its presentation is disposed', async () => {
   renderer.dispose();
   messagesEl.scrollTop = 0;
   // Content a later owner puts in the released element must not be scrolled by the old one.
-  for (let index = 0; index < 10; index++) messagesEl.createDiv({ cls: 'claudian-message' });
+  for (let index = 0; index < 10; index++) messagesEl.createDiv({ cls: 'mandatura-message' });
   geometry.layout();
   geometry.resizeViewport(300);
   messagesEl.dispatchEvent(new Event('scroll'));

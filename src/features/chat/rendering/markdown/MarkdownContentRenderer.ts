@@ -117,7 +117,7 @@ export class MarkdownContentRenderer {
       if (!isCurrent()) return;
       this.#releaseOne(el);
       el.createDiv({
-        cls: 'claudian-render-error',
+        cls: 'mandatura-render-error',
         text: t('chat.renderFailed'),
       });
     }

@@ -16,12 +16,12 @@ export class SessionInlineRename {
   #active: { cancel: () => boolean; input: HTMLInputElement } | null = null;
 
   begin(item: HTMLElement, request: InlineRenameRequest): void {
-    const titleEl = item.querySelector<HTMLElement>('.claudian-history-item-title');
+    const titleEl = item.querySelector<HTMLElement>('.mandatura-history-item-title');
     if (!titleEl) return;
 
     const { currentTitle } = request;
     const input = item.createEl('input', {
-      cls: 'claudian-rename-input',
+      cls: 'mandatura-rename-input',
       attr: { type: 'text', value: currentTitle, 'aria-label': 'Conversation title' },
     });
 
@@ -100,7 +100,7 @@ export class SessionInlineRename {
       if (this.#active !== active) return;
       const row = Array.from(container.querySelectorAll<HTMLElement>('[data-conversation-id]'))
         .find(item => item.getAttribute('data-conversation-id') === conversationId);
-      const title = row?.querySelector('.claudian-history-item-title');
+      const title = row?.querySelector('.mandatura-history-item-title');
       if (!title) {
         this.#active = null;
         return;
@@ -114,7 +114,7 @@ export class SessionInlineRename {
   }
 
   #mountInput(title: Element, input: HTMLInputElement): void {
-    const content = title.closest('.claudian-history-item-content');
+    const content = title.closest('.mandatura-history-item-content');
     content?.removeAttribute('role');
     content?.removeAttribute('tabindex');
     title.replaceWith(input);

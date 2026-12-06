@@ -155,8 +155,8 @@ function fixedLayout(top: number, viewport: number, count: number) {
   const style = document.head.createEl('style');
   style.textContent = readFileSync(path.resolve('src/style/components/composer-dropdown.css'), 'utf8');
   const rules = [...style.sheet!.cssRules] as CSSStyleRule[];
-  const base = rules.find(rule => rule.selectorText === '.claudian-composer-dropdown')!.style;
-  const fixed = rules.find(rule => rule.selectorText === '.claudian-composer-dropdown--fixed')!.style;
+  const base = rules.find(rule => rule.selectorText === '.mandatura-composer-dropdown')!.style;
+  const fixed = rules.find(rule => rule.selectorText === '.mandatura-composer-dropdown--fixed')!.style;
   const originalHeight = Object.getOwnPropertyDescriptor(window, 'innerHeight')!;
   const setViewport = (height: number) => Object.defineProperty(window, 'innerHeight', { configurable: true, value: height });
   setViewport(viewport);
@@ -212,8 +212,8 @@ it.each([
   try {
     const rect = h.list.getBoundingClientRect();
     expect({ top: rect.top, height: rect.height, left: rect.left, width: rect.width }).toEqual({ top: y, height, left: 20, width: 280 });
-    expect(h.list.style.getPropertyValue('--claudian-fixed-dropdown-max-height')).toBe(`${cap}px`);
-    expect(h.list.style.getPropertyValue(above ? '--claudian-fixed-dropdown-top' : '--claudian-fixed-dropdown-bottom')).toBe('auto');
+    expect(h.list.style.getPropertyValue('--mandatura-fixed-dropdown-max-height')).toBe(`${cap}px`);
+    expect(h.list.style.getPropertyValue(above ? '--mandatura-fixed-dropdown-top' : '--mandatura-fixed-dropdown-bottom')).toBe('auto');
     expect(rect.top).toBeGreaterThanOrEqual(0);
     expect(rect.bottom).toBeLessThanOrEqual(viewport);
     for (let index = 1; index < count; index++) h.key('ArrowDown');
@@ -292,7 +292,7 @@ it('repositions fixed suggestions from their own window and releases that listen
     fireEvent.resize(window);
     expect(measure).not.toHaveBeenCalled();
     fireEvent.resize(owner);
-    expect(list.style.getPropertyValue('--claudian-fixed-dropdown-bottom')).toBe(`${owner.innerHeight - top + 8}px`);
+    expect(list.style.getPropertyValue('--mandatura-fixed-dropdown-bottom')).toBe(`${owner.innerHeight - top + 8}px`);
     measure.mockClear();
     fireEvent.scroll(container, { bubbles: false });
     expect(measure).toHaveBeenCalled();
@@ -423,7 +423,7 @@ it('marks the typed text in slash command names and shows the alias a query matc
   };
   const list = (): HTMLElement => within(container).getByRole('listbox', { name: 'Input suggestions' });
   const option = (name: string): HTMLElement => within(list()).getByRole('option', { name: new RegExp(`^${name} `) });
-  const marked = (row: HTMLElement): Array<string | null> => [...row.querySelectorAll('.claudian-composer-dropdown-match')]
+  const marked = (row: HTMLElement): Array<string | null> => [...row.querySelectorAll('.mandatura-composer-dropdown-match')]
     .map(mark => mark.textContent);
   try {
     type('/ID');

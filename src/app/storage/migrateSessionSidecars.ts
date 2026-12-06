@@ -2,7 +2,6 @@ import {
   getDeviceSessionsPath,
   isDeviceSettingsKey,
   isValidSessionMetadataId,
-  LEGACY_SESSIONS_PATH,
   SESSIONS_PATH,
 } from '@/core/bootstrap/storagePaths';
 import type { VaultFileAdapter } from '@/core/storage/VaultFileAdapter';
@@ -49,7 +48,6 @@ export async function migrateSessionSidecars(adapter: VaultFileAdapter): Promise
         await adapter.rename(source, target);
       }
     }
-    await adapter.delete(`${LEGACY_SESSIONS_PATH}/${id}.meta.json`);
     await adapter.delete(file);
   }
   for (const file of files) {
@@ -58,9 +56,6 @@ export async function migrateSessionSidecars(adapter: VaultFileAdapter): Promise
       if (!isValidSessionMetadataId(id)) continue;
       const folder = file.slice(0, file.lastIndexOf('/'));
       await adapter.delete(`${folder}/${id}.meta.json`);
-      if (folder === SESSIONS_PATH) {
-        await adapter.delete(`${LEGACY_SESSIONS_PATH}/${id}.meta.json`);
-      }
       await adapter.delete(file);
     }
   }

@@ -28,13 +28,13 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-const INTERRUPTED = 'Interrupted · What should BetterAgent do instead?';
+const INTERRUPTED = 'Interrupted · What should Mandatura do instead?';
 
 function visibleText(element: HTMLElement): string {
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   const parts: string[] = [];
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    if (!node.parentElement?.closest('[hidden], .claudian-hidden, .claudian-message-timestamp') && node.textContent?.trim()) parts.push(node.textContent.trim());
+    if (!node.parentElement?.closest('[hidden], .mandatura-hidden, .mandatura-message-timestamp') && node.textContent?.trim()) parts.push(node.textContent.trim());
   }
   // Line breaks within a text block read as spaces.
   return parts.join(' ').replace(/\s+/g, ' ');
@@ -43,7 +43,7 @@ function visibleText(element: HTMLElement): string {
 /** What a reader sees: the transcript collapsed, and the interrupted body expanded. */
 function inspect(root: HTMLElement) {
   const headers = within(root).queryAllByRole('button', { name: INTERRUPTED });
-  const collapsed = Array.from(root.querySelectorAll<HTMLElement>('.claudian-message'), visibleText).filter(Boolean).join(' ');
+  const collapsed = Array.from(root.querySelectorAll<HTMLElement>('.mandatura-message'), visibleText).filter(Boolean).join(' ');
   if (headers.length !== 1) return { headers: headers.length, collapsed, body: null };
   fireEvent.click(headers[0]);
   const body = visibleText(document.getElementById(headers[0].getAttribute('aria-controls')!)!);
@@ -167,7 +167,7 @@ it('keeps the reply a Stop hook sent back visible across assistant messages, liv
       fireEvent.click(header);
       return body;
     });
-    return { collapsed: Array.from(messagesEl.querySelectorAll<HTMLElement>('.claudian-message'), visibleText).filter(Boolean).join(' ')
+    return { collapsed: Array.from(messagesEl.querySelectorAll<HTMLElement>('.mandatura-message'), visibleText).filter(Boolean).join(' ')
       .replace(/Worked for \d\d:\d\d/g, 'Worked'), folds };
   };
   const expected = {

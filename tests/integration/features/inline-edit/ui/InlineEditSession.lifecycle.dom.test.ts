@@ -43,7 +43,7 @@ it('retains clarification when CodeMirror releases and later recreates the input
   submitInstruction();
   await waitFor(() => expect(h.backend.sessions[0]?.getStatus()).toBe('executing'));
   // WidgetType.destroy/toDOM are CodeMirror's viewport resource callbacks.
-  const oldContainer = input().closest<HTMLElement>('.claudian-inline-input-container')!;
+  const oldContainer = input().closest<HTMLElement>('.mandatura-inline-input-container')!;
   session.destroyInputDOM(oldContainer);
   oldContainer.remove();
   h.backend.sessions[0].emitText('Which tone?');
@@ -112,7 +112,7 @@ it('revises a pending proposal through follow-ups in the same conversation', asy
   h.backend.sessions[0].emitText('It is shorter.');
   h.backend.sessions[0].complete();
   // The answer shows under the question it answers, and the proposal stays pending.
-  const composer = input().closest<HTMLElement>('.claudian-inline-input-container')!;
+  const composer = input().closest<HTMLElement>('.mandatura-inline-input-container')!;
   await within(composer).findByText('It is shorter.');
   expect(within(composer).getByText('Why Hi?')).toBeDefined();
   expect(preview().textContent).toContain('Hi');

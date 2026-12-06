@@ -23,7 +23,7 @@ export async function probeTargetCLIInstallation(options: TargetCLIInstallationP
   }, WSL_PROCESS_PROBE_TIMEOUT_MS);
   const lookup = launch('/bin/sh', [
     '-c', 'candidate=$1; case "$candidate" in \'~/\'*) candidate=$HOME/${candidate#??};; esac; resolved=$(command -v -- "$candidate") || exit 1; test -f "$resolved" && test -x "$resolved" || exit 1; printf "%s\\n" "$resolved"',
-    'claudian-cli-probe', options.command,
+    'mandatura-cli-probe', options.command,
   ]);
   const resolved = (await probe(lookup))?.trim();
   if (!resolved || /[\r\n]/u.test(resolved)) return missing;

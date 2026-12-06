@@ -19,7 +19,7 @@ export function renderExecutionTargetSettings(options: ExecutionTargetSettingsOp
   let distroInput: HTMLInputElement;
   const refresh = () => {
     const isWSL = getValue().installationMethod === 'wsl';
-    distroSetting.settingEl.toggleClass('claudian-hidden', !isWSL);
+    distroSetting.settingEl.toggleClass('mandatura-hidden', !isWSL);
     distroInput.disabled = !isWSL;
   };
   new Setting(container)
@@ -47,7 +47,7 @@ export function renderExecutionTargetSettings(options: ExecutionTargetSettingsOp
   distroSetting.addText(text => {
     distroInput = text.inputEl;
     distroInput.setAttribute('aria-label', t('settings.executionTarget.wslDistroOverride.name'));
-    distroInput.addClass('claudian-settings-cli-path-input');
+    distroInput.addClass('mandatura-settings-cli-path-input');
     text.setPlaceholder('Ubuntu').setValue(getValue().wslDistroOverride).onChange(async value => {
       await options.onChange({ wslDistroOverride: value });
       options.onRefresh();

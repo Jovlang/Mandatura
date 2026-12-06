@@ -2,14 +2,14 @@ import { t } from '@/i18n/i18n';
 import type { ImagePreviewSource } from '@/shared/modals/ImagePreviewModal';
 
 /** Native button wrapping a rendered Markdown image so it opens a full preview. */
-export const PREVIEWABLE_IMAGE_BUTTON_CLASS = 'claudian-previewable-image';
+export const PREVIEWABLE_IMAGE_BUTTON_CLASS = 'mandatura-previewable-image';
 
 /**
  * Images that belong to a control or a rendered diagram rather than to the Markdown itself:
  * authored links keep their own action (and controls must not nest), and Mermaid or another
  * plugin's code-block output is not a Markdown image.
  */
-const EXCLUDED_IMAGE_CONTAINERS = 'a, button, .claudian-mermaid, .mermaid, [class*="block-language-"]';
+const EXCLUDED_IMAGE_CONTAINERS = 'a, button, .mandatura-mermaid, .mermaid, [class*="block-language-"]';
 
 function previewName(image: HTMLImageElement): string {
   return image.alt
@@ -24,7 +24,7 @@ export function getImagePreview(trigger: Element): ImagePreviewSource | null {
 }
 
 /**
- * Wraps the Markdown images at or inside `root` in native preview buttons: Claudian's `![[...]]`
+ * Wraps the Markdown images at or inside `root` in native preview buttons: Mandatura's `![[...]]`
  * embeds, Obsidian's vault embeds (whose image may arrive when the embed loads), and external
  * `![](url)` images wherever they sit (paragraphs, lists, tables, emphasis). Runs on the rendered
  * DOM, so it neither depends on the host sanitizer keeping `<button>` markup nor misses embeds

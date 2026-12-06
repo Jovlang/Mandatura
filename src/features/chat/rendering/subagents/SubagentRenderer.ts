@@ -55,14 +55,14 @@ function truncateDescription(description: string, maxLength = 40): string {
 }
 
 function createSection(parentEl: HTMLElement, title: string, bodyClass?: string): SubagentSection {
-  const wrapperEl = parentEl.createDiv({ cls: 'claudian-subagent-section' });
+  const wrapperEl = parentEl.createDiv({ cls: 'mandatura-subagent-section' });
 
-  const headerEl = wrapperEl.createDiv({ cls: 'claudian-subagent-section-header' });
+  const headerEl = wrapperEl.createDiv({ cls: 'mandatura-subagent-section-header' });
 
-  const titleEl = headerEl.createDiv({ cls: 'claudian-subagent-section-title' });
+  const titleEl = headerEl.createDiv({ cls: 'mandatura-subagent-section-title' });
   titleEl.setText(title);
 
-  const bodyEl = wrapperEl.createDiv({ cls: 'claudian-subagent-section-body' });
+  const bodyEl = wrapperEl.createDiv({ cls: 'mandatura-subagent-section-body' });
   if (bodyClass) bodyEl.addClass(bodyClass);
 
   const state = { isExpanded: false };
@@ -75,7 +75,7 @@ function createSection(parentEl: HTMLElement, title: string, bodyClass?: string)
 
 function setPromptText(promptBodyEl: HTMLElement, prompt: string): void {
   promptBodyEl.empty();
-  const textEl = promptBodyEl.createDiv({ cls: 'claudian-subagent-prompt-text' });
+  const textEl = promptBodyEl.createDiv({ cls: 'mandatura-subagent-prompt-text' });
   textEl.setText(prompt);
 }
 
@@ -88,7 +88,7 @@ function renderSubagentToolContent(contentEl: HTMLElement, toolCall: ToolCallInf
   contentEl.empty();
 
   if (!toolCall.result && toolCall.status === 'running') {
-    const emptyEl = contentEl.createDiv({ cls: 'claudian-subagent-tool-empty' });
+    const emptyEl = contentEl.createDiv({ cls: 'mandatura-subagent-tool-empty' });
     emptyEl.setText(t('chat.tools.running'));
     return;
   }
@@ -99,10 +99,10 @@ function renderSubagentToolContent(contentEl: HTMLElement, toolCall: ToolCallInf
 function updateSubagentToolView(view: SubagentToolView, toolCall: ToolCallInfo): void {
   if (view.renderedToolCall === toolCall) return;
   view.renderedToolCall = toolCall;
-  view.wrapperEl.className = `claudian-subagent-tool-item claudian-subagent-tool-${toolCall.status}`;
+  view.wrapperEl.className = `mandatura-subagent-tool-item mandatura-subagent-tool-${toolCall.status}`;
   view.nameEl.setText(getToolName(toolCall.name, toolCall.input));
   view.summaryEl.setText(getToolSummary(toolCall.name, toolCall.input));
-  setToolStatus(view.statusEl, toolCall.status, 'claudian-subagent-tool-status');
+  setToolStatus(view.statusEl, toolCall.status, 'mandatura-subagent-tool-status');
   if (view.isExpanded) renderSubagentToolBody(view);
 }
 
@@ -115,21 +115,21 @@ function renderSubagentToolBody(view: SubagentToolView): void {
 
 function createSubagentToolView(parentEl: HTMLElement, toolCall: ToolCallInfo): SubagentToolView {
   const wrapperEl = parentEl.createDiv({
-    cls: `claudian-subagent-tool-item claudian-subagent-tool-${toolCall.status}`,
+    cls: `mandatura-subagent-tool-item mandatura-subagent-tool-${toolCall.status}`,
   });
   wrapperEl.dataset.toolId = toolCall.id;
 
-  const headerEl = wrapperEl.createDiv({ cls: 'claudian-subagent-tool-header' });
+  const headerEl = wrapperEl.createDiv({ cls: 'mandatura-subagent-tool-header' });
 
-  const iconEl = headerEl.createDiv({ cls: 'claudian-subagent-tool-icon' });
+  const iconEl = headerEl.createDiv({ cls: 'mandatura-subagent-tool-icon' });
   iconEl.setAttribute('aria-hidden', 'true');
   setToolIcon(iconEl, toolCall.name);
 
-  const nameEl = headerEl.createDiv({ cls: 'claudian-subagent-tool-name' });
-  const summaryEl = headerEl.createDiv({ cls: 'claudian-subagent-tool-summary' });
-  const statusEl = headerEl.createDiv({ cls: 'claudian-subagent-tool-status' });
+  const nameEl = headerEl.createDiv({ cls: 'mandatura-subagent-tool-name' });
+  const summaryEl = headerEl.createDiv({ cls: 'mandatura-subagent-tool-summary' });
+  const statusEl = headerEl.createDiv({ cls: 'mandatura-subagent-tool-status' });
 
-  const contentEl = wrapperEl.createDiv({ cls: 'claudian-subagent-tool-content' });
+  const contentEl = wrapperEl.createDiv({ cls: 'mandatura-subagent-tool-content' });
 
   const view: SubagentToolView = {
     isExpanded: toolCall.isExpanded ?? false,
@@ -183,15 +183,15 @@ export function updateSubagentProgress(state: SubagentProgressView, update: Suba
   if (!activity && !meta) return;
 
   if (!state.progressEl) {
-    state.progressEl = state.wrapperEl.createDiv({ cls: 'claudian-subagent-progress' });
+    state.progressEl = state.wrapperEl.createDiv({ cls: 'mandatura-subagent-progress' });
     state.headerEl.after(state.progressEl);
   }
   state.progressEl.empty();
   if (activity) {
-    state.progressEl.createDiv({ cls: 'claudian-subagent-progress-summary', text: activity });
+    state.progressEl.createDiv({ cls: 'mandatura-subagent-progress-summary', text: activity });
   }
   if (meta) {
-    state.progressEl.createDiv({ cls: 'claudian-subagent-progress-meta', text: meta });
+    state.progressEl.createDiv({ cls: 'mandatura-subagent-progress-meta', text: meta });
   }
 }
 
@@ -206,10 +206,10 @@ function ensureResultSection(state: SubagentState): SubagentSection {
     return { wrapperEl: state.resultSectionEl, bodyEl: state.resultBodyEl };
   }
 
-  const section = createSection(state.contentEl, t('chat.subagentUI.result'), 'claudian-subagent-result-body');
-  section.wrapperEl.addClass('claudian-subagent-section-result');
+  const section = createSection(state.contentEl, t('chat.subagentUI.result'), 'mandatura-subagent-result-body');
+  section.wrapperEl.addClass('mandatura-subagent-section-result');
   // Earlier runs stay below the current run's result.
-  const history = state.contentEl.querySelector(':scope > .claudian-subagent-history');
+  const history = state.contentEl.querySelector(':scope > .mandatura-subagent-history');
   if (history) state.contentEl.insertBefore(section.wrapperEl, history);
   state.resultSectionEl = section.wrapperEl;
   state.resultBodyEl = section.bodyEl;
@@ -220,7 +220,7 @@ function setResultText(state: SubagentState, text: string): void {
   const section = ensureResultSection(state);
   if (section.bodyEl.textContent === text) return;
   section.bodyEl.empty();
-  const resultEl = section.bodyEl.createDiv({ cls: 'claudian-subagent-result-output' });
+  const resultEl = section.bodyEl.createDiv({ cls: 'mandatura-subagent-result-output' });
   resultEl.setText(text);
 }
 
@@ -231,28 +231,28 @@ function createSubagentView(
 ): SubagentState {
   const { id: taskToolId, description, prompt = '' } = info;
 
-  const wrapperEl = parentEl.createDiv({ cls: 'claudian-subagent-list' });
+  const wrapperEl = parentEl.createDiv({ cls: 'mandatura-subagent-list' });
   wrapperEl.dataset.subagentId = taskToolId;
 
-  const headerEl = wrapperEl.createDiv({ cls: 'claudian-subagent-header' });
+  const headerEl = wrapperEl.createDiv({ cls: 'mandatura-subagent-header' });
 
-  const iconEl = headerEl.createDiv({ cls: 'claudian-subagent-icon' });
+  const iconEl = headerEl.createDiv({ cls: 'mandatura-subagent-icon' });
   iconEl.setAttribute('aria-hidden', 'true');
   setIcon(iconEl, getToolIcon(TOOL_SUBAGENT));
 
-  const labelEl = headerEl.createDiv({ cls: 'claudian-subagent-label' });
+  const labelEl = headerEl.createDiv({ cls: 'mandatura-subagent-label' });
   labelEl.setText(truncateDescription(description));
 
-  const statusEl = headerEl.createDiv({ cls: 'claudian-subagent-status status-running' });
+  const statusEl = headerEl.createDiv({ cls: 'mandatura-subagent-status status-running' });
   statusEl.setAttribute('aria-label', t('chat.tools.status.running'));
 
-  const contentEl = wrapperEl.createDiv({ cls: 'claudian-subagent-content' });
+  const contentEl = wrapperEl.createDiv({ cls: 'mandatura-subagent-content' });
 
-  const promptSection = createSection(contentEl, t('chat.subagentUI.prompt'), 'claudian-subagent-prompt-body');
-  promptSection.wrapperEl.addClass('claudian-subagent-section-prompt');
+  const promptSection = createSection(contentEl, t('chat.subagentUI.prompt'), 'mandatura-subagent-prompt-body');
+  promptSection.wrapperEl.addClass('mandatura-subagent-section-prompt');
   setPromptText(promptSection.bodyEl, prompt);
 
-  const toolsContainerEl = contentEl.createDiv({ cls: 'claudian-subagent-tools' });
+  const toolsContainerEl = contentEl.createDiv({ cls: 'mandatura-subagent-tools' });
 
   const state: SubagentState = {
     isExpanded: false,
@@ -328,7 +328,7 @@ export function updateSubagentBlock(state: SubagentState, info: Readonly<Subagen
   state.headerEl.title = info.description;
   updateSubagentContent(state, info, info.status === 'running' ? undefined
     : info.result?.trim() ? info.result : t(info.status === 'error' ? 'chat.tools.errorResult' : 'chat.tools.done'));
-  state.statusEl.className = `claudian-subagent-status status-${info.status}`;
+  state.statusEl.className = `mandatura-subagent-status status-${info.status}`;
   state.statusEl.empty();
   state.wrapperEl.removeClass('done', 'error');
   if (info.status !== 'running') {
@@ -401,7 +401,7 @@ export function createAsyncSubagentBlock(
   const view = createSubagentView(parentEl, info, true);
   delete view.wrapperEl.dataset.subagentId;
   view.wrapperEl.dataset.asyncSubagentId = info.id;
-  const statusTextEl = view.headerEl.createDiv({ cls: 'claudian-subagent-status-text' });
+  const statusTextEl = view.headerEl.createDiv({ cls: 'mandatura-subagent-status-text' });
   view.headerEl.insertBefore(statusTextEl, view.statusEl);
   const state: AsyncSubagentState = Object.assign(view, { statusTextEl });
   updateAsyncSubagentBlock(state, info);
@@ -417,7 +417,7 @@ export function updateAsyncSubagentBlock(state: AsyncSubagentState, info: Readon
   updateAsyncLabel(state);
   state.statusTextEl.setText(getAsyncStatusText(info.asyncStatus));
   const status = displayStatus === 'orphaned' ? 'error' : displayStatus;
-  state.statusEl.className = `claudian-subagent-status status-${status}`;
+  state.statusEl.className = `mandatura-subagent-status status-${status}`;
   state.statusEl.setAttribute('aria-label', t('chat.subagentUI.statusLabel', { status: getAsyncStatusAriaLabel(info.asyncStatus) }));
   state.statusEl.empty();
   if (displayStatus !== 'running') {

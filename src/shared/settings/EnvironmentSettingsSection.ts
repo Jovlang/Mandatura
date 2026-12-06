@@ -36,37 +36,37 @@ export function renderEnvironmentSettingsSection(
   }
 
   const refreshInstallations = (): void => {
-    refreshCLIInstallations(container.closest('.claudian-settings') ?? container);
+    refreshCLIInstallations(container.closest('.mandatura-settings') ?? container);
   };
 
   let envTextarea: HTMLTextAreaElement | null = null;
   const reviewEl = container.createDiv({
-    cls: 'claudian-env-review-warning claudian-setting-validation claudian-setting-validation-warning claudian-hidden',
+    cls: 'mandatura-env-review-warning mandatura-setting-validation mandatura-setting-validation-warning mandatura-hidden',
   });
 
   const updateReviewWarning = () => {
     const reviewKeys = getEnvironmentReviewKeysForScope(envTextarea?.value ?? '', scope);
     if (reviewKeys.length === 0) {
-      reviewEl.toggleClass('claudian-hidden', true);
+      reviewEl.toggleClass('mandatura-hidden', true);
       reviewEl.empty();
       return;
     }
 
     reviewEl.setText(`Review environment ownership for: ${reviewKeys.join(', ')}`);
-    reviewEl.toggleClass('claudian-hidden', false);
+    reviewEl.toggleClass('mandatura-hidden', false);
   };
 
   new AccessibleSetting(container)
     .setName(name)
     .setDesc(desc)
-    .setClass('claudian-settings-textarea')
+    .setClass('mandatura-settings-textarea')
     .addTextArea((text) => {
       text
         .setPlaceholder(placeholder)
         .setValue(plugin.getEnvironmentVariablesForScope(scope));
       text.inputEl.rows = 6;
       text.inputEl.cols = 50;
-      text.inputEl.addClass('claudian-settings-env-textarea');
+      text.inputEl.addClass('mandatura-settings-env-textarea');
       text.inputEl.setAttribute('aria-label', name);
       text.inputEl.dataset.envScope = scope;
       text.inputEl.addEventListener('input', () => updateReviewWarning());
@@ -86,7 +86,7 @@ export function renderEnvironmentSettingsSection(
 
   updateReviewWarning();
 
-  const envSnippetsContainer = container.createDiv({ cls: 'claudian-env-snippets-container' });
+  const envSnippetsContainer = container.createDiv({ cls: 'mandatura-env-snippets-container' });
   new EnvSnippetManager(envSnippetsContainer, plugin, scope, () => {
     refreshInstallations();
   });

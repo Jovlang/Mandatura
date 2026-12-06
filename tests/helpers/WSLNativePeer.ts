@@ -14,7 +14,7 @@ export async function provisionWSLPeer(provider: 'codex', location: 'drive' | 'd
   const target = await resolveExecutionTargetAsync({ settings: { installationMethod: 'wsl', wslDistroOverride: '' } });
   if (!target.distroName) throw new Error('Native WSL fixture requires a resolved distro');
   const prefix = location === 'drive' ? tmpdir() : `\\\\wsl$\\${target.distroName}\\tmp`;
-  const root = await mkdtemp(path.win32.join(prefix, `claudian ${provider} WSL # 中文 `));
+  const root = await mkdtemp(path.win32.join(prefix, `mandatura ${provider} WSL # 中文 `));
   onTestFinished(() => rm(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
   // Independent oracle: the fixture knows where it created the directory; no production mapper.
   const targetRoot = location === 'drive'

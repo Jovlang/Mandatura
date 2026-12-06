@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "betteragent",
+      "name": "mandatura",
       "dependencies": {
         "@codemirror/commands": "6.10.0",
         "@codemirror/state": "6.5.0",

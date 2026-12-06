@@ -14,7 +14,7 @@ export interface TabHydrationDeps {
     providerId: ProviderId | null,
     reason: string,
   ): Promise<boolean>;
-  /** Resets the tab's hydration when its native history changed outside Claudian; null when nothing to check. */
+  /** Resets the tab's hydration when its native history changed outside Mandatura; null when nothing to check. */
   revalidateSession(tab: AssembledTabRuntime): Promise<void> | null;
   /** Invoked by the rendered retry control; the caller owns re-activation. */
   readonly onRetry: (tab: AssembledTabRuntime) => void;
@@ -86,7 +86,7 @@ export class TabHydration {
 
 function clearTabHydrationStatus(tab: AssembledTabRuntime): void {
   for (const statusEl of Array.from(tab.dom.messagesEl.children)) {
-    if (statusEl.hasClass('claudian-tab-hydration')) statusEl.remove();
+    if (statusEl.hasClass('mandatura-tab-hydration')) statusEl.remove();
   }
 }
 
@@ -106,21 +106,21 @@ function renderTabHydrationState(
   if (tab.hydrationState === 'ready') clearTabHydrationStatus(tab);
   else messagesEl.empty();
 
-  const statusEl = messagesEl.createDiv({ cls: 'claudian-tab-hydration' });
+  const statusEl = messagesEl.createDiv({ cls: 'mandatura-tab-hydration' });
   if (!error) {
     statusEl.createDiv({
-      cls: 'claudian-tab-hydration-loading',
+      cls: 'mandatura-tab-hydration-loading',
       text: t('chat.sessions.loading'),
     });
     return;
   }
 
   statusEl.createDiv({
-    cls: 'claudian-tab-hydration-error',
+    cls: 'mandatura-tab-hydration-error',
     text: error instanceof Error ? error.message : t('chat.sessions.loadFailed'),
   });
   const retryButton = statusEl.createEl('button', {
-    cls: 'mod-cta claudian-tab-hydration-retry',
+    cls: 'mod-cta mandatura-tab-hydration-retry',
     text: t('common.retry'),
   });
   retryButton.addEventListener('click', () => {

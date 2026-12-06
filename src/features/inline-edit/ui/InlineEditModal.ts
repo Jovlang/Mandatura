@@ -112,7 +112,7 @@ function buildInlineEditInputDecorations(options: {
   const lineStart = options.doc.lineAt(options.inputPos).from;
   return Decoration.set([
     Decoration.line({
-      class: 'claudian-inline-input-line',
+      class: 'mandatura-inline-input-line',
     }).range(lineStart),
     Decoration.widget({
       widget: options.widget,
@@ -159,11 +159,11 @@ const inlineEditField = StateField.define<DecorationSet>({
 function getDiffBlockClass(type: DiffOp['type']): string {
   switch (type) {
     case 'delete':
-      return 'claudian-diff-del';
+      return 'mandatura-diff-del';
     case 'insert':
-      return 'claudian-diff-ins';
+      return 'mandatura-diff-ins';
     default:
-      return 'claudian-diff-equal';
+      return 'mandatura-diff-equal';
   }
 }
 
@@ -533,19 +533,19 @@ export class InlineEditSession {
     if (this.inputResources) this.destroyInputDOM(this.inputResources.container);
     const ownerDocument = this.getOwnerDocument();
     const container = createDiv({
-      cls: 'claudian-inline-input-container',
+      cls: 'mandatura-inline-input-container',
       attr: { 'data-provider': this.#inlineEdit.providerId },
     });
     this.composerEl = container;
 
     // The widget root only spaces the card: Obsidian zeroes editor widget margins.
-    const cardEl = container.createDiv({ cls: 'claudian-inline-composer' });
-    this.agentReplyEl = cardEl.createDiv({ cls: 'claudian-inline-agent-reply claudian-hidden' });
+    const cardEl = container.createDiv({ cls: 'mandatura-inline-composer' });
+    this.agentReplyEl = cardEl.createDiv({ cls: 'mandatura-inline-agent-reply mandatura-hidden' });
 
-    const inputWrap = cardEl.createDiv({ cls: 'claudian-inline-input-wrap' });
+    const inputWrap = cardEl.createDiv({ cls: 'mandatura-inline-input-wrap' });
 
     const inputEl = inputWrap.createEl('input', {
-      cls: 'claudian-inline-input',
+      cls: 'mandatura-inline-input',
       attr: {
         type: 'text',
         'aria-label': this.mode === 'cursor' ? t('inlineEdit.insertLabel') : t('inlineEdit.editLabel'),
@@ -557,12 +557,12 @@ export class InlineEditSession {
     this.inputEl = inputEl;
     inputEl.value = this.instructionDraft;
 
-    this.spinnerEl = inputWrap.createDiv({ cls: 'claudian-inline-spinner claudian-hidden' });
-    this.modelToolbarEl = inputWrap.createDiv({ cls: 'claudian-input-toolbar claudian-inline-model-toolbar' });
+    this.spinnerEl = inputWrap.createDiv({ cls: 'mandatura-inline-spinner mandatura-hidden' });
+    this.modelToolbarEl = inputWrap.createDiv({ cls: 'mandatura-input-toolbar mandatura-inline-model-toolbar' });
     const menus = new ToolbarMenuGroup();
     // Obsidian clips editor widgets, so the open model menu floats in a layer outside the editor.
     const menuLayer = ownerDocument.body.createDiv({
-      cls: 'claudian-inline-menu-layer',
+      cls: 'mandatura-inline-menu-layer',
       attr: { 'data-provider': this.#inlineEdit.providerId },
     });
     const modelSelector = new ModelSelector(this.modelToolbarEl, this.#modelPickerCallbacks(), menus, menuLayer);
@@ -782,8 +782,8 @@ export class InlineEditSession {
   #showGenerating(generating: boolean): void {
     if (this.inputEl) this.inputEl.disabled = generating;
     if (generating) this.inputResources?.menus.closeOpenMenu();
-    this.spinnerEl?.toggleClass('claudian-hidden', !generating);
-    this.modelToolbarEl?.toggleClass('claudian-hidden', generating);
+    this.spinnerEl?.toggleClass('mandatura-hidden', !generating);
+    this.modelToolbarEl?.toggleClass('mandatura-hidden', generating);
   }
 
   destroyDiffPreviewDOM(container: HTMLElement): void {
@@ -800,19 +800,19 @@ export class InlineEditSession {
   }
 
   createDiffPreviewDOM(diffOps: DiffOp[]): HTMLElement {
-    const previewEl = createDiv({ cls: 'claudian-inline-diff-preview' });
+    const previewEl = createDiv({ cls: 'mandatura-inline-diff-preview' });
     this.previewEl = previewEl;
 
-    const bodyEl = previewEl.createDiv({ cls: 'claudian-inline-diff-preview-body markdown-rendered' });
+    const bodyEl = previewEl.createDiv({ cls: 'mandatura-inline-diff-preview-body markdown-rendered' });
 
-    const actionsEl = previewEl.createDiv({ cls: 'claudian-inline-preview-actions' });
+    const actionsEl = previewEl.createDiv({ cls: 'mandatura-inline-preview-actions' });
     actionsEl.setAttribute('role', 'toolbar');
     actionsEl.setAttribute('aria-label', t('inlineEdit.actionsLabel'));
-    const statsEl = actionsEl.createDiv({ cls: 'claudian-inline-diff-stats' });
+    const statsEl = actionsEl.createDiv({ cls: 'mandatura-inline-diff-stats' });
     const removed = countDiffLines(diffOps, 'delete');
     const added = countDiffLines(diffOps, 'insert');
-    if (removed > 0) statsEl.createSpan({ cls: 'claudian-inline-diff-stat-del', text: `−${removed}` });
-    if (added > 0) statsEl.createSpan({ cls: 'claudian-inline-diff-stat-ins', text: `+${added}` });
+    if (removed > 0) statsEl.createSpan({ cls: 'mandatura-inline-diff-stat-del', text: `−${removed}` });
+    if (added > 0) statsEl.createSpan({ cls: 'mandatura-inline-diff-stat-ins', text: `+${added}` });
     statsEl.createSpan({ text: t(removed + added === 1 ? 'inlineEdit.lineOne' : 'inlineEdit.lineOther') });
     actionsEl.appendChild(this.#createPreviewActionButton(t('inlineEdit.reject'), 'reject', 'Esc', () => this.reject()));
     actionsEl.appendChild(this.#createPreviewActionButton(t('inlineEdit.accept'), 'accept', '↵', () => this.accept()));
@@ -828,7 +828,7 @@ export class InlineEditSession {
     onClick: () => void
   ): HTMLButtonElement {
     const button = createEl('button', {
-      cls: `claudian-inline-preview-action ${variant}`,
+      cls: `mandatura-inline-preview-action ${variant}`,
       text: label,
       attr: {
         type: 'button',
@@ -836,7 +836,7 @@ export class InlineEditSession {
         'aria-keyshortcuts': variant === 'accept' ? 'Enter' : 'Escape',
       },
     });
-    button.createEl('kbd', { cls: 'claudian-inline-preview-key', text: keyHint, attr: { 'aria-hidden': 'true' } });
+    button.createEl('kbd', { cls: 'mandatura-inline-preview-key', text: keyHint, attr: { 'aria-hidden': 'true' } });
     button.addEventListener('click', (event: MouseEvent) => {
       event.preventDefault?.();
       event.stopPropagation?.();
@@ -871,7 +871,7 @@ export class InlineEditSession {
       if (this.#isSettled || !this.previewEl?.contains(container)) return;
       if (!document.markdown) continue;
 
-      const opEl = container.createDiv({ cls: `claudian-diff-block ${getDiffBlockClass(document.type)}` });
+      const opEl = container.createDiv({ cls: `mandatura-diff-block ${getDiffBlockClass(document.type)}` });
       await this.#renderMarkdownPreview(opEl, document.markdown);
     }
   }
@@ -1009,11 +1009,11 @@ export class InlineEditSession {
     if (!replyEl || !reply) return;
     const renderVersion = ++this.agentReplyRenderVersion;
     const renderedEl = createDiv();
-    replyEl.removeClass('claudian-hidden');
+    replyEl.removeClass('mandatura-hidden');
     replyEl.empty();
     void this.#renderMarkdownPreview(renderedEl, reply.markdown, replyEl).then(() => {
       if (renderVersion !== this.agentReplyRenderVersion || replyEl !== this.agentReplyEl) return;
-      const instructionEl = createEl('p', { cls: 'claudian-inline-reply-instruction', text: reply.instruction });
+      const instructionEl = createEl('p', { cls: 'mandatura-inline-reply-instruction', text: reply.instruction });
       replyEl.replaceChildren(instructionEl, ...Array.from(renderedEl.childNodes));
     });
   }

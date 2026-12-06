@@ -1,5 +1,5 @@
 /* Resume Session Dropdown */
-.claudian-resume-dropdown {
+.mandatura-resume-dropdown {
   display: none;
   position: absolute;
   bottom: 100%;
@@ -16,17 +16,17 @@
   overflow: hidden;
 }
 
-body.theme-dark .claudian-resume-dropdown {
+body.theme-dark .mandatura-resume-dropdown {
   background-color: #1e1e1e;
 }
 
-.claudian-resume-dropdown.visible {
+.mandatura-resume-dropdown.visible {
   display: block;
 }
 
-.claudian-resume-header {
+.mandatura-resume-header {
   padding: 8px 12px;
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   font-weight: 600;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -34,19 +34,19 @@ body.theme-dark .claudian-resume-dropdown {
   border-bottom: 1px solid var(--background-modifier-border);
 }
 
-.claudian-resume-list {
+.mandatura-resume-list {
   max-height: 350px;
   overflow-y: auto;
 }
 
-.claudian-resume-empty {
+.mandatura-resume-empty {
   padding: 16px;
   text-align: center;
   color: var(--text-muted);
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--mandatura-font-px));
 }
 
-.claudian-resume-item {
+.mandatura-resume-item {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -56,44 +56,44 @@ body.theme-dark .claudian-resume-dropdown {
   transition: background 0.1s ease;
 }
 
-.claudian-resume-item:last-child {
+.mandatura-resume-item:last-child {
   border-bottom: none;
 }
 
-.claudian-resume-item:hover,
-.claudian-resume-item.selected {
+.mandatura-resume-item:hover,
+.mandatura-resume-item.selected {
   background: var(--background-modifier-hover);
 }
 
-.claudian-resume-item.current {
+.mandatura-resume-item.current {
   background: var(--background-secondary);
   border-inline-start: 2px solid var(--interactive-accent);
   padding-inline-start: 10px;
 }
 
-.claudian-resume-item-icon {
+.mandatura-resume-item-icon {
   display: flex;
   align-items: center;
   color: var(--text-muted);
   flex-shrink: 0;
 }
 
-.claudian-resume-item-icon svg {
+.mandatura-resume-item-icon svg {
   width: 16px;
   height: 16px;
 }
 
-.claudian-resume-item.current .claudian-resume-item-icon {
+.mandatura-resume-item.current .mandatura-resume-item-icon {
   color: var(--interactive-accent);
 }
 
-.claudian-resume-item-content {
+.mandatura-resume-item-content {
   flex: 1;
   min-width: 0;
 }
 
-.claudian-resume-item-title {
-  font-size: calc(13 * var(--claudian-font-px));
+.mandatura-resume-item-title {
+  font-size: calc(13 * var(--mandatura-font-px));
   font-weight: 500;
   color: var(--text-normal);
   white-space: nowrap;
@@ -101,22 +101,22 @@ body.theme-dark .claudian-resume-dropdown {
   text-overflow: ellipsis;
 }
 
-.claudian-resume-item-date {
-  font-size: calc(11 * var(--claudian-font-px));
+.mandatura-resume-item-date {
+  font-size: calc(11 * var(--mandatura-font-px));
   color: var(--text-faint);
   margin-top: 2px;
 }
 
 /* Scrollbar */
-.claudian-resume-list::-webkit-scrollbar {
+.mandatura-resume-list::-webkit-scrollbar {
   width: 6px;
 }
 
-.claudian-resume-list::-webkit-scrollbar-track {
+.mandatura-resume-list::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.claudian-resume-list::-webkit-scrollbar-thumb {
+.mandatura-resume-list::-webkit-scrollbar-thumb {
   background: var(--background-modifier-border);
   border-radius: 3px;
 }

@@ -240,7 +240,7 @@ const TOOL_PRESENTATIONS: ReadonlyMap<string, ToolPresentation> = new Map<string
     headerDetail: getCurrentTaskText,
     // A live card shows its run status until the first result settles the task list.
     status: (statusEl, tool, pending) => pending
-      ? setToolStatus(statusEl, tool.status, 'claudian-tool-status')
+      ? setToolStatus(statusEl, tool.status, 'mandatura-tool-status')
       : setTodoWriteStatus(statusEl, tool.input),
     cardBody: (container, tool) => renderTodoWriteContent(container, tool.input),
   }],

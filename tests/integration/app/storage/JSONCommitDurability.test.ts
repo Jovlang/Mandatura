@@ -6,13 +6,13 @@ import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 
 import { DesktopVault } from '@test/helpers/core/DesktopVault';
-import { DEFAULT_CLAUDIAN_SETTINGS } from '@test/helpers/defaultSettings';
+import { DEFAULT_MANDATURA_SETTINGS } from '@test/helpers/defaultSettings';
 import { testDate } from '@test/helpers/testClock';
 
-import { ClaudianSettingsStorage } from '@/app/settings/ClaudianSettingsStorage';
+import { MandaturaSettingsStorage } from '@/app/settings/MandaturaSettingsStorage';
 import { SettingsCoordinator } from '@/app/settings/SettingsCoordinator';
 import { ConversationPersistenceStore } from '@/app/storage/ConversationPersistenceStore';
-import { BETTERAGENT_STORAGE_PATH, CLAUDIAN_SETTINGS_PATH, getDeviceSessionsPath } from '@/core/bootstrap/storagePaths';
+import { getDeviceSessionsPath,MANDATURA_SETTINGS_PATH, MANDATURA_STORAGE_PATH } from '@/core/bootstrap/storagePaths';
 import type { SessionMetadata } from '@/core/types';
 
 
@@ -38,20 +38,20 @@ function failPartialWrite(): void {
 }
 
 it('keeps committed settings reloadable when a transactional save writes only a prefix', async () => {
-  const storage = new ClaudianSettingsStorage(vault.files, DEFAULT_CLAUDIAN_SETTINGS);
-  const settings = { ...structuredClone(DEFAULT_CLAUDIAN_SETTINGS), userName: 'Committed' };
+  const storage = new MandaturaSettingsStorage(vault.files, DEFAULT_MANDATURA_SETTINGS);
+  const settings = { ...structuredClone(DEFAULT_MANDATURA_SETTINGS), userName: 'Committed' };
   await storage.save(settings);
-  const committed = await vault.read(CLAUDIAN_SETTINGS_PATH);
+  const committed = await vault.read(MANDATURA_SETTINGS_PATH);
   const coordinator = new SettingsCoordinator(settings, draft => storage.save(draft));
 
   failPartialWrite();
   await expect(coordinator.mutate(draft => { draft.userName = 'Uncommitted'; })).rejects.toThrow('disk full');
 
   expect(settings.userName).toBe('Committed');
-  expect(await new ClaudianSettingsStorage(vault.files, DEFAULT_CLAUDIAN_SETTINGS).load())
+  expect(await new MandaturaSettingsStorage(vault.files, DEFAULT_MANDATURA_SETTINGS).load())
     .toMatchObject({ userName: 'Committed' });
-  expect(await vault.read(CLAUDIAN_SETTINGS_PATH)).toBe(committed);
-  expect(await fs.readdir(path.dirname(vault.resolve(CLAUDIAN_SETTINGS_PATH))))
+  expect(await vault.read(MANDATURA_SETTINGS_PATH)).toBe(committed);
+  expect(await fs.readdir(path.dirname(vault.resolve(MANDATURA_SETTINGS_PATH))))
     .not.toEqual(expect.arrayContaining([expect.stringMatching(/\.tmp$/)]));
 });
 
@@ -79,61 +79,61 @@ it('keeps committed conversation metadata available after a torn save', async ()
 const describePosix = process.platform === 'win32' ? describe.skip : describe;
 describePosix('ordinary-file compatibility on POSIX', () => {
   it('preserves restrictive modes when replacing committed settings', async () => {
-    const storage = new ClaudianSettingsStorage(vault.files, DEFAULT_CLAUDIAN_SETTINGS);
-    await storage.save(structuredClone(DEFAULT_CLAUDIAN_SETTINGS));
-    await fs.chmod(vault.resolve(CLAUDIAN_SETTINGS_PATH), 0o600);
+    const storage = new MandaturaSettingsStorage(vault.files, DEFAULT_MANDATURA_SETTINGS);
+    await storage.save(structuredClone(DEFAULT_MANDATURA_SETTINGS));
+    await fs.chmod(vault.resolve(MANDATURA_SETTINGS_PATH), 0o600);
 
-    await storage.save({ ...structuredClone(DEFAULT_CLAUDIAN_SETTINGS), userName: 'Updated' });
+    await storage.save({ ...structuredClone(DEFAULT_MANDATURA_SETTINGS), userName: 'Updated' });
 
-    expect((await fs.stat(vault.resolve(CLAUDIAN_SETTINGS_PATH))).mode & 0o777).toBe(0o600);
+    expect((await fs.stat(vault.resolve(MANDATURA_SETTINGS_PATH))).mode & 0o777).toBe(0o600);
     expect(await storage.load()).toMatchObject({ userName: 'Updated' });
   });
 
   it('preserves existing group permissions under a stricter creation umask', async () => {
-    const storage = new ClaudianSettingsStorage(vault.files, DEFAULT_CLAUDIAN_SETTINGS);
-    await storage.save(structuredClone(DEFAULT_CLAUDIAN_SETTINGS));
-    await fs.chmod(vault.resolve(CLAUDIAN_SETTINGS_PATH), 0o660);
+    const storage = new MandaturaSettingsStorage(vault.files, DEFAULT_MANDATURA_SETTINGS);
+    await storage.save(structuredClone(DEFAULT_MANDATURA_SETTINGS));
+    await fs.chmod(vault.resolve(MANDATURA_SETTINGS_PATH), 0o660);
     const previousMask = process.umask(0o077);
     try {
-      await storage.save({ ...structuredClone(DEFAULT_CLAUDIAN_SETTINGS), userName: 'Updated' });
+      await storage.save({ ...structuredClone(DEFAULT_MANDATURA_SETTINGS), userName: 'Updated' });
     } finally {
       process.umask(previousMask);
     }
-    expect((await fs.stat(vault.resolve(CLAUDIAN_SETTINGS_PATH))).mode & 0o777).toBe(0o660);
+    expect((await fs.stat(vault.resolve(MANDATURA_SETTINGS_PATH))).mode & 0o777).toBe(0o660);
   });
 
   it('retains leaf symlink write-through behavior', async () => {
     await vault.write('original.json', '{}');
-    await vault.mkdir(BETTERAGENT_STORAGE_PATH);
-    await vault.symlink(CLAUDIAN_SETTINGS_PATH, vault.resolve('original.json'));
+    await vault.mkdir(MANDATURA_STORAGE_PATH);
+    await vault.symlink(MANDATURA_SETTINGS_PATH, vault.resolve('original.json'));
 
-    await new ClaudianSettingsStorage(vault.files, DEFAULT_CLAUDIAN_SETTINGS)
-      .save({ ...structuredClone(DEFAULT_CLAUDIAN_SETTINGS), userName: 'Linked' });
+    await new MandaturaSettingsStorage(vault.files, DEFAULT_MANDATURA_SETTINGS)
+      .save({ ...structuredClone(DEFAULT_MANDATURA_SETTINGS), userName: 'Linked' });
 
-    expect(await fs.lstat(vault.resolve(CLAUDIAN_SETTINGS_PATH)).then(stat => stat.isSymbolicLink())).toBe(true);
+    expect(await fs.lstat(vault.resolve(MANDATURA_SETTINGS_PATH)).then(stat => stat.isSymbolicLink())).toBe(true);
     expect(JSON.parse(await vault.read('original.json'))).toMatchObject({ userName: 'Linked' });
   });
 
   it('retains hardlink write-through behavior', async () => {
     await vault.write('original.json', '{}');
-    await vault.mkdir(BETTERAGENT_STORAGE_PATH);
-    await fs.link(vault.resolve('original.json'), vault.resolve(CLAUDIAN_SETTINGS_PATH));
+    await vault.mkdir(MANDATURA_STORAGE_PATH);
+    await fs.link(vault.resolve('original.json'), vault.resolve(MANDATURA_SETTINGS_PATH));
 
-    await new ClaudianSettingsStorage(vault.files, DEFAULT_CLAUDIAN_SETTINGS)
-      .save({ ...structuredClone(DEFAULT_CLAUDIAN_SETTINGS), userName: 'Linked' });
+    await new MandaturaSettingsStorage(vault.files, DEFAULT_MANDATURA_SETTINGS)
+      .save({ ...structuredClone(DEFAULT_MANDATURA_SETTINGS), userName: 'Linked' });
 
-    expect((await fs.stat(vault.resolve(CLAUDIAN_SETTINGS_PATH))).nlink).toBe(2);
+    expect((await fs.stat(vault.resolve(MANDATURA_SETTINGS_PATH))).nlink).toBe(2);
     expect(JSON.parse(await vault.read('original.json'))).toMatchObject({ userName: 'Linked' });
   });
 
   it('continues writing through a linked parent directory', async () => {
     await vault.mkdir('settings');
-    await vault.symlink(BETTERAGENT_STORAGE_PATH, vault.resolve('settings'));
+    await vault.symlink(MANDATURA_STORAGE_PATH, vault.resolve('settings'));
 
-    await new ClaudianSettingsStorage(vault.files, DEFAULT_CLAUDIAN_SETTINGS)
-      .save({ ...structuredClone(DEFAULT_CLAUDIAN_SETTINGS), userName: 'Linked parent' });
+    await new MandaturaSettingsStorage(vault.files, DEFAULT_MANDATURA_SETTINGS)
+      .save({ ...structuredClone(DEFAULT_MANDATURA_SETTINGS), userName: 'Linked parent' });
 
-    expect(await fs.lstat(vault.resolve(BETTERAGENT_STORAGE_PATH)).then(stat => stat.isSymbolicLink())).toBe(true);
-    expect(JSON.parse(await vault.read('settings/claudian-settings.json'))).toMatchObject({ userName: 'Linked parent' });
+    expect(await fs.lstat(vault.resolve(MANDATURA_STORAGE_PATH)).then(stat => stat.isSymbolicLink())).toBe(true);
+    expect(JSON.parse(await vault.read('settings/mandatura-settings.json'))).toMatchObject({ userName: 'Linked parent' });
   });
 });

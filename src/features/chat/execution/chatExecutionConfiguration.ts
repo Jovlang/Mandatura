@@ -1,6 +1,6 @@
 import type { ProviderExecutionConfiguration, ProviderSystemInstructions } from '@/core/execution';
 import { buildSystemPrompt } from '@/core/prompt/mainAgent';
-import type { ClaudianSettings } from '@/core/types';
+import type { MandaturaSettings } from '@/core/types';
 import type { FeatureHost } from '@/features/FeatureHost';
 
 /** The host Vault root used for local filesystem operations and session configuration. */
@@ -13,7 +13,7 @@ export function getChatWorkingDirectory(host: Pick<FeatureHost, 'providerHost'>)
  * the execution-visible Vault working directory.
  */
 export function resolveChatSystemInstructions(
-  settings: Pick<ClaudianSettings, 'mediaFolder' | 'systemPrompt' | 'userName'>,
+  settings: Pick<MandaturaSettings, 'mediaFolder' | 'systemPrompt' | 'userName'>,
   workingDirectory: string,
 ): ProviderSystemInstructions {
   return {

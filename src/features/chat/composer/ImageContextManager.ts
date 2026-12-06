@@ -58,7 +58,7 @@ export class ImageContextManager {
     this.callbacks = callbacks;
     const ownedTrayContainer = contextTray
       ? null
-      : (previewContainerEl ?? containerEl).createDiv({ cls: 'claudian-context-row' });
+      : (previewContainerEl ?? containerEl).createDiv({ cls: 'mandatura-context-row' });
     this.contextTray = contextTray ?? new ComposerContextTray(ownedTrayContainer!);
     if (!contextTray) {
       this.ownedContextTray = this.contextTray;
@@ -125,12 +125,12 @@ export class ImageContextManager {
   }
 
   #setupDragAndDrop() {
-    const inputWrapper = this.containerEl.querySelector('.claudian-input-wrapper') as HTMLElement;
+    const inputWrapper = this.containerEl.querySelector('.mandatura-input-wrapper') as HTMLElement;
     if (!inputWrapper) return;
     this.dropZoneEl = inputWrapper;
 
-    this.dropOverlay = inputWrapper.createDiv({ cls: 'claudian-drop-overlay' });
-    const dropContent = this.dropOverlay.createDiv({ cls: 'claudian-drop-content' });
+    this.dropOverlay = inputWrapper.createDiv({ cls: 'mandatura-drop-overlay' });
+    const dropContent = this.dropOverlay.createDiv({ cls: 'mandatura-drop-content' });
     const svg = dropContent.createSvg('svg');
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('width', '32');
@@ -176,7 +176,7 @@ export class ImageContextManager {
     e.preventDefault();
     e.stopPropagation();
 
-    const inputWrapper = this.containerEl.querySelector('.claudian-input-wrapper');
+    const inputWrapper = this.containerEl.querySelector('.mandatura-input-wrapper');
     if (!inputWrapper) {
       this.dropOverlay?.removeClass('visible');
       return;

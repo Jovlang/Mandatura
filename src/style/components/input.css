@@ -1,16 +1,16 @@
 /* Input area */
-.claudian-input-container {
+.mandatura-input-container {
   position: relative;
   padding: 12px 0 0;
 }
 
-.claudian-input-footer {
+.mandatura-input-footer {
   position: relative;
   flex-shrink: 0;
   padding: 6px 0 0;
 }
 
-.claudian-active-input-slot > .claudian-input-composer > .claudian-input-container {
+.mandatura-active-input-slot > .mandatura-input-composer > .mandatura-input-container {
   padding-top: 0;
 }
 
@@ -18,28 +18,28 @@
  * Input wrapper (the bordered box): queued strip, per-turn context, editor, toolbar.
  * Its height follows the editor.
  */
-.claudian-input-wrapper {
-  --claudian-input-wrapper-border-color: var(--background-modifier-border);
-  --claudian-input-wrapper-box-shadow: none;
-  --claudian-input-wrapper-radius: 10px;
+.mandatura-input-wrapper {
+  --mandatura-input-wrapper-border-color: var(--background-modifier-border);
+  --mandatura-input-wrapper-box-shadow: none;
+  --mandatura-input-wrapper-radius: 10px;
 
   position: relative;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--claudian-input-wrapper-border-color);
-  border-radius: var(--claudian-input-wrapper-radius);
-  box-shadow: var(--claudian-input-wrapper-box-shadow);
+  border: 1px solid var(--mandatura-input-wrapper-border-color);
+  border-radius: var(--mandatura-input-wrapper-radius);
+  box-shadow: var(--mandatura-input-wrapper-box-shadow);
 
   /* Keep width containment on the wrapper so the toolbar can measure it. */
   container-type: inline-size;
 }
 
-.claudian-input-wrapper:focus-within {
-  --claudian-input-wrapper-border-color: var(--background-modifier-border-hover);
+.mandatura-input-wrapper:focus-within {
+  --mandatura-input-wrapper-border-color: var(--background-modifier-border-hover);
 }
 
 /* Nav row (tab badges start, action icons end) - above input wrapper */
-.claudian-input-nav-row {
+.mandatura-input-nav-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -47,11 +47,11 @@
   min-height: 0;
 }
 
-.claudian-input-nav-row:empty {
+.mandatura-input-nav-row:empty {
   display: none;
 }
 
-.claudian-input-nav-content {
+.mandatura-input-nav-content {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -59,7 +59,7 @@
   min-width: 0;
 }
 
-.claudian-input-nav-actions {
+.mandatura-input-nav-actions {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -68,7 +68,7 @@
 }
 
 /* Retain button specificity to override Obsidian's native control chrome. */
-button.claudian-input-nav-btn {
+button.mandatura-input-nav-btn {
   appearance: none;
   display: flex;
   align-items: center;
@@ -88,9 +88,9 @@ button.claudian-input-nav-btn {
   transition: color 0.15s ease;
 }
 
-button.claudian-input-nav-btn:hover,
-button.claudian-input-nav-btn:focus-visible,
-button.claudian-input-nav-btn:active {
+button.mandatura-input-nav-btn:hover,
+button.mandatura-input-nav-btn:focus-visible,
+button.mandatura-input-nav-btn:active {
   padding: 0;
   border: 0;
   background: transparent;
@@ -98,8 +98,8 @@ button.claudian-input-nav-btn:active {
   color: var(--text-normal);
 }
 
-button.claudian-input-nav-btn:disabled,
-button.claudian-input-nav-btn[aria-disabled='true'] {
+button.mandatura-input-nav-btn:disabled,
+button.mandatura-input-nav-btn[aria-disabled='true'] {
   padding: 0;
   border: 0;
   background: transparent;
@@ -108,18 +108,18 @@ button.claudian-input-nav-btn[aria-disabled='true'] {
   cursor: default;
 }
 
-.claudian-input-nav-btn svg {
+.mandatura-input-nav-btn svg {
   width: 16px;
   height: 16px;
 }
 
-.claudian-new-tab-btn svg {
+.mandatura-new-tab-btn svg {
   width: 16.8px;
   height: 16.8px;
 }
 
 /* Queued follow-up strip, attached to the top of the input box while a message waits. */
-.claudian-input-queue-strip {
+.mandatura-input-queue-strip {
   display: none;
   align-items: center;
   flex-shrink: 0;
@@ -127,19 +127,19 @@ button.claudian-input-nav-btn[aria-disabled='true'] {
   min-width: 0;
   padding: 5px 6px 5px 10px;
   border-bottom: 1px solid var(--background-modifier-border);
-  border-radius: calc(var(--claudian-input-wrapper-radius) - 1px) calc(var(--claudian-input-wrapper-radius) - 1px) 0 0;
-  background-color: rgb(var(--claudian-brand-rgb), 0.06);
+  border-radius: calc(var(--mandatura-input-wrapper-radius) - 1px) calc(var(--mandatura-input-wrapper-radius) - 1px) 0 0;
+  background-color: rgb(var(--mandatura-brand-rgb), 0.06);
   color: var(--text-muted);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
 }
 
-.claudian-input-queue-strip-tag {
+.mandatura-input-queue-strip-tag {
   flex: 0 0 auto;
-  color: var(--claudian-brand);
+  color: var(--mandatura-brand);
   font-weight: 500;
 }
 
-.claudian-queue-indicator-text {
+.mandatura-queue-indicator-text {
   min-width: 0;
   flex: 1 1 auto;
   white-space: nowrap;
@@ -148,15 +148,15 @@ button.claudian-input-nav-btn[aria-disabled='true'] {
   color: var(--text-normal);
 }
 
-.claudian-queue-indicator-actions {
+.mandatura-queue-indicator-actions {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: 2px;
 }
 
-.claudian-queue-indicator-actions button.claudian-queue-indicator-action,
-.claudian-queue-indicator-actions button.claudian-queue-indicator-icon-action {
+.mandatura-queue-indicator-actions button.mandatura-queue-indicator-action,
+.mandatura-queue-indicator-actions button.mandatura-queue-indicator-icon-action {
   flex: 0 0 auto;
   min-width: 22px;
   height: 22px;
@@ -170,22 +170,22 @@ button.claudian-input-nav-btn[aria-disabled='true'] {
   cursor: pointer;
 }
 
-.claudian-queue-indicator-actions button.claudian-queue-indicator-action:is(:hover, :focus-visible, :active),
-.claudian-queue-indicator-actions button.claudian-queue-indicator-icon-action:is(:hover, :focus-visible, :active) {
+.mandatura-queue-indicator-actions button.mandatura-queue-indicator-action:is(:hover, :focus-visible, :active),
+.mandatura-queue-indicator-actions button.mandatura-queue-indicator-icon-action:is(:hover, :focus-visible, :active) {
   border: 0;
   background: var(--background-modifier-hover);
   box-shadow: none;
   color: var(--text-normal);
 }
 
-.claudian-queue-indicator-actions button.claudian-queue-indicator-action:focus-visible,
-.claudian-queue-indicator-actions button.claudian-queue-indicator-icon-action:focus-visible {
+.mandatura-queue-indicator-actions button.mandatura-queue-indicator-action:focus-visible,
+.mandatura-queue-indicator-actions button.mandatura-queue-indicator-icon-action:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 1px;
 }
 
-.claudian-queue-indicator-actions button.claudian-queue-indicator-action[disabled],
-.claudian-queue-indicator-actions button.claudian-queue-indicator-icon-action[disabled] {
+.mandatura-queue-indicator-actions button.mandatura-queue-indicator-action[disabled],
+.mandatura-queue-indicator-actions button.mandatura-queue-indicator-icon-action[disabled] {
   border: 0;
   background: transparent;
   box-shadow: none;
@@ -193,20 +193,20 @@ button.claudian-input-nav-btn[aria-disabled='true'] {
   cursor: default;
 }
 
-.claudian-queue-indicator-actions button.claudian-queue-indicator-icon-action {
+.mandatura-queue-indicator-actions button.mandatura-queue-indicator-icon-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-.claudian-queue-indicator-actions button.claudian-queue-indicator-icon-action svg {
+.mandatura-queue-indicator-actions button.mandatura-queue-indicator-icon-action svg {
   width: 14px;
   height: 14px;
   color: currentcolor;
 }
 
 /* Side-chat colour preview while the command is only typed; it outranks the focus border. */
-.claudian-input-wrapper.claudian-input-side-chat-preview {
-  --claudian-input-wrapper-border-color: var(--claudian-side-chat);
-  --claudian-input-wrapper-box-shadow: 0 0 0 1px var(--claudian-side-chat);
+.mandatura-input-wrapper.mandatura-input-side-chat-preview {
+  --mandatura-input-wrapper-border-color: var(--mandatura-side-chat);
+  --mandatura-input-wrapper-box-shadow: 0 0 0 1px var(--mandatura-side-chat);
 }

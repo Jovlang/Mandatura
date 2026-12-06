@@ -3,11 +3,11 @@ export type SessionDropTarget =
   | { kind: 'pinned' }
   | { kind: 'sessions' };
 
-/** Marks a drag as Claudian sessions so other drags (files, text) are never accepted. */
-const SESSION_DRAG_MIME = 'application/x-claudian-sessions';
+/** Marks a drag as Mandatura sessions so other drags (files, text) are never accepted. */
+const SESSION_DRAG_MIME = 'application/x-mandatura-sessions';
 const DROP_TARGET_ATTRIBUTE = 'data-session-drop-target';
-const ACTIVE_TARGET_CLASS = 'claudian-session-drop-target--active';
-const PINNED_DROP_ZONE_CLASS = 'claudian-session-pinned-drop-zone';
+const ACTIVE_TARGET_CLASS = 'mandatura-session-drop-target--active';
+const PINNED_DROP_ZONE_CLASS = 'mandatura-session-pinned-drop-zone';
 
 function targetKey(target: SessionDropTarget): string {
   return target.kind;

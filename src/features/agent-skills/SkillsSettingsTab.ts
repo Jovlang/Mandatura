@@ -3,7 +3,7 @@ import { type App } from 'obsidian';
 import { normalizeHiddenCommandList } from '@/core/providers/commands/hiddenCommands';
 import { ProviderRegistry } from '@/core/providers/ProviderRegistry';
 import type { FolderLinkState, VaultFileAdapter } from '@/core/storage/VaultFileAdapter';
-import type { ClaudianSettings } from '@/core/types/settings';
+import type { MandaturaSettings } from '@/core/types/settings';
 import { AgentSkillManagementCoordinator } from '@/features/agent-skills/AgentSkillManagementCoordinator';
 import {
   AGENT_SKILLS_ROOT,
@@ -44,10 +44,10 @@ export class SkillsSettingsTab {
     private readonly app: App,
     private readonly files: VaultFileAdapter,
     private readonly host: SkillsSettingsHost,
-    private readonly textEdits: DebouncedSettingsWriter<ClaudianSettings>,
+    private readonly textEdits: DebouncedSettingsWriter<MandaturaSettings>,
   ) {
     this.sync = new ClaudeSkillSync(files);
-    this.bodyEl = containerEl.createDiv({ cls: 'claudian-skills-tab' });
+    this.bodyEl = containerEl.createDiv({ cls: 'mandatura-skills-tab' });
     this.#renderHiddenCommands(containerEl);
     void this.render();
   }
@@ -88,7 +88,7 @@ export class SkillsSettingsTab {
 
     if (state === null) {
       this.bodyEl.createDiv({
-        cls: 'claudian-skills-status',
+        cls: 'mandatura-skills-status',
         text: t('settings.skills.status.error', {
           message: stateError instanceof Error ? stateError.message : String(stateError),
         }),
@@ -119,7 +119,7 @@ export class SkillsSettingsTab {
         renderHeaderAccessory: actions => {
           if (linked) {
             actions.createSpan({
-              cls: 'claudian-skills-synced-dot',
+              cls: 'mandatura-skills-synced-dot',
               attr: { role: 'img', 'aria-label': t('settings.skills.synced') },
             });
           } else {
@@ -131,32 +131,32 @@ export class SkillsSettingsTab {
   }
 
   #renderBeforeSync(): void {
-    const subTabs = this.bodyEl.createDiv({ cls: 'claudian-settings-provider-tabs claudian-skills-subtabs' });
-    const panelHost = this.bodyEl.createDiv({ cls: 'claudian-skills-subtab-content' });
+    const subTabs = this.bodyEl.createDiv({ cls: 'mandatura-settings-provider-tabs mandatura-skills-subtabs' });
+    const panelHost = this.bodyEl.createDiv({ cls: 'mandatura-skills-subtab-content' });
     const buttons = new Map<SkillsSubTab, HTMLButtonElement>();
     const panels = new Map<SkillsSubTab, HTMLElement>();
     const select = (): void => {
       for (const [id, button] of buttons) {
         const active = id === this.activeSubTab;
-        button.toggleClass('claudian-settings-provider-tab--active', active);
+        button.toggleClass('mandatura-settings-provider-tab--active', active);
         button.setAttribute('aria-pressed', String(active));
-        panels.get(id)?.toggleClass('claudian-settings-provider-content--active', active);
+        panels.get(id)?.toggleClass('mandatura-settings-provider-content--active', active);
       }
     };
     for (const id of ['claude', 'shared'] as const) {
       const button = subTabs.createEl('button', {
-        cls: 'claudian-settings-provider-tab',
+        cls: 'mandatura-settings-provider-tab',
         text: t(`settings.skills.subTabs.${id}`),
         attr: { type: 'button' },
       });
       buttons.set(id, button);
-      panels.set(id, panelHost.createDiv({ cls: 'claudian-settings-provider-content' }));
+      panels.set(id, panelHost.createDiv({ cls: 'mandatura-settings-provider-content' }));
       button.addEventListener('click', () => {
         this.activeSubTab = id;
         select();
       });
     }
-    this.#renderSyncButton(subTabs.createDiv({ cls: 'claudian-skills-subtabs-actions' }), 'settings.skills.actions.sync');
+    this.#renderSyncButton(subTabs.createDiv({ cls: 'mandatura-skills-subtabs-actions' }), 'settings.skills.actions.sync');
     select();
 
     this.#renderPanel(
@@ -214,8 +214,8 @@ export class SkillsSettingsTab {
     new AccessibleSetting(containerEl)
       .setName(t('settings.skills.hidden.name'))
       .setDesc(t('settings.skills.hidden.desc'))
-      .setClass('claudian-settings-textarea')
-      .setClass('claudian-skills-hidden-setting')
+      .setClass('mandatura-settings-textarea')
+      .setClass('mandatura-skills-hidden-setting')
       .addTextArea((text) => {
         text
           .setPlaceholder(t('settings.skills.hidden.placeholder'))

@@ -13,8 +13,8 @@ export function useTranscriptGeometry(messagesEl: HTMLElement, {
   let top = 0;
   let viewport = viewportHeight;
   const isShownRow = (el: Element): el is HTMLElement => el instanceof HTMLElement
-    && el.matches('.claudian-message') && !el.closest('[hidden]');
-  const contentHeight = () => Array.from(messagesEl.querySelectorAll('.claudian-message'))
+    && el.matches('.mandatura-message') && !el.closest('[hidden]');
+  const contentHeight = () => Array.from(messagesEl.querySelectorAll('.mandatura-message'))
     .filter(isShownRow)
     .reduce((height, row) => height + rowHeight(row), 0);
   const scrollHeight = () => Math.max(viewport, contentHeight());

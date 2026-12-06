@@ -3,7 +3,7 @@ import { createProviderHostFixture, type ProviderHostFixtureOptions } from '@tes
 import { AgentSkillResources } from '@/composition/AgentSkillResources';
 import { ProviderRegistry } from '@/core/providers/ProviderRegistry';
 import type { FeatureHost } from '@/features/FeatureHost';
-import type { SettingsFeatureHost } from '@/features/settings/ClaudianSettings';
+import type { SettingsFeatureHost } from '@/features/settings/MandaturaSettings';
 
 export interface FeatureHostFixtureOptions extends Omit<ProviderHostFixtureOptions, 'overrides'> {
   providerOverrides?: ProviderHostFixtureOptions['overrides'];

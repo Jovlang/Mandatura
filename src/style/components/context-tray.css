@@ -1,5 +1,5 @@
 /* Composer context tray: per-turn context (selections, images) inside the input box */
-.claudian-context-row {
+.mandatura-context-row {
   display: none;
   align-items: center;
   flex-wrap: wrap;
@@ -10,11 +10,11 @@
   padding: 8px 8px 0;
 }
 
-.claudian-context-row.has-content {
+.mandatura-context-row.has-content {
   display: flex;
 }
 
-.claudian-context-chip {
+.mandatura-context-chip {
   display: inline-flex;
   align-items: center;
   flex: 0 1 auto;
@@ -29,15 +29,15 @@
   border-radius: 12px;
   background: var(--background-primary);
   color: var(--text-normal);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   line-height: 1;
 }
 
-.claudian-context-chip:hover {
+.mandatura-context-chip:hover {
   background: var(--background-modifier-hover);
 }
 
-.claudian-context-chip-main {
+.mandatura-context-chip-main {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -50,17 +50,17 @@
   background: transparent;
   color: inherit;
   font-family: inherit;
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   line-height: 1;
   text-align: start;
   box-shadow: none;
 }
 
 /* Obsidian applies a button surface to clickable context labels. */
-.claudian-context-chip > button.claudian-context-chip-main,
-.claudian-context-chip > button.claudian-context-chip-main:hover,
-.claudian-context-chip > button.claudian-context-chip-main:focus,
-.claudian-context-chip > button.claudian-context-chip-main:active {
+.mandatura-context-chip > button.mandatura-context-chip-main,
+.mandatura-context-chip > button.mandatura-context-chip-main:hover,
+.mandatura-context-chip > button.mandatura-context-chip-main:focus,
+.mandatura-context-chip > button.mandatura-context-chip-main:active {
   appearance: none;
   margin: 0;
   border: 0;
@@ -70,7 +70,7 @@
   cursor: pointer;
 }
 
-.claudian-context-chip-icon {
+.mandatura-context-chip-icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -80,12 +80,12 @@
   color: var(--text-muted);
 }
 
-.claudian-context-chip-icon svg {
+.mandatura-context-chip-icon svg {
   width: 12px;
   height: 12px;
 }
 
-.claudian-context-chip-label {
+.mandatura-context-chip-label {
   min-width: 0;
   overflow: hidden;
   color: var(--text-normal);
@@ -93,7 +93,7 @@
   white-space: nowrap;
 }
 
-.claudian-context-chip-remove {
+.mandatura-context-chip-remove {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -106,16 +106,16 @@
   background: transparent;
   color: var(--text-muted);
   font-family: inherit;
-  font-size: calc(14 * var(--claudian-font-px));
+  font-size: calc(14 * var(--mandatura-font-px));
   line-height: 1;
   cursor: pointer;
   box-shadow: none;
   transition: color 0.15s ease;
 }
 
-.claudian-context-chip > button.claudian-context-chip-remove,
-.claudian-context-chip > button.claudian-context-chip-remove:focus,
-.claudian-context-chip > button.claudian-context-chip-remove:active {
+.mandatura-context-chip > button.mandatura-context-chip-remove,
+.mandatura-context-chip > button.mandatura-context-chip-remove:focus,
+.mandatura-context-chip > button.mandatura-context-chip-remove:active {
   appearance: none;
   margin: 0;
   border: 0;
@@ -125,8 +125,8 @@
   box-shadow: none;
 }
 
-.claudian-context-chip > button.claudian-context-chip-remove:hover,
-.claudian-context-chip > button.claudian-context-chip-remove:focus-visible {
+.mandatura-context-chip > button.mandatura-context-chip-remove:hover,
+.mandatura-context-chip > button.mandatura-context-chip-remove:focus-visible {
   border: 0;
   background: transparent;
   background-image: none;
@@ -134,11 +134,11 @@
   box-shadow: none;
 }
 
-.claudian-context-chip--overflow-hidden {
+.mandatura-context-chip--overflow-hidden {
   display: none;
 }
 
-.claudian-context-more {
+.mandatura-context-more {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -150,13 +150,13 @@
   background: var(--background-primary);
   color: var(--text-muted);
   font-family: inherit;
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--mandatura-font-px));
   line-height: 1;
   cursor: pointer;
   box-shadow: none;
 }
 
-.claudian-context-more:hover {
+.mandatura-context-more:hover {
   background: var(--background-modifier-hover);
   color: var(--text-normal);
   box-shadow: none;

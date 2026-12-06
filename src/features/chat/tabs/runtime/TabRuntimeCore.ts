@@ -9,7 +9,7 @@ import type { TabDOMElements } from '@/features/chat/tabs/types';
 export function buildTabRuntimeCore(options: TabRuntimeConstructionContext): TabRuntimeCore {
   const { plugin, conversation } = options;
   const id = options.tabId ?? generateTabId();
-  const contentEl = options.containerEl.createDiv({ cls: 'claudian-tab-content claudian-hidden' });
+  const contentEl = options.containerEl.createDiv({ cls: 'mandatura-tab-content mandatura-hidden' });
   options.registerCleanup('tab DOM root', () => contentEl.remove());
   const dom = buildTabDOM(contentEl, options);
   const identity = options.initialState ? { ...options.initialState }
@@ -49,18 +49,18 @@ export function buildTabRuntimeCore(options: TabRuntimeConstructionContext): Tab
 }
 
 function buildTabDOM(contentEl: HTMLElement, options: TabRuntimeConstructionContext): TabDOMElements {
-  const messagesWrapperEl = contentEl.createDiv({ cls: 'claudian-messages-wrapper' });
-  const messagesEl = messagesWrapperEl.createDiv({ cls: 'claudian-messages' });
+  const messagesWrapperEl = contentEl.createDiv({ cls: 'mandatura-messages-wrapper' });
+  const messagesEl = messagesWrapperEl.createDiv({ cls: 'mandatura-messages' });
   const welcomeEl = createWelcomeElement(messagesEl);
-  const inputComposerEl = contentEl.createDiv({ cls: 'claudian-input-composer' });
-  const inputContainerEl = inputComposerEl.createDiv({ cls: 'claudian-input-container' });
-  const navRowEl = inputContainerEl.createDiv({ cls: 'claudian-input-nav-row' });
-  const inputWrapper = inputContainerEl.createDiv({ cls: 'claudian-input-wrapper' });
+  const inputComposerEl = contentEl.createDiv({ cls: 'mandatura-input-composer' });
+  const inputContainerEl = inputComposerEl.createDiv({ cls: 'mandatura-input-container' });
+  const navRowEl = inputContainerEl.createDiv({ cls: 'mandatura-input-nav-row' });
+  const inputWrapper = inputContainerEl.createDiv({ cls: 'mandatura-input-wrapper' });
   // A queued follow-up is attached to the top of the box it will be sent from.
-  const queueIndicatorEl = inputWrapper.createDiv({ cls: 'claudian-input-queue-strip claudian-hidden' });
-  const contextRowEl = inputWrapper.createDiv({ cls: 'claudian-context-row' });
+  const queueIndicatorEl = inputWrapper.createDiv({ cls: 'mandatura-input-queue-strip mandatura-hidden' });
+  const contextRowEl = inputWrapper.createDiv({ cls: 'mandatura-context-row' });
   const composerEditor = new ComposerEditor(inputWrapper, options.plugin.app, options.component);
-  const infoRowEl = inputContainerEl.createDiv({ cls: 'claudian-input-info-row' });
+  const infoRowEl = inputContainerEl.createDiv({ cls: 'mandatura-input-info-row' });
   options.registerCleanup('tab composer editor', () => composerEditor.destroy());
   const vault = options.plugin.app.vault;
   const refresh = () => composerEditor.refreshLinks();

@@ -10,7 +10,7 @@ export function setModalAccessibility(modalEl: HTMLElement, title: HTMLElement |
     modalEl.removeAttribute('aria-labelledby');
     modalEl.setAttribute('aria-label', title);
   } else {
-    title.id ||= `claudian-modal-title-${++nextTitleId}`;
+    title.id ||= `mandatura-modal-title-${++nextTitleId}`;
     modalEl.removeAttribute('aria-label');
     modalEl.setAttribute('aria-labelledby', title.id);
   }

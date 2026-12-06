@@ -204,7 +204,7 @@ export type ProviderSessionStateChangedEvent = ProviderEventBase<
   };
 
 /**
- * The native side changed the permission mode on its own. Never emitted for a mode Claudian applied
+ * The native side changed the permission mode on its own. Never emitted for a mode Mandatura applied
  * or launched with: the consumer stores it as the user's pick, so an echo could overwrite a newer one.
  * Publish the snapshot of a self-applied change with `session_state_changed` instead.
  */

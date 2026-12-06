@@ -16,14 +16,14 @@ export class PermissionToggle {
   constructor(parentEl: HTMLElement, callbacks: ToolbarCallbacks, menuGroup?: ToolbarMenuGroup) {
     this.callbacks = callbacks;
     this.menu = new ToolbarMenu(parentEl, {
-      anchorCls: 'claudian-permission-toggle',
+      anchorCls: 'mandatura-permission-toggle',
       menuLabel: t('chat.permissionMode.label'),
       closeOnSelect: true,
       group: menuGroup,
       onOpen: () => this.updateDisplay(),
     });
-    this.iconEl = this.menu.createChipPart('claudian-toolbar-chip-icon');
-    this.labelEl = this.menu.createChipPart('claudian-toolbar-chip-primary claudian-permission-label');
+    this.iconEl = this.menu.createChipPart('mandatura-toolbar-chip-icon');
+    this.labelEl = this.menu.createChipPart('mandatura-toolbar-chip-primary mandatura-permission-label');
     this.updateDisplay();
   }
 
@@ -43,17 +43,17 @@ export class PermissionToggle {
     const current = options.find(option => option.value === mode);
     if (!this.visible || !current) {
       this.menu.close(false);
-      this.menu.anchorEl.addClass('claudian-hidden');
+      this.menu.anchorEl.addClass('mandatura-hidden');
       return;
     }
 
-    this.menu.anchorEl.removeClass('claudian-hidden');
+    this.menu.anchorEl.removeClass('mandatura-hidden');
     const bypasses = current.bypassesApprovals === true;
     this.labelEl.setText(current.label);
     this.iconEl.empty();
-    this.iconEl.toggleClass('claudian-hidden', !bypasses);
+    this.iconEl.toggleClass('mandatura-hidden', !bypasses);
     if (bypasses) setIcon(this.iconEl, 'shield-alert');
-    this.menu.buttonEl.toggleClass('claudian-toolbar-chip--alert', bypasses);
+    this.menu.buttonEl.toggleClass('mandatura-toolbar-chip--alert', bypasses);
     this.menu.buttonEl.setAttribute('aria-label', t('chat.permissionMode.current', { mode: current.label }));
 
     this.menu.menuEl.empty();

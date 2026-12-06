@@ -46,7 +46,7 @@ it('preserves spaces typed into the real Codex WSL CLI path until the final comm
     await waitFor(() => expect(getCodexProviderSettings(settings).wslDistroOverride).toBe('Debian'));
     expect((await axe(method.parentElement!)).violations).toEqual([]);
     expect((await axe(distro.parentElement!)).violations).toEqual([]);
-    expect((await axe(input.closest('.claudian-cli-installation')!)).violations).toEqual([]);
+    expect((await axe(input.closest('.mandatura-cli-installation')!)).violations).toEqual([]);
   } finally {
     Object.defineProperty(process, 'platform', platform);
     mounted.dispose();

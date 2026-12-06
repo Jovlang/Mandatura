@@ -112,7 +112,7 @@ function buildInputToolbar(
   const { dom } = core;
   const { plugin } = options;
 
-  const inputToolbar = dom.inputWrapper.createDiv({ cls: 'claudian-input-toolbar' });
+  const inputToolbar = dom.inputWrapper.createDiv({ cls: 'mandatura-input-toolbar' });
 
   const blankTabUIConfigProxy = (): ProviderChatUIConfig => {
     const baseConfig = getSessionChatUIConfig(core, plugin);
@@ -213,7 +213,7 @@ function buildInputToolbar(
           plugin.settings,
         );
         if (!newProvider) {
-          new Notice('Select an available model in Claudian settings.');
+          new Notice('Select an available model in Mandatura settings.');
           tab.ui.modelSelector.updateDisplay();
           return;
         }
@@ -338,7 +338,7 @@ function buildInputToolbar(
     () => toolbarComponents.menus.destroy(),
   );
   const submitButton = inputToolbar.createEl('button', {
-    cls: 'mod-cta claudian-input-toolbar-submit',
+    cls: 'mod-cta mandatura-input-toolbar-submit',
     attr: { type: 'button' },
   });
   const refreshSubmitButton = (): void => {

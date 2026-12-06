@@ -17,7 +17,7 @@ describe('CodexConversationHistoryService', () => {
   let tempHome: string;
 
   beforeEach(() => {
-    tempHome = fs.mkdtempSync(path.join(os.tmpdir(), 'claudian-codex-home-'));
+    tempHome = fs.mkdtempSync(path.join(os.tmpdir(), 'mandatura-codex-home-'));
     homeDirSpy = vi.spyOn(os, 'homedir').mockReturnValue(tempHome);
   });
 

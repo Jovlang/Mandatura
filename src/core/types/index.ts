@@ -25,18 +25,18 @@ export {
   type StreamChunk,
   type TurnStats,
   type UsageInfo,
-  VIEW_TYPE_CLAUDIAN,
+  VIEW_TYPE_MANDATURA,
 } from './chat';
 export { type ProviderId } from './provider';
 
 // Settings and command types
 export {
   type ApprovalDecision,
-  type ClaudianSettings,
   type EnvironmentScope,
   type EnvSnippet,
   type HostnameCLIPaths,
   type KeyboardNavigationSettings,
+  type MandaturaSettings,
   type SessionAutoArchiveAfter,
   type SessionManagerOrganization,
   type SessionManagerSort,

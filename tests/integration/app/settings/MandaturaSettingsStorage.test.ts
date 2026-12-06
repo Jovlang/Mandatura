@@ -2,9 +2,9 @@ import '@test/helpers/registeredCodex';
 
 import { DesktopVault } from '@test/helpers/core/DesktopVault';
 import { clearWriteFaults, failWritesUnder } from '@test/helpers/core/fsWriteFaults';
-import { DEFAULT_CLAUDIAN_SETTINGS } from '@test/helpers/defaultSettings';
+import { DEFAULT_MANDATURA_SETTINGS } from '@test/helpers/defaultSettings';
 
-import { CLAUDIAN_SETTINGS_PATH, ClaudianSettingsStorage } from '@/app/settings/ClaudianSettingsStorage';
+import { MANDATURA_SETTINGS_PATH, MandaturaSettingsStorage } from '@/app/settings/MandaturaSettingsStorage';
 import { SettingsCoordinator } from '@/app/settings/SettingsCoordinator';
 
 vi.mock('node:fs/promises', async () => {
@@ -12,7 +12,7 @@ vi.mock('node:fs/promises', async () => {
   return createFsPromisesWithWriteFaults();
 });
 
-const retiredPath = '.claude/claudian-settings.json';
+const retiredPath = '.claude/mandatura-settings.json';
 let vault: DesktopVault;
 
 beforeEach(async () => {
@@ -28,8 +28,8 @@ afterEach(async () => {
 
 function fixture() {
   const adapter = vault.files;
-  const storage = new ClaudianSettingsStorage(adapter, DEFAULT_CLAUDIAN_SETTINGS);
-  const settings = structuredClone(DEFAULT_CLAUDIAN_SETTINGS);
+  const storage = new MandaturaSettingsStorage(adapter, DEFAULT_MANDATURA_SETTINGS);
+  const settings = structuredClone(DEFAULT_MANDATURA_SETTINGS);
   const coordinator = new SettingsCoordinator(settings, value => storage.save(value));
   return { adapter, storage, settings, coordinator };
 }
@@ -40,9 +40,9 @@ test('loads and saves canonical settings without reading or deleting retired sto
   const write = vi.spyOn(adapter, 'write');
   const remove = vi.spyOn(adapter, 'delete');
   expect(await storage.load()).toMatchObject({
-    model: DEFAULT_CLAUDIAN_SETTINGS.model,
-    permissionMode: DEFAULT_CLAUDIAN_SETTINGS.permissionMode,
-    userName: DEFAULT_CLAUDIAN_SETTINGS.userName,
+    model: DEFAULT_MANDATURA_SETTINGS.model,
+    permissionMode: DEFAULT_MANDATURA_SETTINGS.permissionMode,
+    userName: DEFAULT_MANDATURA_SETTINGS.userName,
     requireCommandOrControlEnterToSend: false, titleGenerationLocale: '', lastSelectedChatModel: null,
     restoreTabsOnStartup: true,
   });
@@ -51,7 +51,7 @@ test('loads and saves canonical settings without reading or deleting retired sto
   const publish = vi.fn();
   await coordinator.mutate(value => { value.userName = 'Updated'; }, publish);
   expect(settings.userName).toBe('Updated');
-  expect(JSON.parse(await vault.read(CLAUDIAN_SETTINGS_PATH)).userName).toBe('Updated');
+  expect(JSON.parse(await vault.read(MANDATURA_SETTINGS_PATH)).userName).toBe('Updated');
   expect((await storage.load()).userName).toBe('Updated');
   expect(publish).toHaveBeenCalledTimes(1);
   expect(await vault.read(retiredPath)).toBe(JSON.stringify({ userName: 'Retired' }));
@@ -65,7 +65,7 @@ test('a canonical write failure rolls back memory without touching retired stora
   failWritesUnder(vault.root);
   await expect(coordinator.mutate(value => { value.userName = 'Unsaved'; })).rejects.toThrow('ENOSPC');
   expect(settings.userName).toBe(previousName);
-  expect(await vault.exists(CLAUDIAN_SETTINGS_PATH)).toBe(false);
+  expect(await vault.exists(MANDATURA_SETTINGS_PATH)).toBe(false);
   expect(await vault.read(retiredPath)).toBe(JSON.stringify({ userName: 'Retired' }));
   expect(remove).not.toHaveBeenCalled();
 });

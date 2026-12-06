@@ -36,7 +36,7 @@ class WikilinkWidget extends WidgetType {
   toDOM(view: EditorView): HTMLElement {
     const ownerWindow = view.dom.ownerDocument.win as Window & { createSpan: typeof createSpan };
     const el = ownerWindow.createSpan();
-    el.className = 'claudian-composer-wikilink markdown-rendered';
+    el.className = 'mandatura-composer-wikilink markdown-rendered';
     el.contentEditable = 'false';
     const scope = this.component.addChild(new MarkdownRenderScope());
     scope.load();
@@ -59,11 +59,11 @@ class WikilinkWidget extends WidgetType {
 function createChip(view: EditorView, cls: string, label: string, icon: string | null, text: string): HTMLElement {
   const ownerWindow = view.dom.ownerDocument.win as Window & { createSpan: typeof createSpan };
   const el = ownerWindow.createSpan();
-  el.className = `claudian-composer-chip ${cls}`;
+  el.className = `mandatura-composer-chip ${cls}`;
   el.contentEditable = 'false';
   el.setAttribute('role', 'img');
   el.setAttribute('aria-label', label);
-  if (icon) setIcon(el.createSpan({ cls: 'claudian-composer-chip-icon' }), icon);
+  if (icon) setIcon(el.createSpan({ cls: 'mandatura-composer-chip-icon' }), icon);
   el.append(view.dom.ownerDocument.createTextNode(text));
   return el;
 }
@@ -76,7 +76,7 @@ class SessionMentionWidget extends WidgetType {
   }
 
   toDOM(view: EditorView): HTMLElement {
-    return createChip(view, 'claudian-composer-session', `Session: ${this.title}`, 'message-circle-more', this.title);
+    return createChip(view, 'mandatura-composer-session', `Session: ${this.title}`, 'message-circle-more', this.title);
   }
 }
 
@@ -90,10 +90,10 @@ class CommandWidget extends WidgetType {
   toDOM(view: EditorView): HTMLElement {
     if (this.kind === 'skill') {
       const name = this.token.slice(1);
-      return createChip(view, 'claudian-composer-skill', `Skill: ${name}`, 'zap', name);
+      return createChip(view, 'mandatura-composer-skill', `Skill: ${name}`, 'zap', name);
     }
-    const el = createChip(view, 'claudian-composer-command', `Command: ${this.token}`, null, this.token.slice(1));
-    el.prepend(el.createSpan({ cls: 'claudian-composer-command-prefix', text: this.token[0] }));
+    const el = createChip(view, 'mandatura-composer-command', `Command: ${this.token}`, null, this.token.slice(1));
+    el.prepend(el.createSpan({ cls: 'mandatura-composer-command-prefix', text: this.token[0] }));
     return el;
   }
 }
@@ -149,7 +149,7 @@ export class ComposerEditor {
 
   constructor(parent: HTMLElement, private readonly app: App, private readonly component: Component) {
     const host = parent.createDiv({
-      cls: 'claudian-input claudian-composer-editor',
+      cls: 'mandatura-input mandatura-composer-editor',
       attr: { role: 'textbox', 'aria-label': t('chat.composer.message'), 'aria-multiline': 'true', tabindex: '0', dir: 'auto' },
     });
     this.element = host as unknown as ComposerInputElement;
@@ -297,7 +297,7 @@ export class ComposerEditor {
     const content = createSpan();
     content.createSpan({ text });
     content.append(' ');
-    content.createSpan({ cls: 'claudian-prompt-suggestion-hint', text: `(${t('chat.promptSuggestionHint')})` });
+    content.createSpan({ cls: 'mandatura-prompt-suggestion-hint', text: `(${t('chat.promptSuggestionHint')})` });
     return content;
   }
 

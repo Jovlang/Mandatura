@@ -17,15 +17,15 @@ export class EffortSelector {
     this.callbacks = callbacks;
     this.part = modelSelector.attachPart(
       'reasoning',
-      'claudian-toolbar-chip-secondary claudian-thinking-current',
+      'mandatura-toolbar-chip-secondary mandatura-thinking-current',
       () => this.updateDisplay(),
     );
-    this.part.sectionEl.addClass('claudian-thinking-selector');
+    this.part.sectionEl.addClass('mandatura-thinking-selector');
     this.updateDisplay();
   }
 
   #hide(): void {
-    this.part.chipEl.addClass('claudian-hidden');
+    this.part.chipEl.addClass('mandatura-hidden');
     this.part.showSection(false);
     this.part.sectionEl.empty();
     this.part.describe(null);
@@ -54,7 +54,7 @@ export class EffortSelector {
     const currentLabel = options.find(option => option.value === current)?.label
       ?? (current ? formatReasoningValueLabel(current) : t('chat.modelPicker.defaultEffort'));
 
-    this.part.chipEl.removeClass('claudian-hidden');
+    this.part.chipEl.removeClass('mandatura-hidden');
     this.part.chipEl.setText(currentLabel);
     this.part.describe(t('chat.modelPicker.effortLabel', { label: currentLabel }));
     this.part.showSection(true);
@@ -67,9 +67,9 @@ export class EffortSelector {
     const sectionEl = this.part.sectionEl;
     sectionEl.empty();
     const headingId = nextToolbarId('heading');
-    sectionEl.createDiv({ cls: 'claudian-toolbar-popover-heading', text: t('chat.modelPicker.thinking'), attr: { id: headingId } });
+    sectionEl.createDiv({ cls: 'mandatura-toolbar-popover-heading', text: t('chat.modelPicker.thinking'), attr: { id: headingId } });
     const listEl = sectionEl.createDiv({
-      cls: 'claudian-thinking-levels',
+      cls: 'mandatura-thinking-levels',
       attr: { role: 'listbox', 'aria-labelledby': headingId },
     });
     // The list is one tab stop: the current level, else the default, else the top level.
@@ -88,7 +88,7 @@ export class EffortSelector {
         checked: selected,
         tabbable: option.value === tabStop,
         label: option.label,
-        cls: `claudian-thinking-level${selected ? ' selected' : ''}`,
+        cls: `mandatura-thinking-level${selected ? ' selected' : ''}`,
         onSelect: () => {
           runToolbarAction(async () => {
             await this.callbacks.onEffortLevelChange(option.value);
@@ -99,11 +99,11 @@ export class EffortSelector {
       // The level's description is announced, not shown: no text under the level and no hover tooltip.
       if (option.description) itemEl.setAttribute('aria-description', option.description);
 
-      const barsEl = itemEl.createSpan({ cls: 'claudian-thinking-strength', attr: { 'aria-hidden': 'true' } });
+      const barsEl = itemEl.createSpan({ cls: 'mandatura-thinking-strength', attr: { 'aria-hidden': 'true' } });
       const filled = Math.round(((index + 1) / options.length) * bars);
       for (let bar = 0; bar < bars; bar++) {
         const barEl = barsEl.createSpan({ cls: bar < filled ? 'is-filled' : '' });
-        barEl.setCssProps({ '--claudian-strength-rise': String(bar / (bars - 1)) });
+        barEl.setCssProps({ '--mandatura-strength-rise': String(bar / (bars - 1)) });
       }
       itemEl.prepend(barsEl);
     }

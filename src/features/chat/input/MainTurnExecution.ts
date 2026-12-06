@@ -179,7 +179,7 @@ export class MainTurnExecution {
     // Hide welcome message when sending first message
     const welcomeEl = this.deps.getWelcomeEl();
     if (welcomeEl) {
-      welcomeEl.addClass('claudian-hidden');
+      welcomeEl.addClass('mandatura-hidden');
     }
 
     const messagesBeforeTurn = state.messages;
@@ -214,7 +214,7 @@ export class MainTurnExecution {
         state.discardPendingConversationSave();
       }
       this.#resetTurnStreamingState();
-      if (retained.length === 0) this.deps.getWelcomeEl()?.removeClass('claudian-hidden');
+      if (retained.length === 0) this.deps.getWelcomeEl()?.removeClass('mandatura-hidden');
     };
 
     const restoreCancelledInput = (assistantMsg?: ChatMessage): boolean => {
@@ -250,7 +250,7 @@ export class MainTurnExecution {
 
     streamController.thinkingIndicator.show(
       isCompact ? 'Compacting...' : undefined,
-      isCompact ? 'claudian-thinking--compact' : undefined,
+      isCompact ? 'mandatura-thinking--compact' : undefined,
     );
     state.responseStartTime = performance.now();
 

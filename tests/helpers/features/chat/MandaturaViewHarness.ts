@@ -2,11 +2,11 @@ import { createChatFeatureHost } from '@test/helpers/features/chat/ChatFeatureHo
 import { App, Scope } from 'obsidian';
 
 import type { ChatFeatureHost } from '@/features/chat/ChatFeatureHost';
-import { ClaudianView } from '@/features/chat/ClaudianView';
+import { MandaturaView } from '@/features/chat/MandaturaView';
 import { TabManager } from '@/features/chat/tabs/TabManager';
 import { VaultMentionDataProvider } from '@/shared/mention/VaultMentionDataProvider';
 
-export interface ClaudianViewHarnessOptions {
+export interface MandaturaViewHarnessOptions {
   /** Merged over a minimal feature host; read by every view collaborator at construction. */
   plugin?: Parameters<typeof createChatFeatureHost>[0];
   /** A complete feature host used as is, for integration tests that share it with other owners. */
@@ -22,9 +22,9 @@ export interface ClaudianViewHarnessOptions {
 }
 
 /**
- * Constructs a real `ClaudianView` with its real collaborators and public lifecycle.
+ * Constructs a real `MandaturaView` with its real collaborators and public lifecycle.
  */
-export async function createClaudianView(options: ClaudianViewHarnessOptions = {}): Promise<ClaudianView> {
+export async function createMandaturaView(options: MandaturaViewHarnessOptions = {}): Promise<MandaturaView> {
   const app = options.host?.app ?? options.plugin?.fixture?.host.app ?? options.plugin?.app ?? new App();
   vi.spyOn(app.workspace, 'onLayoutReady');
   vi.spyOn(app.workspace, 'requestSaveLayout');
@@ -36,7 +36,7 @@ export async function createClaudianView(options: ClaudianViewHarnessOptions = {
   const plugin = options.host ?? await createChatFeatureHost(overrides.fixture
     ? { ...overrides }
     : { app, ...overrides });
-  const view = new ClaudianView(
+  const view = new MandaturaView(
     (options.leaf ?? {}) as never,
     plugin,
   );

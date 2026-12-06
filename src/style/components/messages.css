@@ -1,5 +1,5 @@
 /* Messages wrapper (for scroll-to-bottom button positioning) */
-.claudian-messages-wrapper {
+.mandatura-messages-wrapper {
   position: relative;
   flex: 1;
   min-height: 0;
@@ -8,7 +8,7 @@
   overflow: hidden;
 }
 
-.claudian-messages {
+.mandatura-messages {
   flex: 1;
   overflow-y: auto;
   padding: 12px 0 0;
@@ -18,12 +18,12 @@
 }
 
 /* Focusable messages panel for vim-style navigation */
-.claudian-messages-focusable:focus {
+.mandatura-messages-focusable:focus {
   outline: none;
 }
 
 /* Welcome message - claude.ai style */
-.claudian-welcome {
+.mandatura-welcome {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -35,15 +35,15 @@
   min-height: 200px;
 }
 
-.claudian-welcome-text {
+.mandatura-welcome-text {
   font-family: Copernicus, 'Tiempos Headline', Tiempos, Georgia, 'Times New Roman', serif;
-  font-size: calc(28 * var(--claudian-font-px));
+  font-size: calc(28 * var(--mandatura-font-px));
   font-weight: 300;
   color: var(--text-muted);
   letter-spacing: -0.01em;
 }
 
-.claudian-welcome-linked-content {
+.mandatura-welcome-linked-content {
   position: relative;
   min-width: 0;
   width: min(420px, 100%);
@@ -51,11 +51,11 @@
   box-sizing: border-box;
 }
 
-.claudian-welcome-linked-content:empty {
+.mandatura-welcome-linked-content:empty {
   display: none;
 }
 
-.claudian-linked-content-selector-row {
+.mandatura-linked-content-selector-row {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -65,11 +65,11 @@
   padding: 2px 4px;
   color: var(--text-muted);
   font-family: inherit;
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   line-height: 1.4;
 }
 
-.claudian-linked-content-selector {
+.mandatura-linked-content-selector {
   appearance: none;
   display: block;
   flex: 0 1 auto;
@@ -92,20 +92,20 @@
   cursor: pointer;
 }
 
-.claudian-linked-content-selector:hover,
-.claudian-linked-content-selector:focus-visible,
-.claudian-linked-content-selector:active {
+.mandatura-linked-content-selector:hover,
+.mandatura-linked-content-selector:focus-visible,
+.mandatura-linked-content-selector:active {
   border: 0;
   background: transparent;
   box-shadow: none;
   color: var(--text-normal);
 }
 
-.claudian-linked-content-selector:focus-visible {
+.mandatura-linked-content-selector:focus-visible {
   outline: none;
 }
 
-.claudian-linked-content-selector:disabled {
+.mandatura-linked-content-selector:disabled {
   border: 0;
   background: transparent;
   box-shadow: none;
@@ -113,10 +113,10 @@
   cursor: default;
 }
 
-.claudian-welcome-linked-content .claudian-linked-content-selector-row > button.claudian-linked-content-selector,
-.claudian-welcome-linked-content .claudian-linked-content-selector-row > button.claudian-linked-content-selector:hover,
-.claudian-welcome-linked-content .claudian-linked-content-selector-row > button.claudian-linked-content-selector:focus-visible,
-.claudian-welcome-linked-content .claudian-linked-content-selector-row > button.claudian-linked-content-selector:active {
+.mandatura-welcome-linked-content .mandatura-linked-content-selector-row > button.mandatura-linked-content-selector,
+.mandatura-welcome-linked-content .mandatura-linked-content-selector-row > button.mandatura-linked-content-selector:hover,
+.mandatura-welcome-linked-content .mandatura-linked-content-selector-row > button.mandatura-linked-content-selector:focus-visible,
+.mandatura-welcome-linked-content .mandatura-linked-content-selector-row > button.mandatura-linked-content-selector:active {
   appearance: none;
   min-width: 0;
   width: auto;
@@ -126,11 +126,11 @@
   outline: none;
 }
 
-.claudian-linked-content-selector-row.is-editing .claudian-linked-content-selector {
+.mandatura-linked-content-selector-row.is-editing .mandatura-linked-content-selector {
   display: none;
 }
 
-.claudian-linked-content-selector-icon {
+.mandatura-linked-content-selector-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -139,17 +139,17 @@
   height: 14px;
 }
 
-.claudian-linked-content-selector-icon svg {
+.mandatura-linked-content-selector-icon svg {
   width: 14px;
   height: 14px;
 }
 
-.claudian-linked-content-selector-prefix {
+.mandatura-linked-content-selector-prefix {
   flex: 0 0 auto;
   white-space: nowrap;
 }
 
-.claudian-linked-content-picker.claudian-composer-dropdown.is-visible {
+.mandatura-linked-content-picker.mandatura-composer-dropdown.is-visible {
   position: absolute;
   inset-block-start: calc(100% + 6px);
   inset-inline: 0;
@@ -168,7 +168,7 @@
   text-align: start;
 }
 
-.claudian-linked-content-picker-search {
+.mandatura-linked-content-picker-search {
   min-width: 0;
   width: auto;
   max-width: 100%;
@@ -184,14 +184,14 @@
   font: inherit;
 }
 
-.claudian-linked-content-picker-search:hover {
+.mandatura-linked-content-picker-search:hover {
   border: 0;
   border-bottom: 1px solid var(--interactive-accent);
   background: transparent;
   box-shadow: none;
 }
 
-.claudian-linked-content-picker-search:focus {
+.mandatura-linked-content-picker-search:focus {
   outline: none;
   border: 0;
   border-bottom: 1px solid var(--interactive-accent);
@@ -199,10 +199,10 @@
   box-shadow: none;
 }
 
-.claudian-welcome-linked-content .claudian-linked-content-selector-row > input[type='text'].claudian-linked-content-picker-search,
-.claudian-welcome-linked-content .claudian-linked-content-selector-row > input[type='text'].claudian-linked-content-picker-search:hover,
-.claudian-welcome-linked-content .claudian-linked-content-selector-row > input[type='text'].claudian-linked-content-picker-search:focus,
-.claudian-welcome-linked-content .claudian-linked-content-selector-row > input[type='text'].claudian-linked-content-picker-search:active {
+.mandatura-welcome-linked-content .mandatura-linked-content-selector-row > input[type='text'].mandatura-linked-content-picker-search,
+.mandatura-welcome-linked-content .mandatura-linked-content-selector-row > input[type='text'].mandatura-linked-content-picker-search:hover,
+.mandatura-welcome-linked-content .mandatura-linked-content-selector-row > input[type='text'].mandatura-linked-content-picker-search:focus,
+.mandatura-welcome-linked-content .mandatura-linked-content-selector-row > input[type='text'].mandatura-linked-content-picker-search:active {
   appearance: none;
   min-height: 0;
   height: auto;
@@ -214,27 +214,27 @@
   box-shadow: none;
 }
 
-.claudian-linked-content-picker-search::placeholder {
+.mandatura-linked-content-picker-search::placeholder {
   color: var(--text-muted);
 }
 
-.claudian-linked-content-picker-search:disabled {
+.mandatura-linked-content-picker-search:disabled {
   color: var(--text-faint);
   cursor: default;
 }
 
-.claudian-linked-content-picker-list {
+.mandatura-linked-content-picker-list {
   display: flex;
   flex-direction: column;
   min-height: 0;
   overflow-y: auto;
 }
 
-.claudian-linked-content-picker-option-path::before {
+.mandatura-linked-content-picker-option-path::before {
   content: ' ';
 }
 
-.claudian-linked-content-picker button.claudian-linked-content-picker-option {
+.mandatura-linked-content-picker button.mandatura-linked-content-picker-option {
   appearance: none;
   width: 100%;
   min-width: 0;
@@ -246,24 +246,24 @@
   text-align: start;
 }
 
-.claudian-linked-content-picker button.claudian-linked-content-picker-option:focus-visible,
-.claudian-linked-content-picker button.claudian-linked-content-picker-option:active {
+.mandatura-linked-content-picker button.mandatura-linked-content-picker-option:focus-visible,
+.mandatura-linked-content-picker button.mandatura-linked-content-picker-option:active {
   border: 0;
   background: transparent;
   box-shadow: none;
 }
 
-.claudian-linked-content-picker button.claudian-linked-content-picker-option:focus-visible {
+.mandatura-linked-content-picker button.mandatura-linked-content-picker-option:focus-visible {
   outline: 1px solid var(--interactive-accent);
   outline-offset: -1px;
 }
 
-.claudian-linked-content-picker button.claudian-linked-content-picker-option:hover,
-.claudian-linked-content-picker button.claudian-linked-content-picker-option.is-selected {
+.mandatura-linked-content-picker button.mandatura-linked-content-picker-option:hover,
+.mandatura-linked-content-picker button.mandatura-linked-content-picker-option.is-selected {
   background: var(--background-modifier-hover);
 }
 
-.claudian-linked-content-picker button.claudian-linked-content-picker-option:disabled {
+.mandatura-linked-content-picker button.mandatura-linked-content-picker-option:disabled {
   border: 0;
   background: transparent;
   box-shadow: none;
@@ -271,18 +271,18 @@
   cursor: default;
 }
 
-.claudian-linked-content-picker-empty {
+.mandatura-linked-content-picker-empty {
   color: var(--text-muted);
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--mandatura-font-px));
   padding: 8px;
   text-align: center;
 }
 
-.claudian-message {
+.mandatura-message {
   overflow-wrap: break-word;
 }
 
-.claudian-message-user {
+.mandatura-message-user {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -291,7 +291,7 @@
   max-width: 95%;
 }
 
-.claudian-message-user > .claudian-message-content {
+.mandatura-message-user > .mandatura-message-content {
   position: relative;
   max-width: 100%;
   box-sizing: border-box;
@@ -301,21 +301,21 @@
   border-end-end-radius: 4px;
 }
 
-.claudian-message-user ol {
+.mandatura-message-user ol {
   list-style-position: inside;
 }
 
-.claudian-message-user ol > li::marker {
+.mandatura-message-user ol > li::marker {
   color: inherit;
 }
 
 /* Text selection in user messages - visible highlight */
-.claudian-message-user ::selection {
+.mandatura-message-user ::selection {
   background: rgb(255 255 255 / 35%);
   color: inherit;
 }
 
-.claudian-message-assistant {
+.mandatura-message-assistant {
   flex-shrink: 0;
   align-self: stretch;
   width: 100%;
@@ -323,8 +323,8 @@
   text-align: start;
 }
 
-.claudian-message-content {
-  font-size: calc(16 * var(--claudian-font-px));
+.mandatura-message-content {
+  font-size: calc(16 * var(--mandatura-font-px));
   line-height: 1.5;
   overflow-x: auto;
   user-select: text;
@@ -332,23 +332,23 @@
   unicode-bidi: plaintext; /* Proper BiDi text handling for mixed RTL/LTR */
 }
 
-.claudian-message-content :is(p, li) {
+.mandatura-message-content :is(p, li) {
   line-height: 1.6;
 }
 
-.claudian-interrupted {
+.mandatura-interrupted {
   color: #d45d5d;
 }
 
-.claudian-interrupted-hint {
+.mandatura-interrupted-hint {
   color: var(--text-muted);
 }
 
-.claudian-text-block {
+.mandatura-text-block {
   position: relative;
 }
 
-button.claudian-text-copy-btn {
+button.mandatura-text-copy-btn {
   appearance: none;
   position: absolute;
   bottom: 0;
@@ -372,18 +372,18 @@ button.claudian-text-copy-btn {
   gap: 4px;
 }
 
-button.claudian-text-copy-btn svg {
+button.mandatura-text-copy-btn svg {
   width: 16px;
   height: 16px;
 }
 
-.claudian-text-block:hover button.claudian-text-copy-btn {
+.mandatura-text-block:hover button.mandatura-text-copy-btn {
   opacity: 1;
 }
 
-button.claudian-text-copy-btn:hover,
-button.claudian-text-copy-btn:focus-visible,
-button.claudian-text-copy-btn:active {
+button.mandatura-text-copy-btn:hover,
+button.mandatura-text-copy-btn:focus-visible,
+button.mandatura-text-copy-btn:active {
   padding: 0;
   border: 0;
   background: transparent;
@@ -391,13 +391,13 @@ button.claudian-text-copy-btn:active {
   color: var(--text-normal);
 }
 
-button.claudian-text-copy-btn:focus-visible {
+button.mandatura-text-copy-btn:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 2px;
   opacity: 1;
 }
 
-button.claudian-text-copy-btn:disabled {
+button.mandatura-text-copy-btn:disabled {
   padding: 0;
   border: 0;
   background: transparent;
@@ -406,35 +406,35 @@ button.claudian-text-copy-btn:disabled {
   cursor: default;
 }
 
-button.claudian-text-copy-btn.copied {
+button.mandatura-text-copy-btn.copied {
   color: var(--text-accent);
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--mandatura-font-px));
   font-family: var(--font-monospace);
 }
 
-.claudian-message-content p {
+.mandatura-message-content p {
   margin: 0 0 8px;
 }
 
-.claudian-message-content p:last-child {
+.mandatura-message-content p:last-child {
   margin-bottom: 0;
 }
 
-.claudian-message-content ul,
-.claudian-message-content ol {
+.mandatura-message-content ul,
+.mandatura-message-content ol {
   margin: 8px 0;
   padding-inline-start: 20px;
 }
 
 /* Full-width tables */
-.claudian-message-content table {
+.mandatura-message-content table {
   width: 100%;
   border-collapse: collapse;
   margin: 8px 0;
 }
 
-.claudian-message-content th,
-.claudian-message-content td {
+.mandatura-message-content th,
+.mandatura-message-content td {
   border: 1px solid var(--background-modifier-border);
   padding: 6px 10px;
   text-align: start;
@@ -442,54 +442,54 @@ button.claudian-text-copy-btn.copied {
   white-space: normal;
 }
 
-.claudian-message-content th {
+.mandatura-message-content th {
   background: var(--background-secondary);
   font-weight: 600;
 }
 
-.claudian-message-content tr:hover {
+.mandatura-message-content tr:hover {
   background: var(--background-secondary-alt);
 }
 
-.claudian-messages::-webkit-scrollbar {
+.mandatura-messages::-webkit-scrollbar {
   width: 6px;
 }
 
-.claudian-messages::-webkit-scrollbar-track {
+.mandatura-messages::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.claudian-messages::-webkit-scrollbar-thumb {
+.mandatura-messages::-webkit-scrollbar-thumb {
   background: var(--background-modifier-border);
   border-radius: 3px;
 }
 
-.claudian-messages::-webkit-scrollbar-thumb:hover {
+.mandatura-messages::-webkit-scrollbar-thumb:hover {
   background: var(--background-modifier-border-hover);
 }
 
-.claudian-message-timestamp {
+.mandatura-message-timestamp {
   color: var(--text-faint);
   user-select: none;
   -webkit-user-select: none;
 }
 
-.claudian-message-user .claudian-message-timestamp {
+.mandatura-message-user .mandatura-message-timestamp {
   text-align: end;
 }
 
-.claudian-message-images .claudian-message-timestamp {
+.mandatura-message-images .mandatura-message-timestamp {
   flex-basis: 100%;
   text-align: end;
 }
 
 /* Completed turn history and message actions */
-.claudian-work,
-.claudian-task-notification {
+.mandatura-work,
+.mandatura-task-notification {
   margin-bottom: 10px;
 }
 
-button.claudian-work-header {
+button.mandatura-work-header {
   display: inline-flex;
   align-items: center;
   padding: 2px 0;
@@ -501,21 +501,21 @@ button.claudian-work-header {
   cursor: pointer;
 }
 
-button.claudian-work-header:hover,
-button.claudian-work-header:focus-visible,
-button.claudian-work-header:active {
+button.mandatura-work-header:hover,
+button.mandatura-work-header:focus-visible,
+button.mandatura-work-header:active {
   border: 0;
   background: transparent;
   box-shadow: none;
   color: var(--text-normal);
 }
 
-button.claudian-work-header:focus-visible {
+button.mandatura-work-header:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 2px;
 }
 
-button.claudian-work-header:disabled {
+button.mandatura-work-header:disabled {
   border: 0;
   background: transparent;
   box-shadow: none;
@@ -523,21 +523,21 @@ button.claudian-work-header:disabled {
   cursor: default;
 }
 
-.claudian-work-history {
+.mandatura-work-history {
   margin-top: 8px;
   padding-inline-start: 12px;
   border-inline-start: 1px solid var(--background-modifier-border);
 }
 
-.claudian-work-history[hidden] {
+.mandatura-work-history[hidden] {
   display: none;
 }
 
-.claudian-work-history > .claudian-message {
+.mandatura-work-history > .mandatura-message {
   padding: 0 0 8px;
 }
 
-.claudian-user-msg-actions {
+.mandatura-user-msg-actions {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -547,39 +547,39 @@ button.claudian-work-header:disabled {
   pointer-events: none;
 }
 
-.claudian-message-user > .claudian-user-msg-actions {
+.mandatura-message-user > .mandatura-user-msg-actions {
   justify-content: flex-end;
 }
 
 /* Focus reveals the row only from its own buttons: collapsible headers elsewhere in
    the turn keep DOM focus after a click and would otherwise pin the row open. */
-.claudian-message:hover > .claudian-message-actions,
-.claudian-message-images:hover > .claudian-message-actions,
-.claudian-message-actions:focus-within {
+.mandatura-message:hover > .mandatura-message-actions,
+.mandatura-message-images:hover > .mandatura-message-actions,
+.mandatura-message-actions:focus-within {
   opacity: 1;
   pointer-events: auto;
 }
 
-.claudian-branch-position {
+.mandatura-branch-position {
   color: var(--text-muted);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   font-variant-numeric: tabular-nums;
 }
 
-.claudian-message-user.claudian-message-branched {
+.mandatura-message-user.mandatura-message-branched {
   max-width: min(95%, calc(100% - 26px));
 }
 
 /* Keep the marker outside the bubble visible while long prompt content scrolls. */
-.claudian-message-branched > .claudian-message-content {
+.mandatura-message-branched > .mandatura-message-content {
   overflow: visible;
 }
 
-.claudian-message-branched > .claudian-message-content > .claudian-text-block {
+.mandatura-message-branched > .mandatura-message-content > .mandatura-text-block {
   overflow-x: auto;
 }
 
-.claudian-branch-marker {
+.mandatura-branch-marker {
   position: absolute;
   left: -22px;
   top: 50%;
@@ -590,33 +590,33 @@ button.claudian-work-header:disabled {
   pointer-events: none;
 }
 
-.claudian-branch-marker svg {
+.mandatura-branch-marker svg {
   width: 14px;
   height: 14px;
 }
 
-.claudian-message-user:hover .claudian-branch-marker,
-.claudian-message-user:focus-within .claudian-branch-marker {
+.mandatura-message-user:hover .mandatura-branch-marker,
+.mandatura-message-user:focus-within .mandatura-branch-marker {
   opacity: 0;
 }
 
 /* Toolbar text sits in the same 16px box as the action icons. */
-.claudian-message-actions .claudian-message-timestamp,
-.claudian-message-actions .claudian-response-throughput {
-  font-size: calc(13 * var(--claudian-font-px));
-  line-height: calc(16 * var(--claudian-font-px));
+.mandatura-message-actions .mandatura-message-timestamp,
+.mandatura-message-actions .mandatura-response-throughput {
+  font-size: calc(13 * var(--mandatura-font-px));
+  line-height: calc(16 * var(--mandatura-font-px));
 }
 
-.claudian-message-assistant > .claudian-message-actions .claudian-message-timestamp {
+.mandatura-message-assistant > .mandatura-message-actions .mandatura-message-timestamp {
   margin-inline-start: auto;
 }
 
-.claudian-message-actions button.claudian-text-copy-btn {
+.mandatura-message-actions button.mandatura-text-copy-btn {
   position: static;
   opacity: 1;
 }
 
-.claudian-user-msg-actions button {
+.mandatura-user-msg-actions button {
   appearance: none;
   width: auto;
   min-width: 0;
@@ -635,14 +635,14 @@ button.claudian-work-header:disabled {
   transition: color 0.15s;
 }
 
-.claudian-user-msg-actions button svg {
+.mandatura-user-msg-actions button svg {
   width: 16px;
   height: 16px;
 }
 
-.claudian-user-msg-actions button:hover,
-.claudian-user-msg-actions button:focus-visible,
-.claudian-user-msg-actions button:active {
+.mandatura-user-msg-actions button:hover,
+.mandatura-user-msg-actions button:focus-visible,
+.mandatura-user-msg-actions button:active {
   padding: 0;
   border: 0;
   background: transparent;
@@ -650,12 +650,12 @@ button.claudian-work-header:disabled {
   color: var(--text-normal);
 }
 
-.claudian-user-msg-actions button:focus-visible {
+.mandatura-user-msg-actions button:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 2px;
 }
 
-.claudian-user-msg-actions button:disabled {
+.mandatura-user-msg-actions button:disabled {
   padding: 0;
   border: 0;
   background: transparent;
@@ -664,62 +664,62 @@ button.claudian-work-header:disabled {
   cursor: default;
 }
 
-.claudian-user-msg-actions button.copied {
+.mandatura-user-msg-actions button.copied {
   color: var(--text-accent);
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--mandatura-font-px));
   font-family: var(--font-monospace);
 }
 
 /* Compact boundary indicator */
-.claudian-compact-boundary {
+.mandatura-compact-boundary {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 12px 0;
 }
 
-.claudian-compact-boundary::before,
-.claudian-compact-boundary::after {
+.mandatura-compact-boundary::before,
+.mandatura-compact-boundary::after {
   content: '';
   flex: 1;
   height: 1px;
   background: var(--background-modifier-border);
 }
 
-.claudian-compact-boundary-label {
+.mandatura-compact-boundary-label {
   color: var(--text-muted);
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--mandatura-font-px));
   white-space: nowrap;
 }
 
 /* A Stop hook's feedback sits between the reply it sent back and the work after it. */
-.claudian-stop-hook {
+.mandatura-stop-hook {
   margin: 10px 0;
   padding: 4px 0 4px 10px;
   border-left: 2px solid var(--background-modifier-border);
   color: var(--text-muted);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
 }
 
-.claudian-stop-hook-label {
+.mandatura-stop-hook-label {
   font-weight: var(--font-semibold);
 }
 
-.claudian-stop-hook-content {
+.mandatura-stop-hook-content {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-.claudian-earlier-messages {
+.mandatura-earlier-messages {
   display: flex;
   justify-content: center;
   margin: 4px 0 12px;
 }
 
-.claudian-earlier-messages > button.claudian-earlier-messages-btn,
-.claudian-earlier-messages > button.claudian-earlier-messages-btn:hover,
-.claudian-earlier-messages > button.claudian-earlier-messages-btn:focus-visible,
-.claudian-earlier-messages > button.claudian-earlier-messages-btn:active {
+.mandatura-earlier-messages > button.mandatura-earlier-messages-btn,
+.mandatura-earlier-messages > button.mandatura-earlier-messages-btn:hover,
+.mandatura-earlier-messages > button.mandatura-earlier-messages-btn:focus-visible,
+.mandatura-earlier-messages > button.mandatura-earlier-messages-btn:active {
   appearance: none;
   width: auto;
   height: auto;
@@ -729,21 +729,21 @@ button.claudian-work-header:disabled {
   background: transparent;
   box-shadow: none;
   color: var(--text-muted);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   cursor: pointer;
 }
 
-.claudian-earlier-messages > button.claudian-earlier-messages-btn:hover {
+.mandatura-earlier-messages > button.mandatura-earlier-messages-btn:hover {
   color: var(--text-normal);
   background: var(--background-modifier-hover);
 }
 
-.claudian-earlier-messages > button.claudian-earlier-messages-btn:focus-visible {
+.mandatura-earlier-messages > button.mandatura-earlier-messages-btn:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 1px;
 }
 
-.claudian-tab-hydration {
+.mandatura-tab-hydration {
   min-height: 160px;
   display: flex;
   flex-direction: column;
@@ -754,7 +754,7 @@ button.claudian-work-header:disabled {
   text-align: center;
 }
 
-.claudian-tab-hydration-loading::before {
+.mandatura-tab-hydration-loading::before {
   content: '';
   display: inline-block;
   width: 12px;
@@ -763,38 +763,38 @@ button.claudian-work-header:disabled {
   border: 2px solid var(--background-modifier-border);
   border-top-color: var(--interactive-accent);
   border-radius: 50%;
-  animation: claudian-spin 0.8s linear infinite;
+  animation: mandatura-spin 0.8s linear infinite;
   vertical-align: -2px;
 }
 
-.claudian-tab-hydration-error {
+.mandatura-tab-hydration-error {
   max-width: 420px;
-  color: var(--text-error, var(--claudian-error));
+  color: var(--text-error, var(--mandatura-error));
 }
 
-.claudian-message-actions:empty {
+.mandatura-message-actions:empty {
   display: none;
 }
 
-.claudian-message-images > .claudian-message-actions {
+.mandatura-message-images > .mandatura-message-actions {
   flex-basis: 100%;
   justify-content: flex-end;
 }
 
-.claudian-response-throughput {
+.mandatura-response-throughput {
   color: var(--text-muted);
   white-space: nowrap;
 }
 
 /* Floating Quote action over text selected in a message */
-.claudian-messages-wrapper button.claudian-message-quote-btn,
-.claudian-messages-wrapper button.claudian-message-quote-btn:hover,
-.claudian-messages-wrapper button.claudian-message-quote-btn:focus-visible,
-.claudian-messages-wrapper button.claudian-message-quote-btn:active {
+.mandatura-messages-wrapper button.mandatura-message-quote-btn,
+.mandatura-messages-wrapper button.mandatura-message-quote-btn:hover,
+.mandatura-messages-wrapper button.mandatura-message-quote-btn:focus-visible,
+.mandatura-messages-wrapper button.mandatura-message-quote-btn:active {
   appearance: none;
   position: absolute;
-  top: var(--claudian-quote-btn-top, 0);
-  left: var(--claudian-quote-btn-left, 0);
+  top: var(--mandatura-quote-btn-top, 0);
+  left: var(--mandatura-quote-btn-left, 0);
   z-index: 20;
   display: flex;
   align-items: center;
@@ -811,33 +811,33 @@ button.claudian-work-header:disabled {
   color: var(--text-normal);
   cursor: pointer;
   font: inherit;
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--mandatura-font-px));
 }
 
-.claudian-messages-wrapper button.claudian-message-quote-btn:hover {
+.mandatura-messages-wrapper button.mandatura-message-quote-btn:hover {
   background: var(--background-secondary-alt);
 }
 
-.claudian-messages-wrapper button.claudian-message-quote-btn:focus-visible {
+.mandatura-messages-wrapper button.mandatura-message-quote-btn:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 2px;
 }
 
-.claudian-messages-wrapper button.claudian-message-quote-btn[hidden] {
+.mandatura-messages-wrapper button.mandatura-message-quote-btn[hidden] {
   display: none;
 }
 
-.claudian-message-quote-btn-icon {
+.mandatura-message-quote-btn-icon {
   display: block;
   width: 1em;
   height: 1em;
 }
 
 /* Session links: text-styled native buttons that open another session from the transcript. */
-button.claudian-session-link,
-button.claudian-session-link:hover,
-button.claudian-session-link:focus-visible,
-button.claudian-session-link:active {
+button.mandatura-session-link,
+button.mandatura-session-link:hover,
+button.mandatura-session-link:focus-visible,
+button.mandatura-session-link:active {
   appearance: none;
   display: inline;
   height: auto;
@@ -855,23 +855,23 @@ button.claudian-session-link:active {
   cursor: pointer;
 }
 
-button.claudian-session-link:hover {
+button.mandatura-session-link:hover {
   color: var(--link-color-hover);
   text-decoration: underline;
 }
 
-button.claudian-session-link:focus-visible {
+button.mandatura-session-link:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 2px;
 }
 
 /* Sender of a message delivered from another session, above the message body. */
-.claudian-session-message-sender {
+.mandatura-session-message-sender {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 0.3em;
   margin-bottom: 4px;
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   color: var(--text-muted);
 }

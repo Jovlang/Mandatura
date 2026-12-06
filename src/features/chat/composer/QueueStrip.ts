@@ -19,26 +19,26 @@ export function renderQueueStrip(el: HTMLElement, view: QueueStripView | null, a
   const focusedAction = active && el.contains(active) ? active.getAttribute('data-queue-action') : null;
   el.empty();
   if (!view) {
-    el.removeClass('claudian-visible-flex');
-    el.addClass('claudian-hidden');
+    el.removeClass('mandatura-visible-flex');
+    el.addClass('mandatura-hidden');
     return;
   }
 
   el.createSpan({
-    cls: 'claudian-input-queue-strip-tag',
+    cls: 'mandatura-input-queue-strip-tag',
     text: view.kind === 'steering' ? t('chat.queue.steering') : t('chat.queue.queued'),
   });
   el.createSpan({
-    cls: 'claudian-queue-indicator-text',
+    cls: 'mandatura-queue-indicator-text',
     text: formatQueuedMessagePreview(view.message),
   });
 
   if (view.kind === 'queued') {
-    const actionsEl = el.createDiv({ cls: 'claudian-queue-indicator-actions' });
+    const actionsEl = el.createDiv({ cls: 'mandatura-queue-indicator-actions' });
 
     if (view.canSteer) {
       const steerButton = actionsEl.createEl('button', {
-        cls: 'claudian-queue-indicator-action',
+        cls: 'mandatura-queue-indicator-action',
         text: t('chat.queue.steerNow'),
       });
       steerButton.setAttribute('type', 'button');
@@ -59,8 +59,8 @@ export function renderQueueStrip(el: HTMLElement, view: QueueStripView | null, a
     });
   }
 
-  el.addClass('claudian-visible-flex');
-  el.removeClass('claudian-hidden');
+  el.addClass('mandatura-visible-flex');
+  el.removeClass('mandatura-hidden');
   if (focusedAction) {
     Array.from(el.querySelectorAll<HTMLButtonElement>('[data-queue-action]'))
       .find(button => button.dataset.queueAction === focusedAction)?.focus({ preventScroll: true });
@@ -80,7 +80,7 @@ function formatQueuedMessagePreview(message: QueuedMessage): string {
 
 function createIconButton(parentEl: HTMLElement, icon: string, label: string, action: string): HTMLElement {
   const button = parentEl.createEl('button', {
-    cls: 'claudian-queue-indicator-icon-action',
+    cls: 'mandatura-queue-indicator-icon-action',
     attr: {
       'aria-label': label,
       type: 'button',

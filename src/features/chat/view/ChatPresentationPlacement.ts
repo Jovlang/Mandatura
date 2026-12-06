@@ -32,12 +32,12 @@ export class ChatPresentationPlacement {
   mount(chatPanelEl: HTMLElement, composerActions: readonly HTMLButtonElement[] = []): void {
     this.composerActions = composerActions;
     this.chatPanelEl = chatPanelEl;
-    this.inputFooterEl = chatPanelEl.createDiv({ cls: 'claudian-input-footer' });
-    this.sideChatChipHostEl = this.inputFooterEl.createDiv({ cls: 'claudian-side-chat-chip-slot' });
+    this.inputFooterEl = chatPanelEl.createDiv({ cls: 'mandatura-input-footer' });
+    this.sideChatChipHostEl = this.inputFooterEl.createDiv({ cls: 'mandatura-side-chat-chip-slot' });
     this.inputNavRowHostEl = composerActions.length === 0 ? this.inputFooterEl.createDiv({
-      cls: 'claudian-input-nav-row claudian-view-input-nav-row',
+      cls: 'mandatura-input-nav-row mandatura-view-input-nav-row',
     }) : null;
-    this.activeInputSlotEl = this.inputFooterEl.createDiv({ cls: 'claudian-active-input-slot' });
+    this.activeInputSlotEl = this.inputFooterEl.createDiv({ cls: 'mandatura-active-input-slot' });
     this.navRowContentEl = null;
   }
 

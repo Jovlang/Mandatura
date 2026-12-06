@@ -5,11 +5,11 @@ import { mountSettingTab } from '@test/helpers/ObsidianSettingsHost';
 import { testDate } from '@test/helpers/testClock';
 import { fireEvent, within } from '@testing-library/dom';
 
-import { CLAUDIAN_SETTINGS_PATH, SESSIONS_PATH } from '@/core/bootstrap/storagePaths';
+import { MANDATURA_SETTINGS_PATH, SESSIONS_PATH } from '@/core/bootstrap/storagePaths';
 import { resolveNewConversationModel } from '@/core/providers/conversationModel';
 import { ProviderRegistry } from '@/core/providers/ProviderRegistry';
 import { t } from '@/i18n/i18n';
-import ClaudianPlugin from '@/main';
+import MandaturaPlugin from '@/main';
 
 it('registers only Codex in the production composition in the plugin', () => {
   expect(ProviderRegistry.getRegisteredProviderIds()).toEqual(['codex']);
@@ -19,8 +19,8 @@ it('registers only Codex in the production composition in the plugin', () => {
 
 it('retains stored Codex settings and loads only Codex sessions without changing other session files', async () => {
   const vault = await DesktopVault.create();
-  const plugin = new ClaudianPlugin(vault.app, {
-    id: 'betteragent', name: 'BetterAgent', author: 'Test', version: '1.0.0', description: '', minAppVersion: '1.13.0',
+  const plugin = new MandaturaPlugin(vault.app, {
+    id: 'mandatura', name: 'Mandatura', author: 'Test', version: '1.0.0', description: '', minAppVersion: '1.13.0',
   });
   onTestFinished(async () => {
     plugin.onunload();
@@ -30,7 +30,7 @@ it('retains stored Codex settings and loads only Codex sessions without changing
   const codex = {
     enabled: true, safeMode: 'read-only', responseStyle: 'friendly', reasoningSummary: 'concise',
   };
-  await vault.write(CLAUDIAN_SETTINGS_PATH, JSON.stringify({
+  await vault.write(MANDATURA_SETTINGS_PATH, JSON.stringify({
     settingsProvider: 'codex',
     lastSelectedChatModel: { providerId: 'codex', model: 'gpt-5.5' },
     savedProviderPermissionMode: { codex: 'normal' },

@@ -767,7 +767,7 @@ export class ConversationRepository {
 
   /**
    * The provider's opaque revision of a conversation's live native history, compared by sessions to
-   * notice changes made outside Claudian. Null when the record is gone or the provider cannot tell.
+   * notice changes made outside Mandatura. Null when the record is gone or the provider cannot tell.
    */
   async readNativeHistoryRevision(id: string): Promise<string | null> {
     const conversation = this.#getRecord(id);

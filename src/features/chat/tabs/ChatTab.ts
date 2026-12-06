@@ -5,9 +5,9 @@ import type { TabId } from '@/features/chat/ChatFeatureHost';
 import type { TabIdentity } from '@/features/chat/tabs/TabIdentity';
 
 /**
- * Minimal interface for the ClaudianView methods used by TabManager and Tab.
+ * Minimal interface for the MandaturaView methods used by TabManager and Tab.
  * Extends Component for Obsidian integration (event handling, cleanup).
- * Avoids circular dependency by not importing ClaudianView directly.
+ * Avoids circular dependency by not importing MandaturaView directly.
  */
 export interface TabManagerViewHost extends Component {
   /** Reference to the workspace leaf for revealing the view. */

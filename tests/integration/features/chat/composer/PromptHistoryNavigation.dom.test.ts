@@ -8,7 +8,7 @@ import { axe } from '@test/helpers/accessibility';
 import { codexCatalogFixture } from '@test/helpers/codexModels';
 import { createFeatureHostFixture } from '@test/helpers/FeatureHostFixture';
 import { createChatFeatureHost } from '@test/helpers/features/chat/ChatFeatureHostFixture';
-import { createClaudianView } from '@test/helpers/features/chat/ClaudianViewHarness';
+import { createMandaturaView } from '@test/helpers/features/chat/MandaturaViewHarness';
 import { createSessionRuntimePool } from '@test/helpers/features/chat/SessionRuntimePoolHarness';
 import { FakeSideBackend } from '@test/helpers/features/chat/SideChatSessionHarness';
 import { testDate } from '@test/helpers/testClock';
@@ -17,7 +17,7 @@ import { App, Component } from 'obsidian';
 
 import { ChatModelSelectionCoordinator } from '@/app/settings/ChatModelSelectionCoordinator';
 import { ProviderRegistry } from '@/core/providers/ProviderRegistry';
-import { type ChatMessage, type ClaudianSettings, type Conversation } from '@/core/types';
+import { type ChatMessage, type Conversation,type MandaturaSettings } from '@/core/types';
 import type { ChatFeatureHost } from '@/features/chat/ChatFeatureHost';
 import { activateTab, destroyTab } from '@/features/chat/tabs/TabLifecycle';
 import { TabManager } from '@/features/chat/tabs/TabManager';
@@ -53,7 +53,7 @@ async function createView(provisional = false, options: { managed?: boolean; dra
     providerConfigs: { codex: {
       ...codexCatalogFixture(['gpt-5.5'], ['low', 'high']), promptSuggestions: true,
     } },
-  } as unknown as ClaudianSettings;
+  } as unknown as MandaturaSettings;
   const conversation = {
     id: 'conversation-1', providerId: 'codex', selectedModel: 'gpt-5.5',
     sessionId: 'main-session', messages: [], title: 'Existing conversation',
@@ -100,7 +100,7 @@ async function createView(provisional = false, options: { managed?: boolean; dra
     await tab.executionCoordinator.prepare();
   }
   vi.spyOn(tab.dom.messagesEl, 'getClientRects').mockImplementation(() =>
-    (tab.dom.contentEl.classList.contains('claudian-hidden') ? [] : [{}]) as unknown as DOMRectList);
+    (tab.dom.contentEl.classList.contains('mandatura-hidden') ? [] : [{}]) as unknown as DOMRectList);
   activateTab(tab);
   tab.dom.inputEl.focus();
   return { get tab() { return manager?.getActiveTab() ?? tab; }, backend, saved, conversation, manager, plugin,
@@ -159,7 +159,7 @@ it.each([false, true])('restores history before the actual View Scope consumes E
     expect(view.tab.dom.inputEl.value).toBe(busy ? 'Running prompt' : 'Previous prompt');
     const native = view.backend.latest;
     const cancellations = native.cancelCalls;
-    const root = await createClaudianView({ host: view.plugin, containerEl: view.tab.dom.contentEl,
+    const root = await createMandaturaView({ host: view.plugin, containerEl: view.tab.dom.contentEl,
       contentEl: view.tab.dom.contentEl, tabManager: { getActiveTab: () => view.tab } });
     root['wireEventHandlers']();
     assert(root.scope instanceof HostScope);

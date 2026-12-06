@@ -17,7 +17,7 @@ export interface LinkedContentSelectorOptions {
 let linkedContentSelectorSequence = 0;
 
 export class LinkedContentSelector {
-  private readonly prefixId = `claudian-linked-content-prefix-${++linkedContentSelectorSequence}`;
+  private readonly prefixId = `mandatura-linked-content-prefix-${++linkedContentSelectorSequence}`;
   private readonly listId = `${this.prefixId}-list`;
   private selectorRow: HTMLElement | null = null;
   private selectorButton: HTMLButtonElement | null = null;
@@ -55,16 +55,16 @@ export class LinkedContentSelector {
   }
 
   #buildSelectorButton(): void {
-    this.selectorRow = this.mountEl.createDiv({ cls: 'claudian-linked-content-selector-row' });
-    const iconEl = this.selectorRow.createSpan({ cls: 'claudian-linked-content-selector-icon' });
+    this.selectorRow = this.mountEl.createDiv({ cls: 'mandatura-linked-content-selector-row' });
+    const iconEl = this.selectorRow.createSpan({ cls: 'mandatura-linked-content-selector-icon' });
     setIcon(iconEl, 'link');
     const prefixEl = this.selectorRow.createSpan({
-      cls: 'claudian-linked-content-selector-prefix',
+      cls: 'mandatura-linked-content-selector-prefix',
       text: t('chat.linkedContent.label'),
     });
     prefixEl.setAttribute('id', this.prefixId);
     this.selectorButton = this.selectorRow.createEl('button', {
-      cls: 'claudian-linked-content-selector',
+      cls: 'mandatura-linked-content-selector',
       attr: {
         type: 'button',
         'aria-haspopup': 'listbox',
@@ -94,7 +94,7 @@ export class LinkedContentSelector {
     this.selectorButton.setAttribute('aria-expanded', 'true');
     this.selectorRow.addClass('is-editing');
     this.searchInput = this.selectorRow.createEl('input', {
-      cls: 'claudian-linked-content-picker-search',
+      cls: 'mandatura-linked-content-picker-search',
       attr: {
         type: 'text',
         role: 'combobox',
@@ -109,7 +109,7 @@ export class LinkedContentSelector {
     this.searchInput.addEventListener('keydown', this.handleSearchKeydown);
     this.#sizeSearchInputToSelector(selectorRect);
     this.pickerEl = this.mountEl.createDiv({
-      cls: 'claudian-composer-dropdown claudian-linked-content-picker',
+      cls: 'mandatura-composer-dropdown mandatura-linked-content-picker',
     });
     this.pickerEl.addEventListener('keydown', this.handlePickerBoundaryKeydown);
     this.pickerKeyTarget = this.mountEl.ownerDocument.defaultView;
@@ -193,7 +193,7 @@ export class LinkedContentSelector {
     if (!this.pickerEl) return;
     this.#clearPickerResults();
     this.#showPickerResults();
-    const listEl = this.pickerEl.createDiv({ cls: 'claudian-linked-content-picker-list' });
+    const listEl = this.pickerEl.createDiv({ cls: 'mandatura-linked-content-picker-list' });
     listEl.setAttribute('id', this.listId);
     listEl.setAttribute('role', 'listbox');
     this.searchInput?.setAttribute('aria-controls', this.listId);
@@ -201,7 +201,7 @@ export class LinkedContentSelector {
 
     if (this.filteredItems.length === 0) {
       listEl.createDiv({
-        cls: 'claudian-composer-dropdown-item is-empty claudian-linked-content-picker-empty',
+        cls: 'mandatura-composer-dropdown-item is-empty mandatura-linked-content-picker-empty',
         text: t('chat.linkedContent.noMatch'),
       });
       return;
@@ -209,7 +209,7 @@ export class LinkedContentSelector {
 
     this.filteredItems.forEach((item, index) => {
       const optionEl = listEl.createEl('button', {
-        cls: 'claudian-composer-dropdown-item claudian-linked-content-picker-option',
+        cls: 'mandatura-composer-dropdown-item mandatura-linked-content-picker-option',
         attr: {
           type: 'button',
           role: 'option',
@@ -221,18 +221,18 @@ export class LinkedContentSelector {
       optionEl.toggleClass('is-selected', index === this.activeIndex);
       if (index === this.activeIndex) this.searchInput?.setAttribute('aria-activedescendant', optionEl.id);
       const iconEl = optionEl.createSpan({
-        cls: 'claudian-composer-dropdown-icon claudian-linked-content-picker-option-icon',
+        cls: 'mandatura-composer-dropdown-icon mandatura-linked-content-picker-option-icon',
       });
       setIcon(iconEl, item.icon);
       const textEl = optionEl.createSpan({
-        cls: 'claudian-composer-dropdown-copy claudian-linked-content-picker-option-text',
+        cls: 'mandatura-composer-dropdown-copy mandatura-linked-content-picker-option-text',
       });
       textEl.createSpan({
-        cls: 'claudian-composer-dropdown-label claudian-linked-content-picker-option-label',
+        cls: 'mandatura-composer-dropdown-label mandatura-linked-content-picker-option-label',
         text: item.label,
       });
       textEl.createSpan({
-        cls: 'claudian-composer-dropdown-detail claudian-linked-content-picker-option-path',
+        cls: 'mandatura-composer-dropdown-detail mandatura-linked-content-picker-option-path',
         text: item.detail,
       });
       const listener = (): void => this.select(item);
@@ -248,7 +248,7 @@ export class LinkedContentSelector {
     ) % this.filteredItems.length;
     this.#renderItems();
     const options = this.pickerEl?.querySelectorAll<HTMLElement>(
-      '.claudian-linked-content-picker-option',
+      '.mandatura-linked-content-picker-option',
     );
     options?.[this.activeIndex]?.scrollIntoView({ block: 'nearest' });
   }
@@ -289,7 +289,7 @@ export class LinkedContentSelector {
     this.searchInput?.removeAttribute('aria-controls');
     if (!this.pickerEl) return;
     this.#clearOptionListeners();
-    this.pickerEl.querySelector('.claudian-linked-content-picker-list')?.remove();
+    this.pickerEl.querySelector('.mandatura-linked-content-picker-list')?.remove();
   }
 
   #closePicker(returnFocus: boolean): void {

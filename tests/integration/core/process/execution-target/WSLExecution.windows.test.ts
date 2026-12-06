@@ -36,7 +36,7 @@ const installedShells = new Set(shells.filter(shell => {
     return true;
   } catch { return false; }
 }));
-if (process.env.CLAUDIAN_REQUIRE_WSL === '1' && installedShells.size !== shells.length) {
+if (process.env.MANDATURA_REQUIRE_WSL === '1' && installedShells.size !== shells.length) {
   throw new Error('The WSL CI job must install bash, zsh, csh, tcsh and fish.');
 }
 
@@ -50,7 +50,7 @@ describe.skipIf(!available)('native Windows to WSL execution', { timeout: 60_000
   let env: Record<string, string>;
   beforeAll(async () => {
     resolvedTarget = target!;
-    hostCwd = await fs.mkdtemp(path.join(tmpdir(), 'claudian WSL '));
+    hostCwd = await fs.mkdtemp(path.join(tmpdir(), 'mandatura WSL '));
     env = Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined));
   });
   afterAll(async () => { if (hostCwd) await fs.rm(hostCwd, { recursive: true, force: true, maxRetries: 20, retryDelay: 150 }); });
@@ -148,7 +148,7 @@ describe.skipIf(!available)('native Windows to WSL execution', { timeout: 60_000
 
   for (const shell of shells) it.skipIf(!installedShells.has(shell))(`preserves the real ${shell} environment, argv and protocol stdout`, async () => {
     const launch = (command: string, args: string[]) => probe(buildTargetLaunchSpec({ target: resolvedTarget, hostCwd, env, command, args }));
-    const root = (await launch('mktemp', ['-d', '/tmp/claudian-shell-XXXXXX']))!.trim();
+    const root = (await launch('mktemp', ['-d', '/tmp/mandatura-shell-XXXXXX']))!.trim();
     try {
       const writeFixture = async (behavior: WSLShellBehavior = 'ordinary') => {
         const files = Object.entries(wslShellFixtureFiles(behavior)).flatMap(([relative, content]) => [`${root}/${relative}`, content]);
@@ -162,7 +162,7 @@ describe.skipIf(!available)('native Windows to WSL execution', { timeout: 60_000
         // Choose isolated startup files without changing the distro account.
         spec.args.splice(spec.args.indexOf('--exec') + 1, 0, '/usr/bin/env',
           `SHELL=/bin/${shell}`, `HOME=${root}`, `ZDOTDIR=${root}`, `XDG_CONFIG_HOME=${root}/config`,
-          `CLAUDIAN_WSL_TEST_HOME=${root}`, `CLAUDIAN_WSL_TEST_NOISE=${'x'.repeat(20_000)}`);
+          `MANDATURA_WSL_TEST_HOME=${root}`, `MANDATURA_WSL_TEST_NOISE=${'x'.repeat(20_000)}`);
         return spec;
       };
       const run = (args: string[]) => probe(specFor('test-cli', args));

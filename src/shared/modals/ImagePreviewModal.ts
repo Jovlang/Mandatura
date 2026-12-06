@@ -212,9 +212,9 @@ export class ImagePreviewModal {
     this.close();
 
     const previouslyFocusedElement = getFocusableActiveElement(ownerDocument);
-    const overlay = ownerDocument.body.createDiv({ cls: 'claudian-image-modal-overlay' });
+    const overlay = ownerDocument.body.createDiv({ cls: 'mandatura-image-modal-overlay' });
     // The dialog is the full-screen stage the image zooms within; its empty area is the backdrop.
-    const modal = overlay.createDiv({ cls: 'claudian-image-modal' });
+    const modal = overlay.createDiv({ cls: 'mandatura-image-modal' });
     setModalAccessibility(modal, t('chat.images.preview', { name: image.name }));
 
     const imageEl = modal.createEl('img', {
@@ -226,7 +226,7 @@ export class ImagePreviewModal {
     });
 
     const closeButton = modal.createEl('button', {
-      cls: 'claudian-image-modal-close',
+      cls: 'mandatura-image-modal-close',
       attr: {
         'aria-label': t('chat.images.closePreview'),
         type: 'button',
@@ -235,7 +235,7 @@ export class ImagePreviewModal {
     // An icon is centered geometrically; a text glyph sits on the font's baseline.
     setIcon(closeButton, 'x');
     const level = modal.createDiv({
-      cls: 'claudian-image-modal-zoom',
+      cls: 'mandatura-image-modal-zoom',
       attr: { role: 'status', 'aria-live': 'polite' },
     });
     const zoom = new ImageZoom(ownerDocument, modal, imageEl, level);

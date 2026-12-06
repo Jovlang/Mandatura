@@ -37,7 +37,7 @@ export class EnvSnippetModal extends AccessibleModal {
     const { contentEl } = this;
     this.setTitle(this.snippet ? t('settings.envSnippets.modal.titleEdit') : t('settings.envSnippets.modal.titleSave'));
 
-    this.modalEl.addClass('claudian-env-snippet-modal');
+    this.modalEl.addClass('mandatura-env-snippet-modal');
 
     let nameEl: HTMLInputElement;
     let descEl: HTMLInputElement;
@@ -75,7 +75,7 @@ export class EnvSnippetModal extends AccessibleModal {
 
       saving = true;
       const controls = contentEl.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLButtonElement>(
-        'input, textarea, button:not(.claudian-cancel-btn)',
+        'input, textarea, button:not(.mandatura-cancel-btn)',
       );
       for (const control of controls) control.disabled = true;
       try {
@@ -123,21 +123,21 @@ export class EnvSnippetModal extends AccessibleModal {
         text.setValue(envVarsToShow);
         text.inputEl.rows = 8;
       });
-    envVarsSetting.settingEl.addClass('claudian-env-snippet-setting');
-    envVarsSetting.controlEl.addClass('claudian-env-snippet-control');
+    envVarsSetting.settingEl.addClass('mandatura-env-snippet-setting');
+    envVarsSetting.controlEl.addClass('mandatura-env-snippet-control');
 
-    const buttonContainer = contentEl.createDiv({ cls: 'claudian-snippet-buttons' });
+    const buttonContainer = contentEl.createDiv({ cls: 'mandatura-snippet-buttons' });
 
     const cancelBtn = buttonContainer.createEl('button', {
       text: t('settings.envSnippets.modal.cancel'),
-      cls: 'claudian-cancel-btn',
+      cls: 'mandatura-cancel-btn',
       attr: { type: 'button' },
     });
     cancelBtn.addEventListener('click', () => this.close());
 
     const saveBtn = buttonContainer.createEl('button', {
       text: this.snippet ? t('settings.envSnippets.modal.update') : t('settings.envSnippets.modal.save'),
-      cls: 'claudian-save-btn',
+      cls: 'mandatura-save-btn',
       attr: { type: 'button' },
     });
     saveBtn.addEventListener('click', () => { void saveSnippet(); });
@@ -174,18 +174,18 @@ export class EnvSnippetManager {
   private render() {
     this.containerEl.empty();
 
-    const headerEl = this.containerEl.createDiv({ cls: 'claudian-snippet-header' });
-    headerEl.createSpan({ text: t('settings.envSnippets.name'), cls: 'claudian-snippet-label' });
+    const headerEl = this.containerEl.createDiv({ cls: 'mandatura-snippet-header' });
+    headerEl.createSpan({ text: t('settings.envSnippets.name'), cls: 'mandatura-snippet-label' });
 
     const snippets = this.plugin.settings.envSnippets.filter((snippet) => this.#shouldDisplaySnippet(snippet));
 
     // The empty state is itself the save action, so the header button only appears beside a list.
     if (snippets.length === 0) {
       const emptyBtn = this.containerEl.createEl('button', {
-        cls: 'claudian-snippet-empty',
+        cls: 'mandatura-snippet-empty',
         attr: { type: 'button' },
       });
-      setIcon(emptyBtn.createSpan({ cls: 'claudian-snippet-empty-icon' }), 'plus');
+      setIcon(emptyBtn.createSpan({ cls: 'mandatura-snippet-empty-icon' }), 'plus');
       emptyBtn.createSpan({ text: t('settings.envSnippets.saveCurrent') });
       emptyBtn.addEventListener('click', () => {
         void this.#saveCurrentEnv();
@@ -194,7 +194,7 @@ export class EnvSnippetManager {
     }
 
     const saveBtn = headerEl.createEl('button', {
-      cls: 'claudian-settings-action-btn',
+      cls: 'mandatura-settings-action-btn',
       attr: { type: 'button', 'aria-label': t('settings.envSnippets.addBtn') },
     });
     setIcon(saveBtn, 'plus');
@@ -202,25 +202,25 @@ export class EnvSnippetManager {
       void this.#saveCurrentEnv();
     });
 
-    const listEl = this.containerEl.createDiv({ cls: 'claudian-snippet-list' });
+    const listEl = this.containerEl.createDiv({ cls: 'mandatura-snippet-list' });
 
     for (const snippet of snippets) {
-      const itemEl = listEl.createDiv({ cls: 'claudian-snippet-item' });
+      const itemEl = listEl.createDiv({ cls: 'mandatura-snippet-item' });
 
-      const infoEl = itemEl.createDiv({ cls: 'claudian-snippet-info' });
+      const infoEl = itemEl.createDiv({ cls: 'mandatura-snippet-info' });
 
-      const nameEl = infoEl.createDiv({ cls: 'claudian-snippet-name' });
+      const nameEl = infoEl.createDiv({ cls: 'mandatura-snippet-name' });
       nameEl.setText(snippet.name);
 
       if (snippet.description) {
-        const descEl = infoEl.createDiv({ cls: 'claudian-snippet-description' });
+        const descEl = infoEl.createDiv({ cls: 'mandatura-snippet-description' });
         descEl.setText(snippet.description);
       }
 
-      const actionsEl = itemEl.createDiv({ cls: 'claudian-snippet-actions' });
+      const actionsEl = itemEl.createDiv({ cls: 'mandatura-snippet-actions' });
 
       const restoreBtn = actionsEl.createEl('button', {
-        cls: 'claudian-settings-action-btn',
+        cls: 'mandatura-settings-action-btn',
         attr: { type: 'button', 'aria-label': t('settings.envSnippets.insert') },
       });
       setIcon(restoreBtn, 'clipboard-paste');
@@ -235,7 +235,7 @@ export class EnvSnippetManager {
       });
 
       const editBtn = actionsEl.createEl('button', {
-        cls: 'claudian-settings-action-btn',
+        cls: 'mandatura-settings-action-btn',
         attr: { type: 'button', 'aria-label': t('common.edit') },
       });
       setIcon(editBtn, 'pencil');
@@ -244,7 +244,7 @@ export class EnvSnippetManager {
       });
 
       const deleteBtn = actionsEl.createEl('button', {
-        cls: 'claudian-settings-action-btn claudian-settings-delete-btn',
+        cls: 'mandatura-settings-action-btn mandatura-settings-delete-btn',
         attr: { type: 'button', 'aria-label': t('common.delete') },
       });
       setIcon(deleteBtn, 'trash-2');
@@ -347,7 +347,7 @@ export class EnvSnippetManager {
   }
 
   #syncTextareaValue(scope: EnvironmentScope, value: string): void {
-    const selector = `.claudian-settings-env-textarea[data-env-scope="${scope}"]`;
+    const selector = `.mandatura-settings-env-textarea[data-env-scope="${scope}"]`;
     const envTextarea = (this.containerEl.ownerDocument ?? window.document).querySelector<HTMLTextAreaElement>(selector);
     if (envTextarea) {
       envTextarea.value = value;

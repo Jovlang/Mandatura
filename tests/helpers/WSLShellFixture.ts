@@ -4,20 +4,20 @@ import { execFileSync } from 'node:child_process';
 export function wslShellFixtureFiles(behavior: WSLShellBehavior = 'ordinary'): Record<string, string> {
   const posix = `cd /tmp
 export OPENAI_API_KEY=linux-shell-key
-export CODEX_HOME="$CLAUDIAN_WSL_TEST_HOME/codex-home"
+export CODEX_HOME="$MANDATURA_WSL_TEST_HOME/codex-home"
 export STARSHIP_SESSION_KEY=$$
 printf 'rc noise without a newline'
-printf '%s' "$CLAUDIAN_WSL_TEST_NOISE"
+printf '%s' "$MANDATURA_WSL_TEST_NOISE"
 `;
-  const path = 'export PATH="$CLAUDIAN_WSL_TEST_HOME/bin:/usr/bin:/bin"\n';
+  const path = 'export PATH="$MANDATURA_WSL_TEST_HOME/bin:/usr/bin:/bin"\n';
   // BSD csh rejects a single expanded word this large; emit the bytes via sh.
   const csh = `cd /tmp
 setenv OPENAI_API_KEY linux-shell-key
-setenv CODEX_HOME "$CLAUDIAN_WSL_TEST_HOME/codex-home"
+setenv CODEX_HOME "$MANDATURA_WSL_TEST_HOME/codex-home"
 setenv STARSHIP_SESSION_KEY $$
-setenv PATH "$CLAUDIAN_WSL_TEST_HOME/bin:/usr/bin:/bin"
+setenv PATH "$MANDATURA_WSL_TEST_HOME/bin:/usr/bin:/bin"
 /usr/bin/printf 'rc noise without a newline'
-/bin/sh -c 'printf "%s" "$CLAUDIAN_WSL_TEST_NOISE"'
+/bin/sh -c 'printf "%s" "$MANDATURA_WSL_TEST_NOISE"'
 `;
   const startup = wslShellStartupBehavior(behavior);
   return {
@@ -29,11 +29,11 @@ setenv PATH "$CLAUDIAN_WSL_TEST_HOME/bin:/usr/bin:/bin"
     '.tcshrc': csh + startup,
     'config/fish/config.fish': `cd /tmp
 set -gx OPENAI_API_KEY linux-shell-key
-set -gx CODEX_HOME "$CLAUDIAN_WSL_TEST_HOME/codex-home"
+set -gx CODEX_HOME "$MANDATURA_WSL_TEST_HOME/codex-home"
 set -gx STARSHIP_SESSION_KEY $fish_pid
-set -gx PATH "$CLAUDIAN_WSL_TEST_HOME/bin" /usr/bin /bin
+set -gx PATH "$MANDATURA_WSL_TEST_HOME/bin" /usr/bin /bin
 printf 'rc noise without a newline'
-printf '%s' "$CLAUDIAN_WSL_TEST_NOISE"
+printf '%s' "$MANDATURA_WSL_TEST_NOISE"
 ` + startup,
     'bin/node': '#!/bin/sh\nexec /bin/sh "$@"\n',
     'bin/test-cli': `#!/usr/bin/env node
@@ -55,7 +55,7 @@ function wslShellStartupBehavior(behavior: WSLShellBehavior): string {
     case 'replace': return 'exec /bin/zsh -f\n';
     case 'background': return "/bin/sh -c 'sleep 0.1; printf delayed-rc-noise' &\n";
     case 'fail': return 'exec /usr/bin/false\n';
-    case 'temp-file': return `/bin/sh -c 'printf "%s" "$CLAUDIAN_WSL_ENV_FILE" > "$HOME/capture-path"; /bin/ls -l "$CLAUDIAN_WSL_ENV_FILE" > "$HOME/capture-mode"'\n`;
+    case 'temp-file': return `/bin/sh -c 'printf "%s" "$MANDATURA_WSL_ENV_FILE" > "$HOME/capture-path"; /bin/ls -l "$MANDATURA_WSL_ENV_FILE" > "$HOME/capture-mode"'\n`;
     default: return '';
   }
 }

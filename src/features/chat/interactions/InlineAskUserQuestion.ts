@@ -83,19 +83,19 @@ export class InlineAskUserQuestion {
 
   render(): void {
     if (!this.containerEl || this.state.resolved) return;
-    this.rootEl = this.containerEl.createDiv({ cls: 'claudian-ask-question-inline', attr: { role: 'region', 'aria-label': this.config.title } });
+    this.rootEl = this.containerEl.createDiv({ cls: 'mandatura-ask-question-inline', attr: { role: 'region', 'aria-label': this.config.title } });
 
-    const titleEl = this.rootEl.createDiv({ cls: 'claudian-ask-inline-title' });
+    const titleEl = this.rootEl.createDiv({ cls: 'mandatura-ask-inline-title' });
     const picker = this.config.actionPicker;
     if (picker) {
-      this.rootEl.addClass('claudian-ask-question-inline--picker');
-      setIcon(titleEl.createSpan({ cls: 'claudian-ask-picker-icon', attr: { 'aria-hidden': 'true' } }), picker.icon);
-      const headingEl = titleEl.createDiv({ cls: 'claudian-ask-picker-heading' });
-      headingEl.createDiv({ cls: 'claudian-ask-picker-title', text: this.config.title });
+      this.rootEl.addClass('mandatura-ask-question-inline--picker');
+      setIcon(titleEl.createSpan({ cls: 'mandatura-ask-picker-icon', attr: { 'aria-hidden': 'true' } }), picker.icon);
+      const headingEl = titleEl.createDiv({ cls: 'mandatura-ask-picker-heading' });
+      headingEl.createDiv({ cls: 'mandatura-ask-picker-title', text: this.config.title });
       // The single question is the picker's subtitle, shown beside the icon rather than above the list.
       const question = parseAskUserQuestions(this.input)[0]?.question;
-      if (question) headingEl.createDiv({ cls: 'claudian-ask-picker-subtitle', text: question });
-      const closeEl = titleEl.createEl('button', { cls: 'claudian-ask-picker-close', attr: { type: 'button', 'aria-label': t('common.cancel') } });
+      if (question) headingEl.createDiv({ cls: 'mandatura-ask-picker-subtitle', text: question });
+      const closeEl = titleEl.createEl('button', { cls: 'mandatura-ask-picker-close', attr: { type: 'button', 'aria-label': t('common.cancel') } });
       setIcon(closeEl, 'x');
       closeEl.addEventListener('click', () => this.#handleResolve(null));
     } else {
@@ -126,10 +126,10 @@ export class InlineAskUserQuestion {
     }
 
     if (!this.config.immediateSelect) {
-      this.tabBar = this.rootEl.createDiv({ cls: 'claudian-ask-tab-bar' });
+      this.tabBar = this.rootEl.createDiv({ cls: 'mandatura-ask-tab-bar' });
       this.#renderTabBar();
     }
-    this.contentArea = this.rootEl.createDiv({ cls: 'claudian-ask-content' });
+    this.contentArea = this.rootEl.createDiv({ cls: 'mandatura-ask-content' });
     this.#renderTabContent();
     if (picker) this.#renderKeyHints(picker);
 
@@ -185,10 +185,10 @@ export class InlineAskUserQuestion {
 
     for (let idx = 0; idx < this.questions.length; idx++) {
       const answered = this.#isQuestionAnswered(idx);
-      const tab = this.tabBar.createEl('button', { cls: 'claudian-ask-tab', attr: { type: 'button', 'aria-label': this.questions[idx].header ?? `Q${idx + 1}` } });
+      const tab = this.tabBar.createEl('button', { cls: 'mandatura-ask-tab', attr: { type: 'button', 'aria-label': this.questions[idx].header ?? `Q${idx + 1}` } });
       tab.disabled = this.state.submitting;
-      tab.createSpan({ text: answered ? CHECK_GLYPH : '', cls: 'claudian-ask-tab-step', attr: { 'aria-hidden': 'true' } });
-      tab.createSpan({ text: this.questions[idx].header, cls: 'claudian-ask-tab-label' });
+      tab.createSpan({ text: answered ? CHECK_GLYPH : '', cls: 'mandatura-ask-tab-step', attr: { 'aria-hidden': 'true' } });
+      tab.createSpan({ text: this.questions[idx].header, cls: 'mandatura-ask-tab-label' });
 
       if (idx === this.state.activeTabIndex) tab.addClass('is-active');
       if (answered) tab.addClass('is-answered');
@@ -197,9 +197,9 @@ export class InlineAskUserQuestion {
     }
 
     const allAnswered = this.questions.every((_, i) => this.#isQuestionAnswered(i));
-    const submitTab = this.tabBar.createEl('button', { cls: 'claudian-ask-tab claudian-ask-tab--submit', attr: { type: 'button', 'aria-label': t('chat.questions.submit') } });
+    const submitTab = this.tabBar.createEl('button', { cls: 'mandatura-ask-tab mandatura-ask-tab--submit', attr: { type: 'button', 'aria-label': t('chat.questions.submit') } });
     submitTab.disabled = this.state.submitting;
-    submitTab.createSpan({ text: t('chat.questions.submit'), cls: 'claudian-ask-tab-label' });
+    submitTab.createSpan({ text: t('chat.questions.submit'), cls: 'mandatura-ask-tab-label' });
     if (allAnswered) submitTab.addClass('is-ready');
     if (this.state.activeTabIndex === this.questions.length) submitTab.addClass('is-active');
     submitTab.addEventListener('click', () => this.#switchTab(this.questions.length));
@@ -251,11 +251,11 @@ export class InlineAskUserQuestion {
     if (!this.config.actionPicker) {
       this.contentArea.createDiv({
         text: q.question,
-        cls: 'claudian-ask-question-text',
+        cls: 'mandatura-ask-question-text',
       });
     }
 
-    const listEl = this.contentArea.createDiv({ cls: 'claudian-ask-list' });
+    const listEl = this.contentArea.createDiv({ cls: 'mandatura-ask-list' });
 
     for (let optIdx = 0; optIdx < q.options.length; optIdx++) {
       const option = q.options[optIdx];
@@ -263,29 +263,29 @@ export class InlineAskUserQuestion {
       const optionValue = askOptionValue(option);
       const isSelected = selected.has(optionValue);
 
-      const row = listEl.createEl('button', { cls: 'claudian-ask-item', attr: { type: 'button', 'aria-label': option.label, 'aria-pressed': String(isSelected) } });
+      const row = listEl.createEl('button', { cls: 'mandatura-ask-item', attr: { type: 'button', 'aria-label': option.label, 'aria-pressed': String(isSelected) } });
       if (isFocused) row.addClass('is-focused');
       if (isSelected) row.addClass('is-selected');
 
       const actionRow = this.config.actionPicker?.rowFor(optionValue);
       if (this.config.actionPicker) {
-        setIcon(row.createSpan({ cls: 'claudian-ask-action-icon', attr: { 'aria-hidden': 'true' } }), actionRow?.icon ?? 'circle');
+        setIcon(row.createSpan({ cls: 'mandatura-ask-action-icon', attr: { 'aria-hidden': 'true' } }), actionRow?.icon ?? 'circle');
       } else {
         this.#renderIndicator(row, isMulti, isSelected);
       }
 
-      const labelBlock = row.createSpan({ cls: 'claudian-ask-item-content' });
-      const labelRow = labelBlock.createSpan({ cls: 'claudian-ask-label-row' });
-      labelRow.createSpan({ text: actionRow?.subject ?? option.label, cls: 'claudian-ask-item-label' });
+      const labelBlock = row.createSpan({ cls: 'mandatura-ask-item-content' });
+      const labelRow = labelBlock.createSpan({ cls: 'mandatura-ask-label-row' });
+      labelRow.createSpan({ text: actionRow?.subject ?? option.label, cls: 'mandatura-ask-item-label' });
       if (actionRow?.location) {
         // Keeps the path's tail visible when it is cut: the outer span ellipsizes from the start.
-        labelRow.createSpan({ cls: 'claudian-ask-action-location', text: actionRow.location });
+        labelRow.createSpan({ cls: 'mandatura-ask-action-location', text: actionRow.location });
       }
 
       if (option.description) {
         // The label replaces the button's content as its name, so the description must be linked to be announced.
-        const descriptionId = `claudian-ask-item-desc-${++optionDescriptionSequence}`;
-        labelBlock.createSpan({ text: option.description, cls: 'claudian-ask-item-desc', attr: { id: descriptionId } });
+        const descriptionId = `mandatura-ask-item-desc-${++optionDescriptionSequence}`;
+        labelBlock.createSpan({ text: option.description, cls: 'mandatura-ask-item-desc', attr: { id: descriptionId } });
         row.setAttribute('aria-describedby', descriptionId);
       }
 
@@ -304,14 +304,14 @@ export class InlineAskUserQuestion {
       const customText = this.state.customInputs.get(idx) ?? '';
       const hasCustomText = customText.trim().length > 0;
 
-      const customRow = listEl.createDiv({ cls: 'claudian-ask-item claudian-ask-custom-item' });
+      const customRow = listEl.createDiv({ cls: 'mandatura-ask-item mandatura-ask-custom-item' });
       if (customFocused) customRow.addClass('is-focused');
 
       if (hasCustomText) customRow.addClass('is-selected');
       this.#renderIndicator(customRow, isMulti, hasCustomText);
 
       const inputEl = customRow.createEl('input', {
-        cls: 'claudian-ask-custom-text',
+        cls: 'mandatura-ask-custom-text',
         value: customText,
       });
       inputEl.value = customText;
@@ -351,39 +351,39 @@ export class InlineAskUserQuestion {
     if (!this.contentArea) return;
     this.contentArea.createDiv({
       text: t('chat.questions.review'),
-      cls: 'claudian-ask-review-title',
+      cls: 'mandatura-ask-review-title',
     });
 
-    const reviewEl = this.contentArea.createDiv({ cls: 'claudian-ask-review' });
+    const reviewEl = this.contentArea.createDiv({ cls: 'mandatura-ask-review' });
 
     for (let idx = 0; idx < this.questions.length; idx++) {
       const q = this.questions[idx];
       const answerText = this.#getAnswerText(idx);
 
-      const pairEl = reviewEl.createEl('button', { cls: 'claudian-ask-review-pair', attr: { type: 'button', 'aria-label': t('chat.questions.editAnswer', { question: q.question }) } });
+      const pairEl = reviewEl.createEl('button', { cls: 'mandatura-ask-review-pair', attr: { type: 'button', 'aria-label': t('chat.questions.editAnswer', { question: q.question }) } });
       pairEl.disabled = this.state.submitting;
-      const bodyEl = pairEl.createSpan({ cls: 'claudian-ask-review-body' });
-      bodyEl.createSpan({ text: q.question, cls: 'claudian-ask-review-q-text' });
+      const bodyEl = pairEl.createSpan({ cls: 'mandatura-ask-review-body' });
+      bodyEl.createSpan({ text: q.question, cls: 'mandatura-ask-review-q-text' });
       bodyEl.createSpan({
         text: answerText || t('chat.questions.notAnswered'),
-        cls: answerText ? 'claudian-ask-review-a-text' : 'claudian-ask-review-empty',
+        cls: answerText ? 'mandatura-ask-review-a-text' : 'mandatura-ask-review-empty',
       });
       pairEl.addEventListener('click', () => this.#switchTab(idx));
     }
 
     this.contentArea.createDiv({
       text: t('chat.questions.ready'),
-      cls: 'claudian-ask-review-prompt',
+      cls: 'mandatura-ask-review-prompt',
     });
 
-    const actionsEl = this.contentArea.createDiv({ cls: 'claudian-ask-actions' });
+    const actionsEl = this.contentArea.createDiv({ cls: 'mandatura-ask-actions' });
     const allAnswered = this.questions.every((_, i) => this.#isQuestionAnswered(i));
 
-    const submitRow = actionsEl.createEl('button', { cls: 'claudian-ask-item claudian-ask-action claudian-ask-action--primary', attr: { type: 'button', 'aria-label': this.state.submitting ? t('chat.questions.sending') : t('chat.questions.submitAnswers') } });
+    const submitRow = actionsEl.createEl('button', { cls: 'mandatura-ask-item mandatura-ask-action mandatura-ask-action--primary', attr: { type: 'button', 'aria-label': this.state.submitting ? t('chat.questions.sending') : t('chat.questions.submitAnswers') } });
     submitRow.disabled = this.state.submitting || !allAnswered;
     if (this.focusedItemIndex === 0) submitRow.addClass('is-focused');
     if (!allAnswered) submitRow.addClass('is-disabled');
-    submitRow.createSpan({ text: this.state.submitting ? t('chat.questions.sending') : t('chat.questions.submitAnswers'), cls: 'claudian-ask-item-label' });
+    submitRow.createSpan({ text: this.state.submitting ? t('chat.questions.sending') : t('chat.questions.submitAnswers'), cls: 'mandatura-ask-item-label' });
     submitRow.addEventListener('click', () => {
       this.focusedItemIndex = 0;
       this.#updateFocusIndicator();
@@ -391,10 +391,10 @@ export class InlineAskUserQuestion {
     });
     this.currentItems.push(submitRow);
 
-    const cancelRow = actionsEl.createEl('button', { cls: 'claudian-ask-item claudian-ask-action', attr: { type: 'button', 'aria-label': t('common.cancel') } });
+    const cancelRow = actionsEl.createEl('button', { cls: 'mandatura-ask-item mandatura-ask-action', attr: { type: 'button', 'aria-label': t('common.cancel') } });
     cancelRow.disabled = this.state.submitting;
     if (this.focusedItemIndex === 1) cancelRow.addClass('is-focused');
-    cancelRow.createSpan({ text: t('common.cancel'), cls: 'claudian-ask-item-label' });
+    cancelRow.createSpan({ text: t('common.cancel'), cls: 'mandatura-ask-item-label' });
     cancelRow.addEventListener('click', () => {
       if (this.state.submitting) return;
       this.focusedItemIndex = 1;
@@ -403,7 +403,7 @@ export class InlineAskUserQuestion {
     this.currentItems.push(cancelRow);
     const { phase } = this.state;
     if (phase.kind === 'failed') {
-      this.contentArea.createDiv({ text: phase.error, cls: 'claudian-ask-error', attr: { role: 'alert' } });
+      this.contentArea.createDiv({ text: phase.error, cls: 'mandatura-ask-error', attr: { role: 'alert' } });
     }
   }
 
@@ -455,9 +455,9 @@ export class InlineAskUserQuestion {
 
   /** Static hints; the rows and close button are the accessible controls. */
   #renderKeyHints(picker: InlineActionPicker): void {
-    const footerEl = this.rootEl!.createDiv({ cls: 'claudian-ask-picker-hints', attr: { 'aria-hidden': 'true' } });
+    const footerEl = this.rootEl!.createDiv({ cls: 'mandatura-ask-picker-hints', attr: { 'aria-hidden': 'true' } });
     for (const [keys, label] of [[['↑', '↓'], t('chat.approval.review.selectHint')], [['↵'], picker.chooseHint], [['esc'], t('chat.approval.review.cancelHint')]] as const) {
-      const hint = footerEl.createSpan({ cls: 'claudian-ask-picker-hint' });
+      const hint = footerEl.createSpan({ cls: 'mandatura-ask-picker-hint' });
       for (const key of keys) hint.createEl('kbd', { text: key });
       hint.createSpan({ text: label });
     }
@@ -466,13 +466,13 @@ export class InlineAskUserQuestion {
   /** Leading marker: a radio for single-select, a checkbox for multi-select. */
   #renderIndicator(parent: HTMLElement, isMulti: boolean, checked: boolean): void {
     parent.createSpan({
-      cls: `${isMulti ? 'claudian-ask-check' : 'claudian-ask-radio'}${checked ? ' is-checked' : ''}`,
+      cls: `${isMulti ? 'mandatura-ask-check' : 'mandatura-ask-radio'}${checked ? ' is-checked' : ''}`,
       attr: { 'aria-hidden': 'true' },
     });
   }
 
   #setIndicator(parent: HTMLElement, isMulti: boolean, checked: boolean): void {
-    const indicator = parent.querySelector(isMulti ? '.claudian-ask-check' : '.claudian-ask-radio');
+    const indicator = parent.querySelector(isMulti ? '.mandatura-ask-check' : '.mandatura-ask-radio');
     if (!indicator) return;
     indicator.toggleClass('is-checked', checked);
   }
@@ -516,7 +516,7 @@ export class InlineAskUserQuestion {
   #updateTabIndicators(): void {
     for (let idx = 0; idx < this.questions.length; idx++) {
       const tab = this.tabElements[idx];
-      const step = tab.querySelector('.claudian-ask-tab-step');
+      const step = tab.querySelector('.mandatura-ask-tab-step');
       const answered = this.#isQuestionAnswered(idx);
       tab.toggleClass('is-answered', answered);
       if (step) step.textContent = answered ? CHECK_GLYPH : '';
@@ -666,7 +666,7 @@ export class InlineAskUserQuestion {
         } else if (this.#canShowCustomInputForQuestion(q)) {
           this.isInputFocused = true;
           const customRow = this.currentItems[this.focusedItemIndex];
-          const input = customRow?.querySelector('.claudian-ask-custom-text') as HTMLInputElement;
+          const input = customRow?.querySelector('.mandatura-ask-custom-text') as HTMLInputElement;
           input?.focus();
         }
         break;

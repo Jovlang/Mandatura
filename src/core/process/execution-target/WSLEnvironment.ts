@@ -53,8 +53,8 @@ export function forwardWSLEnvironment(
   // The launcher restores this private copy after that platform boundary.
   const homeEntry = entries.find(entry => /^HOME(?:\/[^w]*)?$/u.test(entry));
   if (homeEntry && env.HOME !== undefined) {
-    entries.push(homeEntry.replace('HOME', 'CLAUDIAN_WSL_HOME'));
-    return { ...env, CLAUDIAN_WSL_HOME: env.HOME, WSLENV: entries.join(':') };
+    entries.push(homeEntry.replace('HOME', 'MANDATURA_WSL_HOME'));
+    return { ...env, MANDATURA_WSL_HOME: env.HOME, WSLENV: entries.join(':') };
   }
   return entries.length || env.WSLENV !== undefined ? { ...env, WSLENV: entries.join(':') } : { ...env };
 }

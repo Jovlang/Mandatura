@@ -30,9 +30,9 @@ function imageFile(name: string, type = 'image/png') {
 
 beforeEach(() => {
   visibility = document.head.appendChild(document.createElement('style'));
-  visibility.textContent = '.claudian-hidden { display: none; }';
+  visibility.textContent = '.mandatura-hidden { display: none; }';
   host = document.body.createDiv();
-  wrapper = host.createDiv({ cls: 'claudian-input-wrapper' });
+  wrapper = host.createDiv({ cls: 'mandatura-input-wrapper' });
   input = wrapper.createEl('textarea', { attr: { 'aria-label': 'Message' } });
   changed = vi.fn();
   manager = new ImageContextManager(new App().keymap, host, input, { onUserImagesChanged: changed });
@@ -52,7 +52,7 @@ it('reads supported dropped image extensions into ordered, removable context ite
   ];
   const files = entries.map(([name]) => imageFile(name));
   fireEvent.dragEnter(wrapper, { dataTransfer: { types: ['Files'] } });
-  const overlay = within(wrapper).getByText('Drop image here').closest('.claudian-drop-overlay')!;
+  const overlay = within(wrapper).getByText('Drop image here').closest('.mandatura-drop-overlay')!;
   expect(overlay.classList.contains('visible')).toBe(true);
   const processed = imagesChanged(entries.length);
   const event = createEvent.drop(wrapper, { dataTransfer: { files } });

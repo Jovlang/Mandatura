@@ -1,128 +1,128 @@
 /* Type scale: one design pixel at Obsidian's default 16px note text, so chat sizes follow the note font size.
    Defined beside Obsidian's own body token so surfaces mounted on document.body resolve it too.
-   --claudian-font-scale is the user's chat font size setting, set on each window's body by ChatFontScale. */
+   --mandatura-font-scale is the user's chat font size setting, set on each window's body by ChatFontScale. */
 body {
-  --claudian-font-px: calc(var(--font-text-size) / 16 * var(--claudian-font-scale, 1));
+  --mandatura-font-px: calc(var(--font-text-size) / 16 * var(--mandatura-font-scale, 1));
 }
 
 /* Brand & semantic color tokens */
-.claudian-container,
-.claudian-settings,
-.claudian-inline-input-container,
-.claudian-inline-menu-layer {
-  --claudian-brand: #D97757;
-  --claudian-brand-rgb: 217, 119, 87;
-  --claudian-provider-logo: var(--claudian-brand-claude);
-  --claudian-brand-neutral: #fff;
-  --claudian-brand-neutral-rgb: 255, 255, 255;
-  --claudian-brand-claude: #D97757;
-  --claudian-brand-claude-rgb: 217, 119, 87;
-  --claudian-brand-codex: #d0d0d0;
-  --claudian-brand-codex-rgb: 208, 208, 208;
-  --claudian-brand-opencode: #B8B8B8;
-  --claudian-brand-opencode-rgb: 184, 184, 184;
-  --claudian-brand-pi: #fff;
-  --claudian-brand-pi-rgb: 255, 255, 255;
-  --claudian-brand-grok: #fff;
-  --claudian-brand-grok-rgb: 255, 255, 255;
-  --claudian-brand-deepseek: #4D6BFE;
-  --claudian-brand-antigravity: #3186FF;
-  --claudian-error: #dc3545;
+.mandatura-container,
+.mandatura-settings,
+.mandatura-inline-input-container,
+.mandatura-inline-menu-layer {
+  --mandatura-brand: #D97757;
+  --mandatura-brand-rgb: 217, 119, 87;
+  --mandatura-provider-logo: var(--mandatura-brand-claude);
+  --mandatura-brand-neutral: #fff;
+  --mandatura-brand-neutral-rgb: 255, 255, 255;
+  --mandatura-brand-claude: #D97757;
+  --mandatura-brand-claude-rgb: 217, 119, 87;
+  --mandatura-brand-codex: #d0d0d0;
+  --mandatura-brand-codex-rgb: 208, 208, 208;
+  --mandatura-brand-opencode: #B8B8B8;
+  --mandatura-brand-opencode-rgb: 184, 184, 184;
+  --mandatura-brand-pi: #fff;
+  --mandatura-brand-pi-rgb: 255, 255, 255;
+  --mandatura-brand-grok: #fff;
+  --mandatura-brand-grok-rgb: 255, 255, 255;
+  --mandatura-brand-deepseek: #4D6BFE;
+  --mandatura-brand-antigravity: #3186FF;
+  --mandatura-error: #dc3545;
 
   /* Shared side-chat accent. */
-  --claudian-side-chat: #60a5fa;
+  --mandatura-side-chat: #60a5fa;
 
   /* Tick on the current choice in toolbar menus. */
-  --claudian-selection-check: #86efac;
+  --mandatura-selection-check: #86efac;
 }
 
-body.theme-light .claudian-container,
-body.theme-light .claudian-settings,
-body.theme-light .claudian-inline-input-container,
-body.theme-light .claudian-inline-menu-layer {
-  --claudian-brand-neutral: #000;
-  --claudian-brand-neutral-rgb: 0, 0, 0;
-  --claudian-brand-codex: #000;
-  --claudian-brand-codex-rgb: 0, 0, 0;
-  --claudian-brand-opencode: #4B4646;
-  --claudian-brand-opencode-rgb: 75, 70, 70;
-  --claudian-brand-pi: #1F1F1F;
-  --claudian-brand-pi-rgb: 31, 31, 31;
-  --claudian-brand-grok: #000;
-  --claudian-brand-grok-rgb: 0, 0, 0;
-  --claudian-selection-check: #16a34a;
+body.theme-light .mandatura-container,
+body.theme-light .mandatura-settings,
+body.theme-light .mandatura-inline-input-container,
+body.theme-light .mandatura-inline-menu-layer {
+  --mandatura-brand-neutral: #000;
+  --mandatura-brand-neutral-rgb: 0, 0, 0;
+  --mandatura-brand-codex: #000;
+  --mandatura-brand-codex-rgb: 0, 0, 0;
+  --mandatura-brand-opencode: #4B4646;
+  --mandatura-brand-opencode-rgb: 75, 70, 70;
+  --mandatura-brand-pi: #1F1F1F;
+  --mandatura-brand-pi-rgb: 31, 31, 31;
+  --mandatura-brand-grok: #000;
+  --mandatura-brand-grok-rgb: 0, 0, 0;
+  --mandatura-selection-check: #16a34a;
 }
 
-/* Active-provider aliases (chat and the inline edit composer and its menu layer): `--claudian-provider-logo` colours provider icons, `--claudian-brand` the other accents.
+/* Active-provider aliases (chat and the inline edit composer and its menu layer): `--mandatura-provider-logo` colours provider icons, `--mandatura-brand` the other accents.
    A provider tab in the model menu or settings takes its own provider's. */
-.claudian-container[data-provider="claude"],
-.claudian-inline-input-container[data-provider="claude"],
-.claudian-inline-menu-layer[data-provider="claude"],
-.claudian-model-provider-tab[data-provider="claude"],
-.claudian-settings-provider-tab[data-provider="claude"] {
-  --claudian-brand: var(--claudian-brand-claude);
-  --claudian-brand-rgb: var(--claudian-brand-claude-rgb);
-  --claudian-provider-logo: var(--claudian-brand-claude);
+.mandatura-container[data-provider="claude"],
+.mandatura-inline-input-container[data-provider="claude"],
+.mandatura-inline-menu-layer[data-provider="claude"],
+.mandatura-model-provider-tab[data-provider="claude"],
+.mandatura-settings-provider-tab[data-provider="claude"] {
+  --mandatura-brand: var(--mandatura-brand-claude);
+  --mandatura-brand-rgb: var(--mandatura-brand-claude-rgb);
+  --mandatura-provider-logo: var(--mandatura-brand-claude);
 }
 
-.claudian-container[data-provider="codex"],
-.claudian-inline-input-container[data-provider="codex"],
-.claudian-inline-menu-layer[data-provider="codex"],
-.claudian-model-provider-tab[data-provider="codex"],
-.claudian-settings-provider-tab[data-provider="codex"] {
-  --claudian-brand: var(--claudian-brand-codex);
-  --claudian-brand-rgb: var(--claudian-brand-codex-rgb);
-  --claudian-provider-logo: var(--claudian-brand-codex);
+.mandatura-container[data-provider="codex"],
+.mandatura-inline-input-container[data-provider="codex"],
+.mandatura-inline-menu-layer[data-provider="codex"],
+.mandatura-model-provider-tab[data-provider="codex"],
+.mandatura-settings-provider-tab[data-provider="codex"] {
+  --mandatura-brand: var(--mandatura-brand-codex);
+  --mandatura-brand-rgb: var(--mandatura-brand-codex-rgb);
+  --mandatura-provider-logo: var(--mandatura-brand-codex);
 }
 
-.claudian-container[data-provider="opencode"],
-.claudian-inline-input-container[data-provider="opencode"],
-.claudian-inline-menu-layer[data-provider="opencode"],
-.claudian-model-provider-tab[data-provider="opencode"],
-.claudian-settings-provider-tab[data-provider="opencode"] {
-  --claudian-brand: var(--claudian-brand-opencode);
-  --claudian-brand-rgb: var(--claudian-brand-opencode-rgb);
-  --claudian-provider-logo: var(--claudian-brand-opencode);
+.mandatura-container[data-provider="opencode"],
+.mandatura-inline-input-container[data-provider="opencode"],
+.mandatura-inline-menu-layer[data-provider="opencode"],
+.mandatura-model-provider-tab[data-provider="opencode"],
+.mandatura-settings-provider-tab[data-provider="opencode"] {
+  --mandatura-brand: var(--mandatura-brand-opencode);
+  --mandatura-brand-rgb: var(--mandatura-brand-opencode-rgb);
+  --mandatura-provider-logo: var(--mandatura-brand-opencode);
 }
 
-.claudian-container[data-provider="pi"],
-.claudian-inline-input-container[data-provider="pi"],
-.claudian-inline-menu-layer[data-provider="pi"],
-.claudian-model-provider-tab[data-provider="pi"],
-.claudian-settings-provider-tab[data-provider="pi"] {
-  --claudian-brand: var(--claudian-brand-pi);
-  --claudian-brand-rgb: var(--claudian-brand-pi-rgb);
-  --claudian-provider-logo: var(--claudian-brand-pi);
+.mandatura-container[data-provider="pi"],
+.mandatura-inline-input-container[data-provider="pi"],
+.mandatura-inline-menu-layer[data-provider="pi"],
+.mandatura-model-provider-tab[data-provider="pi"],
+.mandatura-settings-provider-tab[data-provider="pi"] {
+  --mandatura-brand: var(--mandatura-brand-pi);
+  --mandatura-brand-rgb: var(--mandatura-brand-pi-rgb);
+  --mandatura-provider-logo: var(--mandatura-brand-pi);
 }
 
-.claudian-container[data-provider="grok"],
-.claudian-inline-input-container[data-provider="grok"],
-.claudian-inline-menu-layer[data-provider="grok"],
-.claudian-model-provider-tab[data-provider="grok"],
-.claudian-settings-provider-tab[data-provider="grok"] {
-  --claudian-brand: var(--claudian-brand-grok);
-  --claudian-brand-rgb: var(--claudian-brand-grok-rgb);
-  --claudian-provider-logo: var(--claudian-brand-grok);
+.mandatura-container[data-provider="grok"],
+.mandatura-inline-input-container[data-provider="grok"],
+.mandatura-inline-menu-layer[data-provider="grok"],
+.mandatura-model-provider-tab[data-provider="grok"],
+.mandatura-settings-provider-tab[data-provider="grok"] {
+  --mandatura-brand: var(--mandatura-brand-grok);
+  --mandatura-brand-rgb: var(--mandatura-brand-grok-rgb);
+  --mandatura-provider-logo: var(--mandatura-brand-grok);
 }
 
-.claudian-container[data-provider="antigravity"],
-.claudian-inline-input-container[data-provider="antigravity"],
-.claudian-inline-menu-layer[data-provider="antigravity"],
-.claudian-model-provider-tab[data-provider="antigravity"],
-.claudian-settings-provider-tab[data-provider="antigravity"] {
+.mandatura-container[data-provider="antigravity"],
+.mandatura-inline-input-container[data-provider="antigravity"],
+.mandatura-inline-menu-layer[data-provider="antigravity"],
+.mandatura-model-provider-tab[data-provider="antigravity"],
+.mandatura-settings-provider-tab[data-provider="antigravity"] {
   /* Antigravity blue marks only its logo; its other accents read as normal text. */
-  --claudian-brand: var(--claudian-brand-neutral);
-  --claudian-brand-rgb: var(--claudian-brand-neutral-rgb);
-  --claudian-provider-logo: var(--claudian-brand-antigravity);
+  --mandatura-brand: var(--mandatura-brand-neutral);
+  --mandatura-brand-rgb: var(--mandatura-brand-neutral-rgb);
+  --mandatura-provider-logo: var(--mandatura-brand-antigravity);
 }
 
-.claudian-container[data-provider="deepseek"],
-.claudian-inline-input-container[data-provider="deepseek"],
-.claudian-inline-menu-layer[data-provider="deepseek"],
-.claudian-model-provider-tab[data-provider="deepseek"],
-.claudian-settings-provider-tab[data-provider="deepseek"] {
+.mandatura-container[data-provider="deepseek"],
+.mandatura-inline-input-container[data-provider="deepseek"],
+.mandatura-inline-menu-layer[data-provider="deepseek"],
+.mandatura-model-provider-tab[data-provider="deepseek"],
+.mandatura-settings-provider-tab[data-provider="deepseek"] {
   /* DeepSeek blue marks only its logo; its other accents read as normal text. */
-  --claudian-brand: var(--claudian-brand-neutral);
-  --claudian-brand-rgb: var(--claudian-brand-neutral-rgb);
-  --claudian-provider-logo: var(--claudian-brand-deepseek);
+  --mandatura-brand: var(--mandatura-brand-neutral);
+  --mandatura-brand-rgb: var(--mandatura-brand-neutral-rgb);
+  --mandatura-provider-logo: var(--mandatura-brand-deepseek);
 }

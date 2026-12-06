@@ -1,15 +1,15 @@
 /* global window, setTimeout */
-// Installed only in the temporary smoke vault, never bundled with Claudian.
+// Installed only in the temporary smoke vault, never bundled with Mandatura.
 import { apiVersion, Component, ItemView, Plugin } from 'obsidian';
 import { chooseForkTarget } from '../../src/features/chat/tabs/forking/ForkTargetModal';
 
 export default class SmokeProbe extends Plugin {
   onload() {
-    window.__claudianSmokeProbe = {
+    window.__mandaturaSmokeProbe = {
       hostVersion: apiVersion,
       result: undefined,
       fork: () => {
-        window.__claudianSmokeProbe.pending = chooseForkTarget(this.app).then(result => { window.__claudianSmokeProbe.result = result; });
+        window.__mandaturaSmokeProbe.pending = chooseForkTarget(this.app).then(result => { window.__mandaturaSmokeProbe.result = result; });
       },
       lifecycle: async () => {
         const component = new Component();
@@ -21,7 +21,7 @@ export default class SmokeProbe extends Plugin {
         const result = { componentChildStarted: started, componentReturnsPromise: !!completion?.then, componentWaitsForChild: !settled };
         release(); await completion; component.unload();
         const leaf = this.app.workspace.getLeaf('tab');
-        class SmokeView extends ItemView { getViewType() { return 'claudian-smoke-view'; } getDisplayText() { return 'Smoke view'; } }
+        class SmokeView extends ItemView { getViewType() { return 'mandatura-smoke-view'; } getDisplayText() { return 'Smoke view'; } }
         const view = new SmokeView(leaf);
         let releaseView; let viewStarted = false; let unloaded = false;
         const child = view.addChild(new Component());
@@ -36,6 +36,6 @@ export default class SmokeProbe extends Plugin {
     };
   }
   onunload() {
-    delete window.__claudianSmokeProbe;
+    delete window.__mandaturaSmokeProbe;
   }
 }

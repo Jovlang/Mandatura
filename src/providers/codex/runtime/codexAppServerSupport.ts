@@ -12,7 +12,7 @@ import { buildCodexLaunchSpec } from './CodexLaunchSpecBuilder';
 import type { CodexRPCTransport } from './CodexRPCTransport';
 
 const CODEX_APP_SERVER_CLIENT_INFO = Object.freeze({
-  name: 'claudian',
+  name: 'mandatura',
   version: '1.0.0',
 });
 

@@ -67,11 +67,11 @@ export async function createHarness(options: {
   });
 
   const composerEl = document.body.appendChild(document.createElement('div'));
-  composerEl.className = 'claudian-input-composer';
+  composerEl.className = 'mandatura-input-composer';
   const inputContainerEl = composerEl.appendChild(document.createElement('div'));
-  inputContainerEl.className = 'claudian-input-container';
+  inputContainerEl.className = 'mandatura-input-container';
   const inputWrapperEl = inputContainerEl.appendChild(document.createElement('div'));
-  inputWrapperEl.className = 'claudian-input-wrapper';
+  inputWrapperEl.className = 'mandatura-input-wrapper';
   const inputEl = inputWrapperEl.appendChild(document.createElement('textarea'));
   inputEl.placeholder = 'Ask to make changes';
 

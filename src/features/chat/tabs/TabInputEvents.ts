@@ -1,6 +1,6 @@
 import { Platform } from 'obsidian';
 
-import type { ClaudianSettings } from '@/core/types';
+import type { MandaturaSettings } from '@/core/types';
 import type { AssembledTabRuntime } from '@/features/chat/tabs/types';
 
 function isEnterWithoutShiftOrComposition(event: KeyboardEvent): boolean {
@@ -21,7 +21,7 @@ function shouldSendMessageFromExplicitEnterShortcut(event: KeyboardEvent): boole
 
 function shouldSendMessageFromEnterKey(
   event: KeyboardEvent,
-  settings: Pick<ClaudianSettings, 'requireCommandOrControlEnterToSend'>,
+  settings: Pick<MandaturaSettings, 'requireCommandOrControlEnterToSend'>,
 ): boolean {
   if (!isEnterWithoutShiftOrComposition(event)) {
     return false;
@@ -98,7 +98,7 @@ export function sendTabInputMessageFromExplicitEnterShortcut(
 
 export function sendTabInputMessageFromEnterKey(
   tab: AssembledTabRuntime,
-  settings: Pick<ClaudianSettings, 'requireCommandOrControlEnterToSend'>,
+  settings: Pick<MandaturaSettings, 'requireCommandOrControlEnterToSend'>,
   event: KeyboardEvent,
 ): boolean {
   if (!shouldSendMessageFromEnterKey(event, settings)) {

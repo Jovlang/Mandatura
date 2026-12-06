@@ -1,6 +1,6 @@
 import { createFeatureHostFixture } from '@test/helpers/FeatureHostFixture';
 
-import type { ClaudianSettings } from '@/core/types';
+import type { MandaturaSettings } from '@/core/types';
 import type { ChatFeatureHost } from '@/features/chat/ChatFeatureHost';
 
 function unconfiguredCapability(): never {
@@ -11,15 +11,15 @@ type FeatureFixture = Awaited<ReturnType<typeof createFeatureHostFixture>>;
 export type ChatFeatureHostOverrides = Partial<Omit<ChatFeatureHost, 'settings' | 'app'>>;
 export type ChatFeatureHostOptions = ChatFeatureHostOverrides & (
   | { fixture: FeatureFixture; settings?: never; app?: never }
-  | { fixture?: never; settings?: Partial<ClaudianSettings>; app?: ChatFeatureHost['app'] }
+  | { fixture?: never; settings?: Partial<MandaturaSettings>; app?: ChatFeatureHost['app'] }
 );
 
 /** A typed chat host; tests supply the app capabilities their behavior actually exercises. */
 // Do not spread returned hosts: use factory overrides to preserve unconfigured-capability access guards.
 export async function createChatFeatureHost({ fixture: existingFixture, settings, app, ...overrides }: ChatFeatureHostOptions = {}):
-Promise<ChatFeatureHost & { settings: ClaudianSettings }> {
+Promise<ChatFeatureHost & { settings: MandaturaSettings }> {
   const fixture = existingFixture ?? await createFeatureHostFixture({ settings, app });
-  const host: ChatFeatureHost & { settings: ClaudianSettings } = {
+  const host: ChatFeatureHost & { settings: MandaturaSettings } = {
     ...fixture.host,
     settings: fixture.settings,
     getAgentSkillResourceGeneration: () => fixture.agentSkills.getGeneration(),

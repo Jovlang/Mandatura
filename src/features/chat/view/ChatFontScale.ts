@@ -1,6 +1,6 @@
 import type { EventRef, Workspace } from 'obsidian';
 
-const SCALE_PROPERTY = '--claudian-font-scale';
+const SCALE_PROPERTY = '--mandatura-font-scale';
 
 export interface ChatFontScaleDeps {
   /** Its container lives in the main window; popouts are found through their leaves and `window-open`. */
@@ -10,7 +10,7 @@ export interface ChatFontScaleDeps {
 
 /**
  * Owns the chat font scale on every window body. Chat surfaces, including those mounted on
- * `document.body`, size text from `--claudian-font-px`, which multiplies in this property.
+ * `document.body`, size text from `--mandatura-font-px`, which multiplies in this property.
  */
 export class ChatFontScale {
   readonly #bodies = new Set<HTMLElement>();

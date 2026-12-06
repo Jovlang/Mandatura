@@ -1,14 +1,14 @@
-# BetterAgent
+# Mandatura
 
-BetterAgent brings Codex into Obsidian for chat, file context, and inline editing. Codex uses your vault as its working directory for reading, editing, and searching files and running commands.
+Mandatura brings Codex into Obsidian for chat, file context, and inline editing. Codex uses your vault as its working directory for reading, editing, and searching files and running commands.
 
-BetterAgent is maintained by Jovlang and forked from [Claudian](https://github.com/YishenTu/claudian), created by Yishen Tu.
+Mandatura is maintained by Jovlang and forked from [Claudian](https://github.com/YishenTu/claudian), created by Yishen Tu.
 
 ## Changes from upstream Claudian
 
 ### Codex and file context
 
-- **Codex is the only provider.** Its settings are shown directly, without an integration picker. The Claude Code, OpenCode, Pi, Grok, Antigravity, and DeepSeek integrations and the shared ACP layer were removed. Existing Codex conversations still appear in History; other providers’ conversation files and metadata are left in place but are not shown.
+- **Codex is the only provider.** Its settings are shown directly, without an integration picker. The Claude Code, OpenCode, Pi, Grok, Antigravity, and DeepSeek integrations and the shared ACP layer were removed. History shows conversations created in Mandatura.
 - **Linked content is no longer Markdown-only.** New chats can automatically link the active PDF, Canvas, Base, or other vault file as well as notes. Tag exclusions still apply. Linking a file supplies its path as context; it doesn’t guarantee Codex can interpret the format.
 - **The composer has one Send/Stop button and spellcheck is off.** With an empty composer, an editor or browser selection can be sent as the prompt. When there’s a typed prompt, the selection is included as context instead. Escape can cancel a running turn without also closing History.
 
@@ -16,19 +16,19 @@ BetterAgent is maintained by Jovlang and forked from [Claudian](https://github.c
 
 - **One adaptive chat viewer replaces the tab row and floating Zen Mode.** The standard command to focus the chat composer remains. **New chat**, **History**, and **More** sit next to Linked content below the composer.
 - **History is searchable and adapts to pane width.** It opens beside the chat above 600 px and replaces it when opened in narrower panes. It supports sorting, conversation actions, and a switch between a flat list and grouping by linked content without clearing the current search. **Archive** is under **More**. The mouse Back button toggles History inside chat; returning to chat preserves the conversation, scroll position, and unsent draft.
-- **Projects and automatic project instructions and memory are gone.** Former project conversations supported by Codex appear in ordinary History. [Legacy project records and memory notes](docs/projects.md) are not moved or deleted.
+- **Projects and automatic project instructions and memory are gone.** [Legacy project records and memory notes](docs/projects.md) are not moved or deleted.
 - **Cross-session messaging and the experimental plugin API are gone.** Agents can no longer discover, read, start, message, or control other conversations through plugin tools. The local messaging endpoint and public API were removed, and old session mentions are treated as plain text. Manual History, file and folder mentions, Inline Edit, and Side Chat are still available. See [cross-session messaging](docs/cross-session-messaging.md).
 
 ### Plugin identity and maintenance
 
-- **Separate plugin ID and branding.** BetterAgent uses `betteragent` instead of `realclaudian`, with its own UI labels, agent prompts, and issue tracker. It still uses Claudian’s vault storage and chat view for compatibility; don’t enable both plugins in the same vault.
+- **Separate plugin ID and branding.** Mandatura uses plugin ID `mandatura`, view type `mandatura-view`, and private vault storage under `.mandatura/`. It starts fresh: previous plugin settings, history, workspace state, and hotkeys do not carry over. Previous storage and native Codex transcripts are left untouched.
 - **A smaller codebase and release process.** Provider-specific dependencies, unused UI and locale strings, and obsolete tests were removed. Remaining tests and build checks focus on Codex, including permission-setting restoration and preservation of legacy session metadata. Inherited GitHub Actions workflows were removed; [releases are published manually from tags](CONTRIBUTING.md).
 
-See the [BetterAgent commit history](https://github.com/Jovlang/BetterAgent/commits/betteragent/) for the implementation details.
+See the [Mandatura commit history](https://github.com/Jovlang/Mandatura/commits/betteragent/) for the implementation details.
 
 ## Features & Usage
 
-Open BetterAgent from the ribbon icon or command palette. Configure Codex under **Settings → BetterAgent → Codex**.
+Open Mandatura from the ribbon icon or command palette. Configure Codex under **Settings → Mandatura → Codex**.
 
 **Inline Edit** — Select text or start at the cursor position + hotkey to edit directly in notes with word-level diff preview.
 
@@ -55,17 +55,17 @@ Open BetterAgent from the ribbon icon or command palette. Configure Codex under 
 ### With BRAT
 
 1. Install and enable [Obsidian42 - BRAT](https://github.com/TfTHacker/obsidian42-brat) in Obsidian.
-2. If Claudian or the earlier BetterAgent build is enabled, disable it in **Settings → Community plugins**. BetterAgent now has its own plugin ID (`betteragent`), but still uses Claudian's vault data and chat view, so don't enable both in the same vault.
-3. Run **BRAT: Add a beta plugin for testing**, enter `Jovlang/BetterAgent`, and choose **Latest Version** or version `2.3.48` or newer.
-4. If BRAT did not enable BetterAgent, enable it under **Settings → Community plugins**.
+2. Disable any previous BetterAgent or Claudian installation in **Settings → Community plugins**.
+3. Run **BRAT: Add a beta plugin for testing**, enter `Jovlang/Mandatura`, and choose a Mandatura release (version `3.0.0` or later).
+4. If BRAT did not enable Mandatura, enable it under **Settings → Community plugins**.
 
 ### From source (development)
 
 1. Clone this repository into your vault's plugins folder:
    ```bash
    cd /path/to/vault/.obsidian/plugins
-   git clone https://github.com/Jovlang/BetterAgent.git betteragent
-   cd betteragent
+   git clone https://github.com/Jovlang/Mandatura.git mandatura
+   cd mandatura
    ```
 
 2. Install dependencies and build:
@@ -75,7 +75,7 @@ Open BetterAgent from the ribbon icon or command palette. Configure Codex under 
    ```
 
 3. Enable the plugin in Obsidian:
-   - Settings → Community plugins → Enable "BetterAgent"
+   - Settings → Community plugins → Enable "Mandatura"
 
 ### Development
 
@@ -90,11 +90,11 @@ npm run build
 ## Privacy & Data Use
 
 - **Sent to API**: Your input, attached files, images, and tool call outputs. Codex sends data to its configured API.
-- **No telemetry or unsolicited background activity**: BetterAgent does not run telemetry beacons. UI polling timers read local Obsidian/editor selection state only. Network activity is limited to explicit provider runtime work, configured MCP endpoints, provider SDK/CLI calls needed to answer your requests, and their configured services.
+- **No telemetry or unsolicited background activity**: Mandatura does not run telemetry beacons. UI polling timers read local Obsidian/editor selection state only. Network activity is limited to explicit provider runtime work, configured MCP endpoints, provider SDK/CLI calls needed to answer your requests, and their configured services.
 
 ## Troubleshooting
 
-See the [Troubleshooting guide](docs/troubleshooting.md) for a provider CLI or Node.js that isn't found, a newly released model that is missing, and authentication that fails while the CLI subscription works. If you have a feature request or run into a bug, please [submit a GitHub issue](https://github.com/Jovlang/BetterAgent/issues).
+See the [Troubleshooting guide](docs/troubleshooting.md) for a provider CLI or Node.js that isn't found, a newly released model that is missing, and authentication that fails while the CLI subscription works. If you have a feature request or run into a bug, please [submit a GitHub issue](https://github.com/Jovlang/Mandatura/issues).
 
 ## Architecture
 

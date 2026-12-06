@@ -34,14 +34,14 @@ export class DualPaneLayout {
   initialize(elements: DualPaneLayoutElements): void {
     this.elements = elements;
     const { containerEl, sidebarEl, history } = elements;
-    sidebarEl.id = `claudian-history-panel-${++nextHistoryPanelId}`;
-    containerEl.addClass('claudian-chat-body--compact');
+    sidebarEl.id = `mandatura-history-panel-${++nextHistoryPanelId}`;
+    containerEl.addClass('mandatura-chat-body--compact');
     this.setHistoryVisibility('closed');
     history.toggleEl.setAttribute('aria-controls', sidebarEl.id);
     history.toggleEl.addEventListener('click', () => this.setHistoryVisible(!this.historyVisible));
     history.backEl.addEventListener('click', () => this.closeHistory());
 
-    containerEl.addClass('claudian-wide-session-layout');
+    containerEl.addClass('mandatura-wide-session-layout');
     this.updateResponsiveHistory(containerEl.getBoundingClientRect().width);
   }
 
@@ -82,9 +82,9 @@ export class DualPaneLayout {
     const elements = this.elements;
     if (!elements || width <= 0) return;
     const { containerEl, sidebarEl, history } = elements;
-    const wasCompact = containerEl.classList.contains('claudian-chat-body--compact');
+    const wasCompact = containerEl.classList.contains('mandatura-chat-body--compact');
     const isCompact = width <= WIDE_SESSION_LAYOUT_MIN_WIDTH;
-    containerEl.toggleClass('claudian-chat-body--compact', isCompact);
+    containerEl.toggleClass('mandatura-chat-body--compact', isCompact);
 
     if (wasCompact && !isCompact && !this.historyVisible) {
       // A resize can expose history, but must not interrupt typing in the composer.
@@ -103,7 +103,7 @@ export class DualPaneLayout {
     const history = elements?.history;
     if (!history) return;
     const replacesChat = this.historyVisible
-      && elements.containerEl.classList.contains('claudian-chat-body--compact');
+      && elements.containerEl.classList.contains('mandatura-chat-body--compact');
     const focused = elements.containerEl.ownerDocument.activeElement;
     history.chatPanelEl.toggleAttribute('inert', replacesChat);
     history.backEl.hidden = !replacesChat;

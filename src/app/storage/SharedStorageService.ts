@@ -1,44 +1,36 @@
 import { Notice, type Plugin } from 'obsidian';
 
 import type { SharedAppStorage } from '@/core/bootstrap/storage';
-import { BETTERAGENT_STORAGE_PATH, LEGACY_CLAUDIAN_STORAGE_PATH } from '@/core/bootstrap/storagePaths';
 import { getInstallationKey, type InstallationKey } from '@/core/device/InstallationKey';
 import { VaultFileAdapter } from '@/core/storage/VaultFileAdapter';
-import type { ClaudianSettings } from '@/core/types';
+import type { MandaturaSettings } from '@/core/types';
 
-import { ClaudianSettingsStorage, type StoredClaudianSettings } from '../settings/ClaudianSettingsStorage';
+import { MandaturaSettingsStorage, type StoredMandaturaSettings } from '../settings/MandaturaSettingsStorage';
 import { ConversationPersistenceStore } from './ConversationPersistenceStore';
 import { migrateSessionSidecars } from './migrateSessionSidecars';
 import { SessionStorage } from './SessionStorage';
 
 export class SharedStorageService implements SharedAppStorage {
   readonly installationKey: InstallationKey;
-  readonly claudianSettings: ClaudianSettingsStorage;
+  readonly mandaturaSettings: MandaturaSettingsStorage;
   readonly sessions: SessionStorage;
   readonly conversationPersistence: ConversationPersistenceStore;
 
   private adapter: VaultFileAdapter;
   private obsoleteSessionInputs: string[] = [];
 
-  constructor(plugin: Plugin, defaultSettings: Readonly<ClaudianSettings>) {
+  constructor(plugin: Plugin, defaultSettings: Readonly<MandaturaSettings>) {
     this.adapter = new VaultFileAdapter(plugin.app);
     const deviceKey = this.installationKey = getInstallationKey();
-    this.claudianSettings = new ClaudianSettingsStorage(this.adapter, defaultSettings);
+    this.mandaturaSettings = new MandaturaSettingsStorage(this.adapter, defaultSettings);
     this.sessions = new SessionStorage(this.adapter, deviceKey);
     this.conversationPersistence = new ConversationPersistenceStore(this.adapter, deviceKey);
   }
 
-  async initialize(): Promise<{ claudian: Record<string, unknown> }> {
-    // Rename the private, unindexed data directory before any readers or writers run.
-    if (await this.adapter.exists(LEGACY_CLAUDIAN_STORAGE_PATH)) {
-      if (await this.adapter.exists(BETTERAGENT_STORAGE_PATH)) {
-        throw new Error(`Cannot migrate ${LEGACY_CLAUDIAN_STORAGE_PATH}: ${BETTERAGENT_STORAGE_PATH} already exists`);
-      }
-      await this.adapter.rename(LEGACY_CLAUDIAN_STORAGE_PATH, BETTERAGENT_STORAGE_PATH);
-    }
+  async initialize(): Promise<{ mandatura: Record<string, unknown> }> {
     // Settings and session recovery touch separate files. Join both even if settings fail.
     const [settings] = await Promise.allSettled([
-      this.claudianSettings.load(),
+      this.mandaturaSettings.load(),
       migrateSessionSidecars(this.adapter).then(paths => {
         this.obsoleteSessionInputs = paths;
       }).catch(() => {
@@ -46,7 +38,7 @@ export class SharedStorageService implements SharedAppStorage {
       }),
     ]);
     if (settings.status === 'rejected') throw settings.reason;
-    return { claudian: settings.value };
+    return { mandatura: settings.value };
   }
 
   async cleanupObsoleteSessionInputs(signal: AbortSignal): Promise<void> {
@@ -61,8 +53,8 @@ export class SharedStorageService implements SharedAppStorage {
     }
   }
 
-  async saveClaudianSettings(settings: Record<string, unknown>): Promise<void> {
-    await this.claudianSettings.save(settings as StoredClaudianSettings);
+  async saveMandaturaSettings(settings: Record<string, unknown>): Promise<void> {
+    await this.mandaturaSettings.save(settings as StoredMandaturaSettings);
   }
 
   getAdapter(): VaultFileAdapter {

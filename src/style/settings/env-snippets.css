@@ -1,9 +1,9 @@
 /* Environment Snippets Styles */
-.claudian-env-snippets-container {
+.mandatura-env-snippets-container {
   margin-top: 16px;
 }
 
-.claudian-snippet-header {
+.mandatura-snippet-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -12,14 +12,14 @@
   padding: 0 12px;
 }
 
-.claudian-snippet-label {
+.mandatura-snippet-label {
   font-size: var(--font-ui-small);
   color: var(--text-muted);
   font-weight: var(--font-medium);
 }
 
 /* Empty state doubles as the save action; specificity beats the settings button reset. */
-.claudian-settings .claudian-env-snippets-container button.claudian-snippet-empty {
+.mandatura-settings .mandatura-env-snippets-container button.mandatura-snippet-empty {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -36,34 +36,34 @@
 }
 
 /* The border must survive every interaction state, or the settings reset drops it and shifts layout. */
-.claudian-settings .claudian-env-snippets-container button.claudian-snippet-empty,
-.claudian-settings .claudian-env-snippets-container button.claudian-snippet-empty:is(:hover, :focus-visible, :active) {
+.mandatura-settings .mandatura-env-snippets-container button.mandatura-snippet-empty,
+.mandatura-settings .mandatura-env-snippets-container button.mandatura-snippet-empty:is(:hover, :focus-visible, :active) {
   border: 1px dashed var(--background-modifier-border);
 }
 
-.claudian-settings .claudian-env-snippets-container button.claudian-snippet-empty:is(:hover, :focus-visible) {
+.mandatura-settings .mandatura-env-snippets-container button.mandatura-snippet-empty:is(:hover, :focus-visible) {
   border-color: var(--interactive-accent);
   background: var(--background-modifier-hover);
   color: var(--text-normal);
 }
 
-.claudian-snippet-empty-icon {
+.mandatura-snippet-empty-icon {
   display: inline-flex;
 }
 
-.claudian-snippet-empty-icon svg {
+.mandatura-snippet-empty-icon svg {
   width: 14px;
   height: 14px;
 }
 
-.claudian-snippet-list {
+.mandatura-snippet-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
   margin-top: 8px;
 }
 
-.claudian-snippet-item {
+.mandatura-snippet-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -73,27 +73,27 @@
   transition: background-color 0.2s;
 }
 
-.claudian-snippet-item:hover {
+.mandatura-snippet-item:hover {
   background: var(--background-modifier-hover);
 }
 
-.claudian-snippet-info {
+.mandatura-snippet-info {
   flex: 1;
   min-width: 0;
 }
 
-.claudian-snippet-name {
+.mandatura-snippet-name {
   font-weight: 600;
   margin-bottom: 4px;
   word-break: break-word;
 }
 
-.claudian-snippet-description {
+.mandatura-snippet-description {
   font-size: 13px;
   color: var(--text-muted);
 }
 
-.claudian-snippet-actions {
+.mandatura-snippet-actions {
   display: flex;
   gap: 4px;
   margin-left: 16px;
@@ -101,41 +101,41 @@
 }
 
 /* Env Snippet Modal */
-.claudian-env-snippet-modal .modal-content {
+.mandatura-env-snippet-modal .modal-content {
   max-width: 550px;
   width: 550px;
   padding: 16px;
 }
 
-.claudian-env-snippet-modal h2 {
+.mandatura-env-snippet-modal h2 {
   margin: 0 0 16px 0;
 }
 
-.claudian-env-snippet-modal .setting-item {
+.mandatura-env-snippet-modal .setting-item {
   padding: 8px 0;
   margin: 0;
 }
 
-.claudian-env-snippet-modal .setting-item-info {
+.mandatura-env-snippet-modal .setting-item-info {
   margin-bottom: 4px;
 }
 
 /* Full-width env vars textarea setting */
-.claudian-env-snippet-setting {
+.mandatura-env-snippet-setting {
   flex-direction: column;
   align-items: flex-start;
 }
 
-.claudian-env-snippet-setting .setting-item-info {
+.mandatura-env-snippet-setting .setting-item-info {
   width: 100%;
   margin-bottom: 8px;
 }
 
-.claudian-env-snippet-control {
+.mandatura-env-snippet-control {
   width: 100%;
 }
 
-.claudian-env-snippet-control textarea {
+.mandatura-env-snippet-control textarea {
   width: 100%;
   min-width: 100%;
   font-family: var(--font-monospace);
@@ -143,15 +143,15 @@
   resize: vertical;
 }
 
-.claudian-snippet-buttons {
+.mandatura-snippet-buttons {
   display: flex;
   gap: 8px;
   margin-top: 16px;
   justify-content: flex-end;
 }
 
-.claudian-cancel-btn,
-.claudian-save-btn {
+.mandatura-cancel-btn,
+.mandatura-save-btn {
   padding: 6px 16px;
   font-size: 13px;
   border: none;
@@ -159,20 +159,20 @@
   cursor: pointer;
 }
 
-.claudian-cancel-btn {
+.mandatura-cancel-btn {
   background: var(--background-modifier-border);
   color: var(--text-normal);
 }
 
-.claudian-cancel-btn:hover {
+.mandatura-cancel-btn:hover {
   background: var(--background-modifier-border-hover);
 }
 
-.claudian-save-btn {
+.mandatura-save-btn {
   background: var(--interactive-accent);
   color: var(--text-on-accent);
 }
 
-.claudian-save-btn:hover {
+.mandatura-save-btn:hover {
   opacity: 0.9;
 }

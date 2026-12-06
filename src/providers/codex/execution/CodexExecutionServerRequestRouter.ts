@@ -135,7 +135,7 @@ export class CodexExecutionServerRequestRouter {
     if (params.namespace === 'claudian_sessions' && isSessionTool(params.tool)) {
       return {
         success: false,
-        contentItems: [{ type: 'inputText', text: 'BetterAgent no longer provides inter-session tools.' }],
+        contentItems: [{ type: 'inputText', text: 'Mandatura no longer provides inter-session tools.' }],
       };
     }
     if (!this.dynamicToolRegistry || !isDynamicToolAllowed(turn.toolPolicy)) {

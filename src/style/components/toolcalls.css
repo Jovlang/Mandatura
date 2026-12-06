@@ -1,37 +1,37 @@
-.claudian-tool-header,
-.claudian-write-edit-header {
+.mandatura-tool-header,
+.mandatura-write-edit-header {
   /* Suppress Obsidian hover tooltips while preserving accessible labels. */
   --no-tooltip: true;
 }
 
-.claudian-tool-header:hover {
+.mandatura-tool-header:hover {
   opacity: 0.85;
 }
 
-.claudian-tool-icon {
+.mandatura-tool-icon {
   display: flex;
   align-items: center;
   color: var(--text-accent);
   flex-shrink: 0;
 }
 
-.claudian-tool-icon svg {
+.mandatura-tool-icon svg {
   width: 16px;
   height: 16px;
 }
 
-.claudian-tool-name {
+.mandatura-tool-name {
   font-family: var(--font-monospace);
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--mandatura-font-px));
   font-weight: 400;
   color: var(--text-normal);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-.claudian-tool-summary {
+.mandatura-tool-summary {
   font-family: var(--font-monospace);
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--mandatura-font-px));
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -40,17 +40,17 @@
   min-width: 0;
 }
 
-.claudian-tool-summary:empty {
+.mandatura-tool-summary:empty {
   display: none;
 }
 
-.claudian-tool-call-bash.expanded .claudian-tool-summary {
+.mandatura-tool-call-bash.expanded .mandatura-tool-summary {
   display: none;
 }
 
-.claudian-tool-bash-command {
+.mandatura-tool-bash-command {
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   line-height: 1.4;
   color: var(--text-normal);
   white-space: pre-wrap;
@@ -58,102 +58,102 @@
   padding: 2px 0 4px;
 }
 
-.claudian-tool-current {
+.mandatura-tool-current {
   font-family: var(--font-monospace);
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--mandatura-font-px));
   color: var(--text-muted);
   white-space: nowrap;
 }
 
-.claudian-tool-current:empty {
+.mandatura-tool-current:empty {
   display: none;
 }
 
-.claudian-tool-status {
+.mandatura-tool-status {
   display: flex;
   align-items: center;
   flex-shrink: 0;
   margin-left: auto;
 }
 
-.claudian-tool-status svg {
+.mandatura-tool-status svg {
   width: 14px;
   height: 14px;
 }
 
-.claudian-tool-status.status-running {
+.mandatura-tool-status.status-running {
   color: var(--text-accent);
 }
 
-.claudian-tool-status.status-completed {
+.mandatura-tool-status.status-completed {
   color: var(--color-green);
 }
 
-.claudian-tool-status.status-error {
+.mandatura-tool-status.status-error {
   color: var(--color-red);
 }
 
-.claudian-tool-status.status-blocked {
+.mandatura-tool-status.status-blocked {
   color: var(--color-orange);
 }
 
-.claudian-tool-status.status-cancelled {
+.mandatura-tool-status.status-cancelled {
   color: var(--text-muted);
 }
 
 /* Tool content variants that render inline widgets instead of bordered results */
-.claudian-tool-content-todo,
-.claudian-tool-content-ask {
+.mandatura-tool-content-todo,
+.mandatura-tool-content-ask {
   border-inline-start: none;
   margin-inline-start: 0;
   padding-inline-start: 0;
 }
 
 /* Expanded content: per-line rendering */
-.claudian-tool-lines {
+.mandatura-tool-lines {
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   line-height: 1.4;
   overflow-x: auto;
 }
 
-.claudian-tool-line {
+.mandatura-tool-line {
   padding: 1px 0;
   color: var(--text-muted);
   white-space: pre;
 }
 
-.claudian-tool-line-wrap {
+.mandatura-tool-line-wrap {
   white-space: pre-wrap;
   word-break: break-word;
 }
 
 /* Hover highlight for file search results */
-.claudian-tool-line.hoverable:hover {
+.mandatura-tool-line.hoverable:hover {
   background: var(--background-modifier-hover);
 }
 
 /* Truncation indicator: "... N more lines" */
-.claudian-tool-truncated {
+.mandatura-tool-truncated {
   color: var(--text-faint);
   font-style: italic;
   padding: 4px 0;
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
 }
 
 /* ToolSearch expanded: icon + tool name rows */
-.claudian-tool-search-item {
+.mandatura-tool-search-item {
   display: flex;
   align-items: center;
   gap: 4px;
   padding: 2px 0;
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   color: var(--text-muted);
 }
 
-.claudian-tool-search-icon {
+.mandatura-tool-search-icon {
   display: flex;
   align-items: center;
   flex-shrink: 0;
@@ -162,13 +162,13 @@
   color: var(--text-faint);
 }
 
-.claudian-tool-search-icon svg {
+.mandatura-tool-search-icon svg {
   width: 14px;
   height: 14px;
 }
 
 /* Web search links */
-.claudian-tool-link {
+.mandatura-tool-link {
   display: flex;
   align-items: flex-start;
   gap: 6px;
@@ -177,15 +177,15 @@
   text-decoration: none;
   cursor: pointer;
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   line-height: 1.4;
 }
 
-.claudian-tool-link:hover {
+.mandatura-tool-link:hover {
   color: var(--text-accent);
 }
 
-.claudian-tool-link-icon {
+.mandatura-tool-link-icon {
   flex-shrink: 0;
   width: 12px;
   height: 12px;
@@ -193,26 +193,26 @@
   color: var(--text-faint);
 }
 
-.claudian-tool-link-icon svg {
+.mandatura-tool-link-icon svg {
   width: 12px;
   height: 12px;
 }
 
-.claudian-tool-link-title {
+.mandatura-tool-link-title {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 /* Images produced by a tool */
-.claudian-tool-result-images {
+.mandatura-tool-result-images {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   padding-top: 6px;
 }
 
-.claudian-tool-result-image {
+.mandatura-tool-result-image {
   display: block;
   max-width: 100%;
   max-height: 320px;
@@ -222,22 +222,22 @@
 }
 
 /* Empty state for file search */
-.claudian-tool-empty {
+.mandatura-tool-empty {
   color: var(--text-faint);
   font-style: italic;
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   padding: 4px 0;
 }
 
-.claudian-tool-result-row {
+.mandatura-tool-result-row {
   display: flex;
   align-items: flex-start;
 }
 
-.claudian-tool-result-text {
+.mandatura-tool-result-text {
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   color: var(--text-muted);
   line-height: 1.4;
   white-space: pre-wrap;
@@ -245,24 +245,24 @@
   flex: 1;
 }
 
-.claudian-tool-result-item {
+.mandatura-tool-result-item {
   display: block;
 }
 
-.claudian-tool-patch-section + .claudian-tool-patch-section {
+.mandatura-tool-patch-section + .mandatura-tool-patch-section {
   margin-top: 10px;
 }
 
-.claudian-tool-script-label {
+.mandatura-tool-script-label {
   color: var(--text-faint);
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--mandatura-font-px));
   padding: 4px 0;
 }
 
-.claudian-tool-content .claudian-tool-script-code,
-.claudian-tool-content .claudian-tool-script-output {
+.mandatura-tool-content .mandatura-tool-script-code,
+.mandatura-tool-content .mandatura-tool-script-output {
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   line-height: 1.4;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -274,29 +274,29 @@
   border-radius: var(--radius-s);
 }
 
-.claudian-tool-content .claudian-tool-script-code code {
+.mandatura-tool-content .mandatura-tool-script-code code {
   font: inherit;
   white-space: inherit;
   background: none;
   padding: 0;
 }
 
-.claudian-tool-content .claudian-tool-script-calls {
+.mandatura-tool-content .mandatura-tool-script-calls {
   list-style: none;
   margin: 0 0 4px;
   padding: 0;
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   line-height: 1.4;
 }
 
 /* Keep the status icon in the padding so wrapped arguments align with the call name. */
-.claudian-tool-script-call {
+.mandatura-tool-script-call {
   padding-left: 20px;
   overflow-wrap: anywhere;
 }
 
-.claudian-tool-script-call .claudian-tool-status {
+.mandatura-tool-script-call .mandatura-tool-status {
   display: inline-flex;
   vertical-align: middle;
   width: 14px;
@@ -304,28 +304,28 @@
   margin-right: 6px;
 }
 
-.claudian-tool-script-call-detail {
+.mandatura-tool-script-call-detail {
   color: var(--text-muted);
 }
 
-.claudian-tool-script-call-error {
+.mandatura-tool-script-call-error {
   color: var(--color-red);
   white-space: pre-wrap;
 }
 
 /* Session tool cards (list destinations, send message) */
-.claudian-session-tool {
-  font-size: calc(12 * var(--claudian-font-px));
+.mandatura-session-tool {
+  font-size: calc(12 * var(--mandatura-font-px));
   line-height: 1.5;
 }
 
-.claudian-session-tool-list {
+.mandatura-session-tool-list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.claudian-session-tool-row {
+.mandatura-session-tool-row {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -333,45 +333,45 @@
   padding: 1px 0;
 }
 
-.claudian-session-tool-title {
+.mandatura-session-tool-title {
   min-width: 0;
 }
 
-.claudian-session-tool-note {
+.mandatura-session-tool-note {
   color: var(--text-muted);
 }
 
-.claudian-session-tool-note {
+.mandatura-session-tool-note {
   font-style: italic;
   padding: 2px 0;
 }
 
-.claudian-session-tool-badge {
+.mandatura-session-tool-badge {
   padding: 0 6px;
   border-radius: var(--radius-s);
   background-color: var(--background-modifier-hover);
   color: var(--text-muted);
-  font-size: calc(11 * var(--claudian-font-px));
+  font-size: calc(11 * var(--mandatura-font-px));
 }
 
-.claudian-session-tool-heading {
+.mandatura-session-tool-heading {
   margin-top: 6px;
   color: var(--text-muted);
   font-weight: var(--font-semibold);
 }
 
-.claudian-session-tool-fields {
+.mandatura-session-tool-fields {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 2px 12px;
   margin: 0;
 }
 
-.claudian-session-tool-fields dt {
+.mandatura-session-tool-fields dt {
   color: var(--text-muted);
 }
 
-.claudian-session-tool-fields dd {
+.mandatura-session-tool-fields dd {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -381,7 +381,7 @@
 }
 
 /* The delivered text is plain text; keep its line breaks. */
-.claudian-session-tool-message {
+.mandatura-session-tool-message {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   color: var(--text-normal);

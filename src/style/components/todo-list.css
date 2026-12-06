@@ -1,48 +1,48 @@
-.claudian-todo-list-container .claudian-todo-item {
+.mandatura-todo-list-container .mandatura-todo-item {
   display: flex;
   align-items: flex-start;
   padding: 1px 0;
 }
 
-.claudian-todo-list-container .claudian-todo-status-icon {
+.mandatura-todo-list-container .mandatura-todo-status-icon {
   display: flex;
   align-items: center;
   flex-shrink: 0;
 }
 
-.claudian-todo-list-container .claudian-todo-status-icon svg {
+.mandatura-todo-list-container .mandatura-todo-status-icon svg {
   width: 12px;
   height: 12px;
 }
 
-.claudian-todo-list-container .claudian-todo-text {
+.mandatura-todo-list-container .mandatura-todo-text {
   font-family: var(--font-monospace);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   line-height: 1.4;
   flex: 1;
   padding-left: 12px;
 }
 
-.claudian-todo-list-container .claudian-todo-pending .claudian-todo-status-icon {
+.mandatura-todo-list-container .mandatura-todo-pending .mandatura-todo-status-icon {
   color: var(--text-normal);
 }
 
-.claudian-todo-list-container .claudian-todo-in_progress .claudian-todo-status-icon {
+.mandatura-todo-list-container .mandatura-todo-in_progress .mandatura-todo-status-icon {
   color: var(--interactive-accent);
 }
 
-.claudian-todo-list-container :is(.claudian-todo-pending, .claudian-todo-in_progress) .claudian-todo-status-icon svg {
+.mandatura-todo-list-container :is(.mandatura-todo-pending, .mandatura-todo-in_progress) .mandatura-todo-status-icon svg {
   transform: scale(2);
 }
 
-.claudian-todo-list-container :is(.claudian-todo-pending, .claudian-todo-in_progress) .claudian-todo-text {
+.mandatura-todo-list-container :is(.mandatura-todo-pending, .mandatura-todo-in_progress) .mandatura-todo-text {
   color: var(--text-normal);
 }
 
-.claudian-todo-list-container .claudian-todo-completed .claudian-todo-status-icon {
+.mandatura-todo-list-container .mandatura-todo-completed .mandatura-todo-status-icon {
   color: var(--color-green);
 }
 
-.claudian-todo-list-container .claudian-todo-completed .claudian-todo-text {
+.mandatura-todo-list-container .mandatura-todo-completed .mandatura-todo-text {
   color: var(--text-muted);
 }

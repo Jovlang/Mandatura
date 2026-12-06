@@ -5,7 +5,7 @@ import type {
   ProviderExecutionLifecycleRegistry,
   ProviderExecutionTransitionScope,
 } from '../execution';
-import type { ClaudianSettings } from '../types';
+import type { MandaturaSettings } from '../types';
 import type { EnvironmentScope } from '../types/settings';
 import type { ProviderRuntimeHost } from './ProviderRuntimeHost';
 import type { ProviderCLIResolutionContext, ProviderId } from './types';
@@ -20,7 +20,7 @@ import type { ProviderCLIResolutionContext, ProviderId } from './types';
 export interface ProviderHost {
   readonly app: App;
   readonly executionLifecycleRegistry: ProviderExecutionLifecycleRegistry;
-  readonly settings: Readonly<ClaudianSettings>;
+  readonly settings: Readonly<MandaturaSettings>;
   readonly storage: ProviderHostStorage;
   readonly manifest?: { version?: string };
   /** Absolute local directory provider processes run in; null when the host has no local directory. */
@@ -28,11 +28,11 @@ export interface ProviderHost {
   /** Loopback endpoint through which shared provider processes reach main-chat session tools. */
 
   mutateSettings(
-    mutation: (settings: ClaudianSettings) => void | Promise<void>,
+    mutation: (settings: MandaturaSettings) => void | Promise<void>,
   ): Promise<void>;
   /** Returning false discards the draft: nothing is committed, persisted, or published. */
   mutateSettingsConditionally(
-    mutation: (settings: ClaudianSettings) => boolean | Promise<boolean>,
+    mutation: (settings: MandaturaSettings) => boolean | Promise<boolean>,
   ): Promise<void>;
 
   getActiveEnvironmentVariables(providerId: ProviderId): string;
@@ -44,7 +44,7 @@ export interface ProviderHost {
   /** Persists runtime inputs and their reconciled fingerprints in one settings transaction. */
   applyProviderRuntimeSettings(
     providerIds: ProviderId[],
-    mutation: (settings: ClaudianSettings) => void | Promise<void>,
+    mutation: (settings: MandaturaSettings) => void | Promise<void>,
     onApplied?: () => void | Promise<void>,
   ): Promise<void>;
   getResolvedProviderCliPath(

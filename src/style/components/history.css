@@ -1,5 +1,5 @@
-.claudian-history-container,
-.claudian-nav-dropup-container {
+.mandatura-history-container,
+.mandatura-nav-dropup-container {
   position: static;
 }
 
@@ -9,29 +9,29 @@
  * boxes whose inline end is the inset, so they line up with the section header buttons.
  * The compact drop-up shares it for its section headers.
  */
-.claudian-session-sidebar,
-.claudian-history-menu {
-  --claudian-session-icon-size: 14px;
-  --claudian-session-icon-gap: 8px;
-  --claudian-session-action-size: 24px;
-  --claudian-session-action-gap: 4px;
-  --claudian-session-inline-inset: 12px;
+.mandatura-session-sidebar,
+.mandatura-history-menu {
+  --mandatura-session-icon-size: 14px;
+  --mandatura-session-icon-gap: 8px;
+  --mandatura-session-action-size: 24px;
+  --mandatura-session-action-gap: 4px;
+  --mandatura-session-inline-inset: 12px;
 }
 
-.claudian-session-sidebar {
+.mandatura-session-sidebar {
   display: none;
-  flex: 0 0 var(--claudian-session-sidebar-width, 240px);
+  flex: 0 0 var(--mandatura-session-sidebar-width, 240px);
   flex-direction: column;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
 }
 
-.claudian-wide-session-layout .claudian-session-sidebar:not([hidden]) {
+.mandatura-wide-session-layout .mandatura-session-sidebar:not([hidden]) {
   display: flex;
 }
 
-.claudian-chat-body {
+.mandatura-chat-body {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto;
   container-type: inline-size;
@@ -39,40 +39,40 @@
   min-height: 0;
 }
 
-.claudian-chat-body > .claudian-session-sidebar {
+.mandatura-chat-body > .mandatura-session-sidebar {
   width: clamp(200px, 30cqw, 280px);
   border-inline-start: 1px solid var(--background-modifier-border);
 }
 
-.claudian-chat-body--compact > .claudian-chat-panel,
-.claudian-chat-body--compact > .claudian-session-sidebar {
+.mandatura-chat-body--compact > .mandatura-chat-panel,
+.mandatura-chat-body--compact > .mandatura-session-sidebar {
   grid-area: 1 / 1;
 }
 
-.claudian-chat-body--compact > .claudian-session-sidebar {
+.mandatura-chat-body--compact > .mandatura-session-sidebar {
   width: auto;
   border-inline-start: 0;
 }
 
-.claudian-chat-body--compact > .claudian-chat-panel[inert] {
+.mandatura-chat-body--compact > .mandatura-chat-panel[inert] {
   visibility: hidden;
   /* Absolutely positioned transcript controls set visibility on themselves. */
   opacity: 0;
 }
 
-.claudian-chat-body .claudian-session-sidebar {
-  --claudian-session-inline-inset: var(--size-4-2, 8px);
-  --claudian-session-end-inset: var(--size-4-1, 4px);
-  --claudian-session-icon-stroke: 2;
+.mandatura-chat-body .mandatura-session-sidebar {
+  --mandatura-session-inline-inset: var(--size-4-2, 8px);
+  --mandatura-session-end-inset: var(--size-4-1, 4px);
+  --mandatura-session-icon-stroke: 2;
 }
 
-.claudian-chat-body .claudian-session-sidebar .claudian-history-list {
+.mandatura-chat-body .mandatura-session-sidebar .mandatura-history-list {
   overflow-y: auto;
-  padding-inline: var(--claudian-session-inline-inset) var(--claudian-session-end-inset);
+  padding-inline: var(--mandatura-session-inline-inset) var(--mandatura-session-end-inset);
   scrollbar-gutter: stable;
 }
 
-.claudian-history-panel-header {
+.mandatura-history-panel-header {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
@@ -80,26 +80,26 @@
   padding: var(--size-4-2, 8px);
 }
 
-.claudian-history-panel-header > button[hidden] {
+.mandatura-history-panel-header > button[hidden] {
   display: none;
 }
 
-.claudian-history-panel-header > button:focus-visible {
+.mandatura-history-panel-header > button:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: -2px;
 }
 
-.claudian-history-panel-archive-label {
+.mandatura-history-panel-archive-label {
   color: var(--text-muted);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   font-weight: var(--font-semibold, 600);
 }
 
-.claudian-history-panel-archive-label:empty {
+.mandatura-history-panel-archive-label:empty {
   display: none;
 }
 
-.claudian-history-panel-header .claudian-session-search-field {
+.mandatura-history-panel-header .mandatura-session-search-field {
   flex: 1 1 auto;
   min-width: 0;
   gap: var(--size-4-1, 4px);
@@ -109,72 +109,72 @@
   border-radius: var(--input-radius);
 }
 
-.claudian-history-panel-header .claudian-session-search-field:focus-within {
+.mandatura-history-panel-header .mandatura-session-search-field:focus-within {
   border-color: var(--interactive-accent);
 }
 
-.claudian-chat-body .claudian-history-panel-header input.claudian-session-search-input {
+.mandatura-chat-body .mandatura-history-panel-header input.mandatura-session-search-input {
   height: 26px;
   padding: 0;
   border: 0;
   outline: 0;
   background: transparent;
   box-shadow: none;
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
 }
 
-.claudian-chat-body .claudian-history-panel-header input.claudian-session-search-input::-webkit-search-cancel-button {
+.mandatura-chat-body .mandatura-history-panel-header input.mandatura-session-search-input::-webkit-search-cancel-button {
   display: revert;
 }
 
-.claudian-chat-body .claudian-session-sidebar .claudian-history-list > .claudian-history-item {
+.mandatura-chat-body .mandatura-session-sidebar .mandatura-history-list > .mandatura-history-item {
   padding-block: 5px;
 }
 
-.claudian-chat-body .claudian-session-sidebar :is(.claudian-history-item, .claudian-session-group-header) {
-  padding-inline-end: var(--claudian-session-end-inset);
+.mandatura-chat-body .mandatura-session-sidebar :is(.mandatura-history-item, .mandatura-session-group-header) {
+  padding-inline-end: var(--mandatura-session-end-inset);
 }
 
-.claudian-chat-body .claudian-session-sidebar .claudian-session-group-header {
+.mandatura-chat-body .mandatura-session-sidebar .mandatura-session-group-header {
   padding-block: 4px;
   color: var(--text-muted);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   font-weight: var(--font-medium, 500);
-  line-height: calc(16 * var(--claudian-font-px));
+  line-height: calc(16 * var(--mandatura-font-px));
 }
 
-.claudian-chat-body .claudian-session-sidebar .claudian-session-group-header .claudian-session-group-label {
+.mandatura-chat-body .mandatura-session-sidebar .mandatura-session-group-header .mandatura-session-group-label {
   line-height: inherit;
 }
 
-.claudian-chat-body .claudian-session-sidebar .claudian-session-group-body + .claudian-session-group-header {
+.mandatura-chat-body .mandatura-session-sidebar .mandatura-session-group-body + .mandatura-session-group-header {
   margin-block-start: var(--size-4-3, 12px);
 }
 
-.claudian-chat-body .claudian-session-sidebar .claudian-session-group-body > .claudian-history-item {
+.mandatura-chat-body .mandatura-session-sidebar .mandatura-session-group-body > .mandatura-history-item {
   padding-block: 3px;
 }
 
-.claudian-chat-body .claudian-session-sidebar .claudian-history-item-title {
+.mandatura-chat-body .mandatura-session-sidebar .mandatura-history-item-title {
   color: var(--text-normal);
-  font-size: calc(14 * var(--claudian-font-px));
+  font-size: calc(14 * var(--mandatura-font-px));
   font-weight: var(--font-normal, 400);
-  line-height: calc(19 * var(--claudian-font-px));
+  line-height: calc(19 * var(--mandatura-font-px));
 }
 
-.claudian-chat-body .claudian-history-item-filename {
+.mandatura-chat-body .mandatura-history-item-filename {
   overflow: hidden;
   color: var(--text-muted);
-  font-size: calc(11 * var(--claudian-font-px));
-  line-height: calc(16 * var(--claudian-font-px));
+  font-size: calc(11 * var(--mandatura-font-px));
+  line-height: calc(16 * var(--mandatura-font-px));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.claudian-chat-body .claudian-session-sidebar .claudian-history-item-actions {
+.mandatura-chat-body .mandatura-session-sidebar .mandatura-history-item-actions {
   /* Keep the menu in the tab order without reserving title width until it is shown. */
   position: absolute;
-  inset-inline-end: var(--claudian-session-end-inset);
+  inset-inline-end: var(--mandatura-session-end-inset);
   display: flex;
   margin: 0;
   opacity: 0;
@@ -182,34 +182,34 @@
 }
 
 /* Center the same stroke and glyph box in the leading and trailing history slots. */
-.claudian-chat-body .claudian-session-sidebar :is(
-  .claudian-history-panel-header > button,
-  .claudian-session-nav-icon,
-  .claudian-session-group-icon,
-  .claudian-session-group-new-action,
-  .claudian-history-item-actions,
-  .claudian-session-running-indicator,
-  .claudian-session-group-running-indicator,
-  .claudian-session-status-indicator
+.mandatura-chat-body .mandatura-session-sidebar :is(
+  .mandatura-history-panel-header > button,
+  .mandatura-session-nav-icon,
+  .mandatura-session-group-icon,
+  .mandatura-session-group-new-action,
+  .mandatura-history-item-actions,
+  .mandatura-session-running-indicator,
+  .mandatura-session-group-running-indicator,
+  .mandatura-session-status-indicator
 ) svg {
   display: block;
-  width: var(--claudian-session-icon-size);
-  height: var(--claudian-session-icon-size);
-  stroke-width: var(--claudian-session-icon-stroke);
+  width: var(--mandatura-session-icon-size);
+  height: var(--mandatura-session-icon-size);
+  stroke-width: var(--mandatura-session-icon-stroke);
 }
 
-.claudian-chat-body .claudian-session-sidebar .claudian-history-item:is(:hover, :focus-within) .claudian-history-item-actions,
-body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-item-actions {
+.mandatura-chat-body .mandatura-session-sidebar .mandatura-history-item:is(:hover, :focus-within) .mandatura-history-item-actions,
+body.is-mobile .mandatura-chat-body .mandatura-session-sidebar .mandatura-history-item-actions {
   position: static;
   opacity: 1;
   pointer-events: auto;
 }
 
-.claudian-wide-session-layout .claudian-view-input-nav-row {
+.mandatura-wide-session-layout .mandatura-view-input-nav-row {
   display: none;
 }
 
-.claudian-sidebar-surface-track {
+.mandatura-sidebar-surface-track {
   display: flex;
   flex: 1 1 auto;
   min-width: 0;
@@ -218,7 +218,7 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   scrollbar-width: none;
 }
 
-.claudian-session-surface {
+.mandatura-session-surface {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -227,49 +227,49 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   overflow: hidden;
 }
 
-.claudian-session-new-control,
-.claudian-session-search-control,
-.claudian-session-archive-control {
+.mandatura-session-new-control,
+.mandatura-session-search-control,
+.mandatura-session-archive-control {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
   margin: 1px 0;
-  padding: 8px var(--claudian-session-inline-inset);
+  padding: 8px var(--mandatura-session-inline-inset);
   color: var(--text-muted);
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--mandatura-font-px));
   font-weight: 500;
   cursor: pointer;
   border-radius: 6px;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.claudian-session-new-control:hover,
-.claudian-session-new-control:focus-visible,
-.claudian-session-search-control:hover,
-.claudian-session-search-control:focus-visible,
-.claudian-session-archive-control:hover,
-.claudian-session-archive-control:focus-visible {
+.mandatura-session-new-control:hover,
+.mandatura-session-new-control:focus-visible,
+.mandatura-session-search-control:hover,
+.mandatura-session-search-control:focus-visible,
+.mandatura-session-archive-control:hover,
+.mandatura-session-archive-control:focus-visible {
   background: var(--background-modifier-hover);
   color: var(--text-normal);
 }
 
-.claudian-session-search-field {
+.mandatura-session-search-field {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
   margin: 1px 0;
-  padding: 6px var(--claudian-session-inline-inset);
+  padding: 6px var(--mandatura-session-inline-inset);
   border-radius: 6px;
   color: var(--text-muted);
 }
 
-.claudian-session-archive-control {
+.mandatura-session-archive-control {
   margin-bottom: 12px;
 }
 
-.claudian-session-search-input {
+.mandatura-session-search-input {
   flex: 1 1 auto;
   min-width: 0;
   padding: 0;
@@ -277,57 +277,57 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   background: transparent;
   color: var(--text-normal);
   font-family: inherit;
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--mandatura-font-px));
   box-shadow: none;
 }
 
-.claudian-session-search-input:hover,
-.claudian-session-search-input:focus {
+.mandatura-session-search-input:hover,
+.mandatura-session-search-input:focus {
   border: 0;
   background: transparent;
   box-shadow: none;
   outline: none;
 }
 
-.claudian-session-search-input::-webkit-search-cancel-button {
+.mandatura-session-search-input::-webkit-search-cancel-button {
   display: none;
 }
 
-.claudian-session-new-icon,
-.claudian-session-nav-icon {
+.mandatura-session-new-icon,
+.mandatura-session-nav-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 var(--claudian-session-icon-size, 16px);
+  flex: 0 0 var(--mandatura-session-icon-size, 16px);
 }
 
-.claudian-session-new-icon svg,
-.claudian-session-nav-icon svg {
-  width: var(--claudian-session-icon-size, 16px);
-  height: var(--claudian-session-icon-size, 16px);
+.mandatura-session-new-icon svg,
+.mandatura-session-nav-icon svg {
+  width: var(--mandatura-session-icon-size, 16px);
+  height: var(--mandatura-session-icon-size, 16px);
 }
 
-.claudian-session-sidebar .claudian-history-header,
-.claudian-history-menu .claudian-session-section-header {
+.mandatura-session-sidebar .mandatura-history-header,
+.mandatura-history-menu .mandatura-session-section-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   flex-shrink: 0;
-  padding-inline: var(--claudian-session-inline-inset);
+  padding-inline: var(--mandatura-session-inline-inset);
   border-bottom: none;
 }
 
-.claudian-session-sidebar .claudian-history-section--sessions:not(:first-child) {
+.mandatura-session-sidebar .mandatura-history-section--sessions:not(:first-child) {
   margin-top: 4px;
 }
 
-.claudian-session-sidebar .claudian-session-section-header {
+.mandatura-session-sidebar .mandatura-session-section-header {
   flex-shrink: 0;
   min-height: 40px;
 }
 
-.claudian-history-menu .claudian-session-section-header {
+.mandatura-history-menu .mandatura-session-section-header {
   min-height: 32px;
   padding-block: 0;
 }
@@ -337,19 +337,19 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
  * restores button chrome on these states, so the reset covers them; each control sets its
  * own box below.
  */
-:is(.claudian-session-sidebar, .claudian-history-menu) :is(
-  .claudian-history-section-toggle,
-  .claudian-session-header-btn,
-  .claudian-session-group-toggle,
-  .claudian-session-group-menu-action,
-  .claudian-session-group-new-action
+:is(.mandatura-session-sidebar, .mandatura-history-menu) :is(
+  .mandatura-history-section-toggle,
+  .mandatura-session-header-btn,
+  .mandatura-session-group-toggle,
+  .mandatura-session-group-menu-action,
+  .mandatura-session-group-new-action
 ),
-:is(.claudian-session-sidebar, .claudian-history-menu) :is(
-  .claudian-history-section-toggle,
-  .claudian-session-header-btn,
-  .claudian-session-group-toggle,
-  .claudian-session-group-menu-action,
-  .claudian-session-group-new-action
+:is(.mandatura-session-sidebar, .mandatura-history-menu) :is(
+  .mandatura-history-section-toggle,
+  .mandatura-session-header-btn,
+  .mandatura-session-group-toggle,
+  .mandatura-session-group-menu-action,
+  .mandatura-session-group-new-action
 ):is(:hover, :focus, :focus-visible, :active, .mobile-tap) {
   appearance: none;
   border: 0;
@@ -358,19 +358,19 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   cursor: pointer;
 }
 
-:is(.claudian-session-sidebar, .claudian-history-menu) :is(
-  .claudian-history-section-toggle,
-  .claudian-session-header-btn,
-  .claudian-session-group-toggle,
-  .claudian-session-group-menu-action,
-  .claudian-session-group-new-action
+:is(.mandatura-session-sidebar, .mandatura-history-menu) :is(
+  .mandatura-history-section-toggle,
+  .mandatura-session-header-btn,
+  .mandatura-session-group-toggle,
+  .mandatura-session-group-menu-action,
+  .mandatura-session-group-new-action
 ):focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 1px;
 }
 
 /* A section header's label is a native toggle that collapses the section. */
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-history-section-toggle {
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-history-section-toggle {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
@@ -388,53 +388,53 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   text-transform: inherit;
 }
 
-.claudian-session-header-actions {
+.mandatura-session-header-actions {
   display: flex;
   align-items: center;
-  gap: var(--claudian-session-action-gap);
+  gap: var(--mandatura-session-action-gap);
   margin-inline-start: auto;
 }
 
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-header-btn {
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-header-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--claudian-session-action-size);
-  height: var(--claudian-session-action-size);
+  width: var(--mandatura-session-action-size);
+  height: var(--mandatura-session-action-size);
   margin: 0;
   padding: 0;
   border-radius: 4px;
 }
 
-.claudian-session-header-icon {
+.mandatura-session-header-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--claudian-session-action-size);
-  height: var(--claudian-session-action-size);
+  width: var(--mandatura-session-action-size);
+  height: var(--mandatura-session-action-size);
   color: var(--text-faint);
   transition: color 0.15s ease;
 }
 
-.claudian-session-header-btn:hover .claudian-session-header-icon,
-.claudian-session-header-btn:focus-visible .claudian-session-header-icon {
+.mandatura-session-header-btn:hover .mandatura-session-header-icon,
+.mandatura-session-header-btn:focus-visible .mandatura-session-header-icon {
   color: var(--text-normal);
 }
 
-.claudian-session-sidebar .claudian-history-panel-header .claudian-session-header-btn[aria-pressed='true'] {
+.mandatura-session-sidebar .mandatura-history-panel-header .mandatura-session-header-btn[aria-pressed='true'] {
   background: var(--background-modifier-hover);
 }
 
-.claudian-history-panel-header .claudian-session-header-btn[aria-pressed='true'] .claudian-session-header-icon {
+.mandatura-history-panel-header .mandatura-session-header-btn[aria-pressed='true'] .mandatura-session-header-icon {
   color: var(--text-accent);
 }
 
-.claudian-session-header-icon svg {
-  width: var(--claudian-session-icon-size);
-  height: var(--claudian-session-icon-size);
+.mandatura-session-header-icon svg {
+  width: var(--mandatura-session-icon-size);
+  height: var(--mandatura-session-icon-size);
 }
 
-.claudian-session-sidebar .claudian-history-list {
+.mandatura-session-sidebar .mandatura-history-list {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -443,7 +443,7 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   overflow: hidden;
 }
 
-.claudian-session-sidebar .claudian-history-section--pinned {
+.mandatura-session-sidebar .mandatura-history-section--pinned {
   display: flex;
   flex: 0 0 auto;
   flex-direction: column;
@@ -451,8 +451,8 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   min-height: 0;
 }
 
-.claudian-session-sidebar .claudian-history-section--pinned
-  .claudian-history-section-items {
+.mandatura-session-sidebar .mandatura-history-section--pinned
+  .mandatura-history-section-items {
   min-height: 0;
   overflow-y: auto;
   overflow-anchor: none;
@@ -463,67 +463,67 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
  * drop target. The highlight paints only background and an inset ring, so hovering never
  * changes layout.
  */
-.claudian-session-sidebar .claudian-session-pinned-drop-zone {
+.mandatura-session-sidebar .mandatura-session-pinned-drop-zone {
   flex: 0 0 auto;
 }
 
-.claudian-session-sidebar .claudian-session-pinned-drop-zone[hidden] {
+.mandatura-session-sidebar .mandatura-session-pinned-drop-zone[hidden] {
   display: none;
 }
 
 /* Highlight the Pinned or Sessions drop target on its header. */
-.claudian-session-sidebar .claudian-session-drop-target--active > .claudian-session-section-header {
+.mandatura-session-sidebar .mandatura-session-drop-target--active > .mandatura-session-section-header {
   border-radius: var(--radius-s);
   background: var(--background-modifier-hover);
   box-shadow: inset 0 0 0 1px var(--interactive-accent);
 }
 
-.claudian-session-sidebar .claudian-history-section--sessions,
-.claudian-session-sidebar .claudian-history-section--archived {
+.mandatura-session-sidebar .mandatura-history-section--sessions,
+.mandatura-session-sidebar .mandatura-history-section--archived {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
   min-height: 0;
 }
 
-.claudian-session-sidebar .claudian-session-list-items {
+.mandatura-session-sidebar .mandatura-session-list-items {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   overflow-anchor: none;
 }
 
-.claudian-session-group-header {
+.mandatura-session-group-header {
   display: flex;
   align-items: center;
   gap: 6px;
   min-width: 0;
   padding: 8px 12px;
   color: var(--text-faint);
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--mandatura-font-px));
   font-weight: 500;
   cursor: pointer;
   border-radius: 6px;
 }
 
-.claudian-session-group-header:hover,
-.claudian-session-group-header:focus-visible {
+.mandatura-session-group-header:hover,
+.mandatura-session-group-header:focus-visible {
   background: var(--background-modifier-hover);
 }
 
-.claudian-session-group-icon {
+.mandatura-session-group-icon {
   display: flex;
   flex: 0 0 14px;
   align-items: center;
   justify-content: center;
 }
 
-.claudian-session-group-icon svg {
+.mandatura-session-group-icon svg {
   width: 14px;
   height: 14px;
 }
 
-.claudian-session-group-label {
+.mandatura-session-group-label {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -531,19 +531,19 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   white-space: nowrap;
 }
 
-.claudian-session-group-header--attention .claudian-session-group-label {
+.mandatura-session-group-header--attention .mandatura-session-group-label {
   color: var(--text-normal);
   animation: attention-title-pulse 1.6s ease-in-out infinite;
 }
 
-.claudian-session-group-status {
+.mandatura-session-group-status {
   flex-shrink: 0;
-  font-size: calc(10 * var(--claudian-font-px));
+  font-size: calc(10 * var(--mandatura-font-px));
   font-weight: 400;
 }
 
-.claudian-session-group-running-indicator,
-.claudian-session-running-indicator {
+.mandatura-session-group-running-indicator,
+.mandatura-session-running-indicator {
   display: none;
   flex: 0 0 14px;
   align-items: center;
@@ -551,20 +551,20 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   color: var(--interactive-accent);
 }
 
-.claudian-session-group-running-indicator--visible,
-.claudian-session-running-indicator {
+.mandatura-session-group-running-indicator--visible,
+.mandatura-session-running-indicator {
   display: flex;
 }
 
-.claudian-session-group-running-indicator svg,
-.claudian-session-running-indicator svg {
+.mandatura-session-group-running-indicator svg,
+.mandatura-session-running-indicator svg {
   width: 14px;
   height: 14px;
-  animation: claudian-spin 1s linear infinite;
+  animation: mandatura-spin 1s linear infinite;
   stroke-width: 2.5;
 }
 
-.claudian-session-status-indicator {
+.mandatura-session-status-indicator {
   display: flex;
   flex: 0 0 14px;
   width: 14px;
@@ -573,35 +573,35 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   justify-content: center;
 }
 
-.claudian-session-group-status-indicator {
+.mandatura-session-group-status-indicator {
   display: none;
 }
 
-.claudian-session-group-status-indicator--visible {
+.mandatura-session-group-status-indicator--visible {
   display: flex;
 }
 
-.claudian-session-status-indicator svg {
+.mandatura-session-status-indicator svg {
   width: 14px;
   height: 14px;
   stroke-width: 2.5;
 }
 
-.claudian-session-status-indicator--action-required {
+.mandatura-session-status-indicator--action-required {
   color: var(--color-orange);
 }
 
-.claudian-session-status-indicator--error {
+.mandatura-session-status-indicator--error {
   color: var(--text-error);
 }
 
 /* Pulses with the title it marks, in the same color. */
-.claudian-session-status-indicator--unread {
+.mandatura-session-status-indicator--unread {
   color: var(--text-normal);
   animation: attention-title-pulse 1.6s ease-in-out infinite;
 }
 
-.claudian-session-status-indicator--unread::before {
+.mandatura-session-status-indicator--unread::before {
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -609,13 +609,13 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   content: "";
 }
 
-.claudian-session-group-body--collapsed {
+.mandatura-session-group-body--collapsed {
   display: none;
 }
 
-.claudian-session-group-header--missing .claudian-session-group-icon,
-.claudian-session-group-header--missing .claudian-session-group-label,
-.claudian-session-group-header--missing .claudian-session-group-status {
+.mandatura-session-group-header--missing .mandatura-session-group-icon,
+.mandatura-session-group-header--missing .mandatura-session-group-label,
+.mandatura-session-group-header--missing .mandatura-session-group-status {
   color: var(--text-error);
 }
 
@@ -623,22 +623,22 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
  * Sidebar and drop-up group rows (projects, linked content, unlinked, missing). Leading icons take
  * the icon slot; the gap between trailing controls matches the section header actions.
  */
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-group-header {
-  gap: var(--claudian-session-action-gap);
-  padding-inline: var(--claudian-session-inline-inset);
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-group-header {
+  gap: var(--mandatura-session-action-gap);
+  padding-inline: var(--mandatura-session-inline-inset);
 }
 
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-group-icon {
-  flex-basis: var(--claudian-session-icon-size);
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-group-icon {
+  flex-basis: var(--mandatura-session-icon-size);
 }
 
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-group-header > .claudian-session-group-icon {
-  margin-inline-end: calc(var(--claudian-session-icon-gap) - var(--claudian-session-action-gap));
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-group-header > .mandatura-session-group-icon {
+  margin-inline-end: calc(var(--mandatura-session-icon-gap) - var(--mandatura-session-action-gap));
 }
 
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-group-icon svg {
-  width: var(--claudian-session-icon-size);
-  height: var(--claudian-session-icon-size);
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-group-icon svg {
+  width: var(--mandatura-session-icon-size);
+  height: var(--mandatura-session-icon-size);
 }
 
 /*
@@ -646,13 +646,13 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
  * stay focusable, so revealing them never reflows the row; the negative block margin
  * keeps a 24px box from growing a 17px-line row.
  */
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-group-header :is(.claudian-session-group-menu-action, .claudian-session-group-new-action) {
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-group-header :is(.mandatura-session-group-menu-action, .mandatura-session-group-new-action) {
   display: flex;
-  flex: 0 0 var(--claudian-session-action-size);
+  flex: 0 0 var(--mandatura-session-action-size);
   align-items: center;
   justify-content: center;
-  width: var(--claudian-session-action-size);
-  height: var(--claudian-session-action-size);
+  width: var(--mandatura-session-action-size);
+  height: var(--mandatura-session-action-size);
   margin: -4px 0;
   padding: 0;
   border-radius: 4px;
@@ -661,61 +661,61 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   transition: color 0.15s ease;
 }
 
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-group-header:is(:hover, :focus-within) :is(.claudian-session-group-menu-action, .claudian-session-group-new-action) {
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-group-header:is(:hover, :focus-within) :is(.mandatura-session-group-menu-action, .mandatura-session-group-new-action) {
   opacity: 1;
 }
 
 /* A collapsed group's status indicator holds the far end; its row's actions reveal to its left. */
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-group-header > :is(.claudian-session-group-running-indicator, .claudian-session-group-status-indicator) {
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-group-header > :is(.mandatura-session-group-running-indicator, .mandatura-session-group-status-indicator) {
   order: 1;
 }
 
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-group-header :is(.claudian-session-group-menu-action, .claudian-session-group-new-action):is(:hover, :focus-visible) {
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-group-header :is(.mandatura-session-group-menu-action, .mandatura-session-group-new-action):is(:hover, :focus-visible) {
   color: var(--text-normal);
 }
 
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-group-header :is(.claudian-session-group-menu-action, .claudian-session-group-new-action) svg {
-  width: var(--claudian-session-icon-size);
-  height: var(--claudian-session-icon-size);
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-group-header :is(.mandatura-session-group-menu-action, .mandatura-session-group-new-action) svg {
+  width: var(--mandatura-session-icon-size);
+  height: var(--mandatura-session-icon-size);
   color: inherit;
   transition: none;
 }
 
 /* Status indicators take a trailing action slot, so they share the header button column. */
-.claudian-session-sidebar :is(
-  .claudian-session-status-indicator,
-  .claudian-session-running-indicator,
-  .claudian-session-group-running-indicator
+.mandatura-session-sidebar :is(
+  .mandatura-session-status-indicator,
+  .mandatura-session-running-indicator,
+  .mandatura-session-group-running-indicator
 ) {
-  flex: 0 0 var(--claudian-session-action-size);
-  width: var(--claudian-session-action-size);
-  height: var(--claudian-session-action-size);
+  flex: 0 0 var(--mandatura-session-action-size);
+  width: var(--mandatura-session-action-size);
+  height: var(--mandatura-session-action-size);
   margin: -4px 0;
 }
 
-.claudian-session-sidebar :is(
-  .claudian-session-status-indicator,
-  .claudian-session-running-indicator,
-  .claudian-session-group-running-indicator
+.mandatura-session-sidebar :is(
+  .mandatura-session-status-indicator,
+  .mandatura-session-running-indicator,
+  .mandatura-session-group-running-indicator
 ) svg {
-  width: var(--claudian-session-icon-size);
-  height: var(--claudian-session-icon-size);
+  width: var(--mandatura-session-icon-size);
+  height: var(--mandatura-session-icon-size);
   stroke-width: 2;
 }
 
-.claudian-session-sidebar .claudian-history-item {
+.mandatura-session-sidebar .mandatura-history-item {
   position: relative;
-  gap: var(--claudian-session-action-gap);
-  padding-inline: var(--claudian-session-inline-inset);
+  gap: var(--mandatura-session-action-gap);
+  padding-inline: var(--mandatura-session-inline-inset);
   border-bottom: none;
   border-radius: 6px;
 }
 
-.claudian-session-sidebar .claudian-history-item-icon {
+.mandatura-session-sidebar .mandatura-history-item-icon {
   display: none;
 }
 
-.claudian-session-sidebar .claudian-history-item-title {
+.mandatura-session-sidebar .mandatura-history-item-title {
   color: var(--text-muted);
 }
 
@@ -724,42 +724,42 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
  * Obsidian's 1.3 line height) make hover backgrounds and the gaps between them shift by a
  * pixel from row to row.
  */
-.claudian-session-sidebar .claudian-history-item-title,
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-group-label {
-  line-height: calc(17 * var(--claudian-font-px));
+.mandatura-session-sidebar .mandatura-history-item-title,
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-group-label {
+  line-height: calc(17 * var(--mandatura-font-px));
 }
 
-.claudian-session-sidebar .claudian-history-item.active,
-.claudian-session-sidebar .claudian-history-item.open {
-  padding-inline-start: var(--claudian-session-inline-inset);
+.mandatura-session-sidebar .mandatura-history-item.active,
+.mandatura-session-sidebar .mandatura-history-item.open {
+  padding-inline-start: var(--mandatura-session-inline-inset);
   background: transparent;
   border-inline-start: none;
 }
 
-.claudian-session-sidebar .claudian-history-item.active {
-  background: var(--claudian-session-background-active, var(--nav-item-background-active));
+.mandatura-session-sidebar .mandatura-history-item.active {
+  background: var(--mandatura-session-background-active, var(--nav-item-background-active));
 }
 
-.claudian-session-sidebar .claudian-session-recency-divider {
+.mandatura-session-sidebar .mandatura-session-recency-divider {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--claudian-session-action-gap);
-  padding: 8px var(--claudian-session-inline-inset) 2px;
+  gap: var(--mandatura-session-action-gap);
+  padding: 8px var(--mandatura-session-inline-inset) 2px;
   color: var(--text-faint);
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
 }
 
 /* Stays focusable while visually quiet; Obsidian restores native chrome on interaction states. */
-.claudian-session-recency-divider-action,
-.claudian-session-recency-divider-action:hover,
-.claudian-session-recency-divider-action:active,
-.claudian-session-recency-divider-action:focus,
-.claudian-session-recency-divider-action:focus-visible {
+.mandatura-session-recency-divider-action,
+.mandatura-session-recency-divider-action:hover,
+.mandatura-session-recency-divider-action:active,
+.mandatura-session-recency-divider-action:focus,
+.mandatura-session-recency-divider-action:focus-visible {
   display: flex;
-  flex: 0 0 var(--claudian-session-action-size);
-  width: var(--claudian-session-action-size);
-  height: var(--claudian-session-action-size);
+  flex: 0 0 var(--mandatura-session-action-size);
+  width: var(--mandatura-session-action-size);
+  height: var(--mandatura-session-action-size);
   align-items: center;
   justify-content: center;
   /* Keeps the divider's height: the box overhangs its padding instead of growing it. */
@@ -771,69 +771,69 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   box-shadow: none;
 }
 
-.claudian-session-recency-divider-action {
+.mandatura-session-recency-divider-action {
   opacity: 0;
 }
 
-.claudian-session-recency-divider:hover .claudian-session-recency-divider-action,
-.claudian-session-recency-divider-action:focus-visible {
+.mandatura-session-recency-divider:hover .mandatura-session-recency-divider-action,
+.mandatura-session-recency-divider-action:focus-visible {
   opacity: 1;
 }
 
-.claudian-session-recency-divider-action:hover,
-.claudian-session-recency-divider-action:focus-visible {
+.mandatura-session-recency-divider-action:hover,
+.mandatura-session-recency-divider-action:focus-visible {
   color: var(--text-normal);
 }
 
-.claudian-session-recency-divider-action:focus-visible {
+.mandatura-session-recency-divider-action:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 1px;
 }
 
-.claudian-session-recency-divider-action svg {
-  width: var(--claudian-session-icon-size);
-  height: var(--claudian-session-icon-size);
+.mandatura-session-recency-divider-action svg {
+  width: var(--mandatura-session-icon-size);
+  height: var(--mandatura-session-icon-size);
 }
 
 /* Grouped sessions start at their group's label. */
-.claudian-session-sidebar .claudian-session-group-body .claudian-history-item {
+.mandatura-session-sidebar .mandatura-session-group-body .mandatura-history-item {
   padding-inline-start: calc(
-    var(--claudian-session-inline-inset) + var(--claudian-session-icon-size) + var(--claudian-session-icon-gap)
+    var(--mandatura-session-inline-inset) + var(--mandatura-session-icon-size) + var(--mandatura-session-icon-gap)
   );
 }
 
-.claudian-session-sidebar .claudian-history-item.active:hover,
-.claudian-session-sidebar .claudian-history-item.open:hover {
+.mandatura-session-sidebar .mandatura-history-item.active:hover,
+.mandatura-session-sidebar .mandatura-history-item.open:hover {
   background: var(--background-modifier-hover);
 }
 
-.claudian-session-sidebar .claudian-history-item.active .claudian-history-item-title {
+.mandatura-session-sidebar .mandatura-history-item.active .mandatura-history-item-title {
   color: var(--text-normal);
 }
 
-.claudian-session-sidebar
-  .claudian-history-item.claudian-history-item--attention
-  .claudian-history-item-title {
+.mandatura-session-sidebar
+  .mandatura-history-item.mandatura-history-item--attention
+  .mandatura-history-item-title {
   color: var(--text-normal);
   animation: attention-title-pulse 1.6s ease-in-out infinite;
 }
 
-.claudian-session-sidebar .claudian-history-item-actions {
+.mandatura-session-sidebar .mandatura-history-item-actions {
   display: none;
   flex-shrink: 0;
-  gap: var(--claudian-session-action-gap);
+  gap: var(--mandatura-session-action-gap);
   margin: -4px 0;
 }
 
 /* A session another session started leads its title with its kind: an agent session or a fork. */
-.claudian-history-item-lineage {
+.mandatura-history-item-lineage {
   display: inline-flex;
   margin-inline-end: 6px;
   color: var(--text-faint);
   vertical-align: -1px;
 }
 
-.claudian-history-item-lineage svg {
+.mandatura-history-item-lineage svg {
   width: 12px;
   height: 12px;
 }
@@ -842,8 +842,8 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
  * Sessions folded under the session that started them: a quiet native disclosure button over their rows. Obsidian
  * restores button chrome on interaction states, so the reset covers them.
  */
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-children-toggle,
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-children-toggle:is(:hover, :focus, :focus-visible, :active, .mobile-tap) {
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-children-toggle,
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-children-toggle:is(:hover, :focus, :focus-visible, :active, .mobile-tap) {
   appearance: none;
   border: 0;
   background: transparent;
@@ -851,7 +851,7 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   cursor: pointer;
 }
 
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-children-toggle {
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-children-toggle {
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -863,31 +863,31 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   border-radius: 6px;
   color: var(--text-faint);
   font: inherit;
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   font-weight: 400;
 }
 
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-children-toggle:hover {
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-children-toggle:hover {
   background: var(--background-modifier-hover);
   color: var(--text-muted);
 }
 
-:is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-children-toggle:focus-visible {
+:is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-children-toggle:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: -2px;
 }
 
-.claudian-session-children-sign {
+.mandatura-session-children-sign {
   display: flex;
   flex: 0 0 auto;
 }
 
-.claudian-session-children-sign svg {
+.mandatura-session-children-sign svg {
   width: 12px;
   height: 12px;
 }
 
-.claudian-session-children-label {
+.mandatura-session-children-label {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -897,11 +897,11 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
 }
 
 /* A guide line ties the folded rows to their toggle's chevron. */
-.claudian-session-children {
+.mandatura-session-children {
   position: relative;
 }
 
-.claudian-session-children::before {
+.mandatura-session-children::before {
   position: absolute;
   inset-block: 2px 4px;
   inset-inline-start: 21px;
@@ -909,42 +909,42 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   content: "";
 }
 
-.claudian-session-children .claudian-history-item-title {
+.mandatura-session-children .mandatura-history-item-title {
   color: var(--text-faint);
 }
 
 /* The persistent sidebar aligns the fold with its row inset, one step further inside a group. */
-.claudian-session-sidebar .claudian-session-children-toggle {
-  padding-inline: calc(var(--claudian-session-inline-inset) + 2px) var(--claudian-session-inline-inset);
+.mandatura-session-sidebar .mandatura-session-children-toggle {
+  padding-inline: calc(var(--mandatura-session-inline-inset) + 2px) var(--mandatura-session-inline-inset);
 }
 
-.claudian-session-sidebar .claudian-session-children::before {
-  inset-inline-start: calc(var(--claudian-session-inline-inset) + 7px);
+.mandatura-session-sidebar .mandatura-session-children::before {
+  inset-inline-start: calc(var(--mandatura-session-inline-inset) + 7px);
 }
 
-.claudian-session-sidebar .claudian-session-children .claudian-history-item {
-  padding-inline-start: calc(var(--claudian-session-inline-inset) + 18px);
+.mandatura-session-sidebar .mandatura-session-children .mandatura-history-item {
+  padding-inline-start: calc(var(--mandatura-session-inline-inset) + 18px);
 }
 
-.claudian-session-sidebar .claudian-session-group-body .claudian-session-children-toggle {
+.mandatura-session-sidebar .mandatura-session-group-body .mandatura-session-children-toggle {
   padding-inline-start: calc(
-    var(--claudian-session-inline-inset) + var(--claudian-session-icon-size) + var(--claudian-session-icon-gap) + 2px
+    var(--mandatura-session-inline-inset) + var(--mandatura-session-icon-size) + var(--mandatura-session-icon-gap) + 2px
   );
 }
 
-.claudian-session-sidebar .claudian-session-group-body .claudian-session-children::before {
+.mandatura-session-sidebar .mandatura-session-group-body .mandatura-session-children::before {
   inset-inline-start: calc(
-    var(--claudian-session-inline-inset) + var(--claudian-session-icon-size) + var(--claudian-session-icon-gap) + 7px
+    var(--mandatura-session-inline-inset) + var(--mandatura-session-icon-size) + var(--mandatura-session-icon-gap) + 7px
   );
 }
 
-.claudian-session-sidebar .claudian-session-group-body .claudian-session-children .claudian-history-item {
+.mandatura-session-sidebar .mandatura-session-group-body .mandatura-session-children .mandatura-history-item {
   padding-inline-start: calc(
-    var(--claudian-session-inline-inset) + var(--claudian-session-icon-size) + var(--claudian-session-icon-gap) + 18px
+    var(--mandatura-session-inline-inset) + var(--mandatura-session-icon-size) + var(--mandatura-session-icon-gap) + 18px
   );
 }
 
-.claudian-session-metadata-popover {
+.mandatura-session-metadata-popover {
   position: fixed;
   z-index: 1000;
   box-sizing: border-box;
@@ -957,84 +957,84 @@ body.is-mobile .claudian-chat-body .claudian-session-sidebar .claudian-history-i
   box-shadow: var(--shadow-s);
 }
 
-body.theme-dark .claudian-session-metadata-popover {
+body.theme-dark .mandatura-session-metadata-popover {
   background-color: #1e1e1e;
 }
 
-.claudian-session-metadata-row {
+.mandatura-session-metadata-row {
   display: grid;
   grid-template-columns: 16px max-content minmax(0, 1fr);
   align-items: center;
   gap: 8px;
   min-height: 28px;
   color: var(--text-normal);
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--mandatura-font-px));
 }
 
-.claudian-session-metadata-row--provider {
+.mandatura-session-metadata-row--provider {
   grid-template-columns: 16px minmax(0, 1fr);
 }
 
-.claudian-session-metadata-row--unlabeled {
+.mandatura-session-metadata-row--unlabeled {
   grid-template-columns: 16px minmax(0, 1fr);
 }
 
-.claudian-session-metadata-row--provider-no-icon {
+.mandatura-session-metadata-row--provider-no-icon {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.claudian-session-metadata-provider-icon {
+.mandatura-session-metadata-provider-icon {
   color: var(--text-muted);
 }
 
-.claudian-session-metadata-icon {
+.mandatura-session-metadata-icon {
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--text-muted);
 }
 
-.claudian-session-metadata-icon svg {
+.mandatura-session-metadata-icon svg {
   width: 14px;
   height: 14px;
 }
 
-.claudian-session-metadata-label {
+.mandatura-session-metadata-label {
   color: var(--text-muted);
   white-space: nowrap;
 }
 
-.claudian-session-metadata-value {
+.mandatura-session-metadata-value {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.claudian-session-metadata-value--content {
+.mandatura-session-metadata-value--content {
   overflow-x: auto;
   overflow-y: hidden;
   text-overflow: clip;
   scrollbar-width: none;
 }
 
-.claudian-session-metadata-value--content::-webkit-scrollbar {
+.mandatura-session-metadata-value--content::-webkit-scrollbar {
   display: none;
 }
 
-.claudian-session-sidebar .claudian-history-item:hover .claudian-history-item-actions,
-.claudian-session-sidebar .claudian-history-item:focus-within .claudian-history-item-actions {
+.mandatura-session-sidebar .mandatura-history-item:hover .mandatura-history-item-actions,
+.mandatura-session-sidebar .mandatura-history-item:focus-within .mandatura-history-item-actions {
   display: flex;
 }
 
-.claudian-session-sidebar .claudian-history-item-actions .claudian-action-btn {
+.mandatura-session-sidebar .mandatura-history-item-actions .mandatura-action-btn {
   display: flex;
-  flex: 0 0 var(--claudian-session-action-size);
+  flex: 0 0 var(--mandatura-session-action-size);
   align-items: center;
   justify-content: center;
-  width: var(--claudian-session-action-size);
+  width: var(--mandatura-session-action-size);
   min-width: 0;
-  height: var(--claudian-session-action-size);
+  height: var(--mandatura-session-action-size);
   margin: 0;
   padding: 0;
   border: 0;
@@ -1044,35 +1044,35 @@ body.theme-dark .claudian-session-metadata-popover {
   color: var(--text-muted);
 }
 
-.claudian-session-sidebar .claudian-history-item-actions .claudian-action-btn svg {
-  width: var(--claudian-session-icon-size);
-  height: var(--claudian-session-icon-size);
+.mandatura-session-sidebar .mandatura-history-item-actions .mandatura-action-btn svg {
+  width: var(--mandatura-session-icon-size);
+  height: var(--mandatura-session-icon-size);
 }
 
-.claudian-session-sidebar .claudian-history-item-actions .claudian-action-btn:focus-visible {
+.mandatura-session-sidebar .mandatura-history-item-actions .mandatura-action-btn:focus-visible {
   outline: 2px solid var(--interactive-accent);
   outline-offset: 1px;
 }
 
-.claudian-session-sidebar .claudian-history-item-actions .claudian-action-btn:hover,
-.claudian-session-sidebar .claudian-history-item-actions .claudian-action-btn:focus-visible {
+.mandatura-session-sidebar .mandatura-history-item-actions .mandatura-action-btn:hover,
+.mandatura-session-sidebar .mandatura-history-item-actions .mandatura-action-btn:focus-visible {
   background: transparent;
   box-shadow: none;
   color: var(--text-normal);
 }
 
-.claudian-session-sidebar .claudian-history-item-actions .claudian-delete-btn:hover,
-.claudian-session-sidebar .claudian-history-item-actions .claudian-delete-btn:focus-visible {
+.mandatura-session-sidebar .mandatura-history-item-actions .mandatura-delete-btn:hover,
+.mandatura-session-sidebar .mandatura-history-item-actions .mandatura-delete-btn:focus-visible {
   color: var(--color-red);
 }
 
-.claudian-session-sidebar .claudian-archive-btn:disabled {
+.mandatura-session-sidebar .mandatura-archive-btn:disabled {
   color: var(--text-faint);
   cursor: not-allowed;
   opacity: 0.6;
 }
 
-.claudian-history-item--noninteractive .claudian-history-item-content {
+.mandatura-history-item--noninteractive .mandatura-history-item-content {
   cursor: default;
 }
 
@@ -1080,27 +1080,27 @@ body.theme-dark .claudian-session-metadata-popover {
  * The drop-up's search bar stays above its scrolling list: the field fills the row, followed by
  * clear (while there is a query) and the archive toggle as header-style icon buttons.
  */
-.claudian-history-search-bar {
+.mandatura-history-search-bar {
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: var(--claudian-session-action-gap);
+  gap: var(--mandatura-session-action-gap);
   padding-inline-end: 6px;
   border-bottom: 1px solid var(--background-modifier-border);
 }
 
-.claudian-history-search-bar .claudian-session-search-field {
+.mandatura-history-search-bar .mandatura-session-search-field {
   flex: 1 1 auto;
   min-width: 0;
   margin: 0;
   padding-block: 8px;
 }
 
-.claudian-history-search-bar .claudian-history-search-clear[hidden] {
+.mandatura-history-search-bar .mandatura-history-search-clear[hidden] {
   display: none;
 }
 
-.claudian-history-menu-list {
+.mandatura-history-menu-list {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -1108,16 +1108,16 @@ body.theme-dark .claudian-session-metadata-popover {
 }
 
 /* The row Enter opens from the search field. */
-.claudian-history-menu .claudian-history-item.claudian-history-item--keyboard-active {
+.mandatura-history-menu .mandatura-history-item.mandatura-history-item--keyboard-active {
   background: var(--background-modifier-hover);
 }
 
-.claudian-history-menu .claudian-history-item--keyboard-active .claudian-history-item-actions {
+.mandatura-history-menu .mandatura-history-item--keyboard-active .mandatura-history-item-actions {
   opacity: 1;
 }
 
 /* Single-pane dropup shell (opens upward since it's at bottom of view) */
-.claudian-nav-dropup-menu {
+.mandatura-nav-dropup-menu {
   display: none;
   position: absolute;
   bottom: 100%;
@@ -1134,36 +1134,36 @@ body.theme-dark .claudian-session-metadata-popover {
   inset-inline-end: 0;
 }
 
-body.theme-dark .claudian-nav-dropup-menu {
+body.theme-dark .mandatura-nav-dropup-menu {
   background-color: #1e1e1e;
 }
 
-.claudian-nav-dropup-menu.visible {
+.mandatura-nav-dropup-menu.visible {
   display: block;
 }
 
 /*
  * The history drop-up grows to 60% of the view (measured when it opens) and scrolls sessions as one list.
  */
-.claudian-history-menu.visible {
+.mandatura-history-menu.visible {
   display: flex;
   flex-direction: column;
-  max-height: var(--claudian-history-menu-max-height, 400px);
+  max-height: var(--mandatura-history-menu-max-height, 400px);
 }
 
-.claudian-history-menu .claudian-history-list {
+.mandatura-history-menu .mandatura-history-list {
   flex: 1 1 auto;
   max-height: none;
   min-height: 0;
 }
 
-.claudian-history-menu .claudian-history-section--sessions:not(:first-child) {
+.mandatura-history-menu .mandatura-history-section--sessions:not(:first-child) {
   margin-top: 4px;
 }
 
-.claudian-history-header {
+.mandatura-history-header {
   padding: 8px 12px;
-  font-size: calc(12 * var(--claudian-font-px));
+  font-size: calc(12 * var(--mandatura-font-px));
   font-weight: 600;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -1171,20 +1171,20 @@ body.theme-dark .claudian-nav-dropup-menu {
   border-bottom: 1px solid var(--background-modifier-border);
 }
 
-.claudian-history-list {
+.mandatura-history-list {
   max-height: 350px;
   overflow-y: auto;
   overflow-anchor: none;
 }
 
-.claudian-history-empty {
+.mandatura-history-empty {
   padding: 16px;
   text-align: center;
   color: var(--text-muted);
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--mandatura-font-px));
 }
 
-.claudian-history-item {
+.mandatura-history-item {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1193,33 +1193,33 @@ body.theme-dark .claudian-nav-dropup-menu {
   transition: background 0.15s ease;
 }
 
-.claudian-history-item-icon {
+.mandatura-history-item-icon {
   display: flex;
   align-items: center;
   color: var(--text-muted);
   flex-shrink: 0;
 }
 
-.claudian-history-item-icon svg {
+.mandatura-history-item-icon svg {
   width: 16px;
   height: 16px;
 }
 
-.claudian-history-item:last-child {
+.mandatura-history-item:last-child {
   border-bottom: none;
 }
 
-.claudian-history-item:hover {
+.mandatura-history-item:hover {
   background: var(--background-modifier-hover);
 }
 
-.claudian-history-item.claudian-history-item--selected,
-.claudian-session-sidebar .claudian-history-item.claudian-history-item--selected {
+.mandatura-history-item.mandatura-history-item--selected,
+.mandatura-session-sidebar .mandatura-history-item.mandatura-history-item--selected {
   background: var(--background-modifier-active-hover, var(--background-modifier-hover));
   box-shadow: inset 0 0 0 1px var(--interactive-accent);
 }
 
-.claudian-history-item-selected-label {
+.mandatura-history-item-selected-label {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1231,52 +1231,52 @@ body.theme-dark .claudian-nav-dropup-menu {
   border: 0;
 }
 
-.claudian-history-item.active,
-.claudian-history-item.open {
+.mandatura-history-item.active,
+.mandatura-history-item.open {
   background: var(--background-modifier-hover);
   border-inline-start: 2px solid var(--interactive-accent);
   padding-inline-start: 10px;
 }
 
-.claudian-history-item.active:hover,
-.claudian-history-item.open:hover {
+.mandatura-history-item.active:hover,
+.mandatura-history-item.open:hover {
   background: var(--background-modifier-active-hover, var(--background-modifier-hover));
 }
 
-.claudian-history-item.active .claudian-history-item-icon,
-.claudian-history-item.open .claudian-history-item-icon {
+.mandatura-history-item.active .mandatura-history-item-icon,
+.mandatura-history-item.open .mandatura-history-item-icon {
   color: var(--interactive-accent);
 }
 
-.claudian-history-item.active .claudian-history-item-content {
+.mandatura-history-item.active .mandatura-history-item-content {
   cursor: default;
 }
 
-.claudian-history-item.open .claudian-history-item-date {
+.mandatura-history-item.open .mandatura-history-item-date {
   color: var(--text-muted);
 }
 
-.claudian-history-item.running .claudian-history-item-icon {
+.mandatura-history-item.running .mandatura-history-item-icon {
   color: var(--interactive-accent);
 }
 
-.claudian-history-item.running .claudian-history-item-icon svg {
-  animation: claudian-spin 1s linear infinite;
+.mandatura-history-item.running .mandatura-history-item-icon svg {
+  animation: mandatura-spin 1s linear infinite;
 }
 
-.claudian-history-item.running .claudian-history-item-date {
+.mandatura-history-item.running .mandatura-history-item-date {
   color: var(--interactive-accent);
   font-weight: 500;
 }
 
-.claudian-history-item-content {
+.mandatura-history-item-content {
   flex: 1;
   min-width: 0;
   cursor: pointer;
 }
 
-.claudian-history-item-title {
-  font-size: calc(13 * var(--claudian-font-px));
+.mandatura-history-item-title {
+  font-size: calc(13 * var(--mandatura-font-px));
   font-weight: 500;
   color: var(--text-normal);
   white-space: nowrap;
@@ -1284,13 +1284,13 @@ body.theme-dark .claudian-nav-dropup-menu {
   text-overflow: ellipsis;
 }
 
-.claudian-history-item-date {
-  font-size: calc(11 * var(--claudian-font-px));
+.mandatura-history-item-date {
+  font-size: calc(11 * var(--mandatura-font-px));
   color: var(--text-faint);
   margin-top: 2px;
 }
 
-.claudian-history-item-actions {
+.mandatura-history-item-actions {
   display: flex;
   gap: 4px;
   margin-inline-start: 8px;
@@ -1298,12 +1298,12 @@ body.theme-dark .claudian-nav-dropup-menu {
   transition: opacity 0.15s ease;
 }
 
-.claudian-history-item:hover .claudian-history-item-actions,
-.claudian-history-item:focus-within .claudian-history-item-actions {
+.mandatura-history-item:hover .mandatura-history-item-actions,
+.mandatura-history-item:focus-within .mandatura-history-item-actions {
   opacity: 1;
 }
 
-.claudian-action-btn {
+.mandatura-action-btn {
   background: transparent;
   border: none;
   cursor: pointer;
@@ -1313,25 +1313,25 @@ body.theme-dark .claudian-nav-dropup-menu {
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.claudian-action-btn:hover {
+.mandatura-action-btn:hover {
   background: var(--background-modifier-hover);
   color: var(--text-normal);
 }
 
-.claudian-action-btn svg {
+.mandatura-action-btn svg {
   width: 14px;
   height: 14px;
 }
 
-.claudian-delete-btn:hover {
+.mandatura-delete-btn:hover {
   color: var(--color-red);
 }
 
-.claudian-open-new-tab-btn:hover {
+.mandatura-open-new-tab-btn:hover {
   color: var(--interactive-accent);
 }
 
-.claudian-history-menu .claudian-history-item-actions .claudian-action-btn {
+.mandatura-history-menu .mandatura-history-item-actions .mandatura-action-btn {
   background: transparent;
   border: none;
   box-shadow: none;
@@ -1339,18 +1339,18 @@ body.theme-dark .claudian-nav-dropup-menu {
   transition: color 0.15s ease;
 }
 
-.claudian-history-menu .claudian-history-item-actions .claudian-action-btn:hover,
-.claudian-history-menu .claudian-history-item-actions .claudian-action-btn:focus-visible {
+.mandatura-history-menu .mandatura-history-item-actions .mandatura-action-btn:hover,
+.mandatura-history-menu .mandatura-history-item-actions .mandatura-action-btn:focus-visible {
   background: transparent;
   border: none;
   box-shadow: none;
   color: var(--text-normal);
 }
 
-.claudian-rename-input {
+.mandatura-rename-input {
   width: 100%;
   padding: 2px 4px;
-  font-size: calc(13 * var(--claudian-font-px));
+  font-size: calc(13 * var(--mandatura-font-px));
   font-weight: 500;
   border: 1px solid var(--interactive-accent);
   border-radius: 4px;
@@ -1358,22 +1358,22 @@ body.theme-dark .claudian-nav-dropup-menu {
   color: var(--text-normal);
 }
 
-.claudian-rename-input:focus {
+.mandatura-rename-input:focus {
   outline: none;
   box-shadow: 0 0 0 2px var(--interactive-accent-hover);
 }
 
 /* Loading indicator for title generation */
-.claudian-action-loading {
+.mandatura-action-loading {
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: claudian-spin 1s linear infinite;
+  animation: mandatura-spin 1s linear infinite;
   opacity: 0.6;
   cursor: default;
 }
 
-.claudian-history-load-more {
+.mandatura-history-load-more {
   width: calc(100% - 16px);
   margin: 8px;
   padding: 8px 12px;
@@ -1384,7 +1384,7 @@ body.theme-dark .claudian-nav-dropup-menu {
   cursor: pointer;
 }
 
-.claudian-history-load-more:hover {
+.mandatura-history-load-more:hover {
   background: var(--background-modifier-hover);
   color: var(--text-normal);
 }
@@ -1393,12 +1393,12 @@ body.theme-dark .claudian-nav-dropup-menu {
  * Touch has no hover: row, group, and divider actions that reveal on hover stay visible on
  * mobile, in the sidebar and the drop-up.
  */
-body.is-mobile .claudian-history-item-actions,
-body.is-mobile .claudian-session-recency-divider-action,
-body.is-mobile :is(.claudian-session-sidebar, .claudian-history-menu) .claudian-session-group-header :is(.claudian-session-group-menu-action, .claudian-session-group-new-action) {
+body.is-mobile .mandatura-history-item-actions,
+body.is-mobile .mandatura-session-recency-divider-action,
+body.is-mobile :is(.mandatura-session-sidebar, .mandatura-history-menu) .mandatura-session-group-header :is(.mandatura-session-group-menu-action, .mandatura-session-group-new-action) {
   opacity: 1;
 }
 
-body.is-mobile .claudian-session-sidebar .claudian-history-item-actions {
+body.is-mobile .mandatura-session-sidebar .mandatura-history-item-actions {
   display: flex;
 }

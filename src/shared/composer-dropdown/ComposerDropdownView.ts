@@ -21,7 +21,7 @@ function appendMarkedText(parent: HTMLElement, text: string, match: ComposerText
     return;
   }
   parent.appendText(text.slice(0, match.start));
-  parent.createSpan({ cls: 'claudian-composer-dropdown-match', text: text.slice(match.start, match.end) });
+  parent.createSpan({ cls: 'mandatura-composer-dropdown-match', text: text.slice(match.start, match.end) });
   parent.appendText(text.slice(match.end));
 }
 
@@ -39,7 +39,7 @@ export class ComposerDropdownView {
   private labelEl: HTMLElement | null = null;
   private rows: ItemRow[] = [];
   private positioningWindow: Window | null = null;
-  private readonly listboxId = `claudian-composer-listbox-${++nextListboxId}`;
+  private readonly listboxId = `mandatura-composer-listbox-${++nextListboxId}`;
   /** Textbox relationships this menu wrote; another popup may have replaced them since. */
   private readonly writtenAttributes = new Map<string, string>();
 
@@ -113,13 +113,13 @@ export class ComposerDropdownView {
     el.setAttribute('id', `${this.listboxId}-option-${index}`);
     el.setAttribute('role', 'option');
     const icon = item.kind === 'status' ? undefined : item.icon;
-    const iconEl = icon ? el.createSpan({ cls: 'claudian-composer-dropdown-icon' }) : null;
-    const copyEl = el.createDiv({ cls: 'claudian-composer-dropdown-copy' });
+    const iconEl = icon ? el.createSpan({ cls: 'mandatura-composer-dropdown-icon' }) : null;
+    const copyEl = el.createDiv({ cls: 'mandatura-composer-dropdown-copy' });
     const row: ItemRow = {
       el,
       iconEl,
-      labelEl: copyEl.createDiv({ cls: 'claudian-composer-dropdown-label' }),
-      detailEl: item.detail ? copyEl.createDiv({ cls: 'claudian-composer-dropdown-detail' }) : null,
+      labelEl: copyEl.createDiv({ cls: 'mandatura-composer-dropdown-label' }),
+      detailEl: item.detail ? copyEl.createDiv({ cls: 'mandatura-composer-dropdown-detail' }) : null,
       icon: undefined,
       selectable: false,
     };
@@ -138,7 +138,7 @@ export class ComposerDropdownView {
   #updateRow(row: ItemRow, item: ComposerDropdownItem, selected: boolean): void {
     row.selectable = item.kind !== 'status' && !item.disabled;
     row.el.className = [
-      'claudian-composer-dropdown-item',
+      'mandatura-composer-dropdown-item',
       item.className ?? '',
       item.kind === 'status' ? `is-${item.state}` : '',
       selected ? 'is-selected' : '',
@@ -155,7 +155,7 @@ export class ComposerDropdownView {
       appendMarkedText(row.labelEl, item.label, item.labelMatch);
       if (item.labelNote) {
         row.labelEl.appendText(' ');
-        const noteEl = row.labelEl.createSpan({ cls: 'claudian-composer-dropdown-label-note' });
+        const noteEl = row.labelEl.createSpan({ cls: 'mandatura-composer-dropdown-label-note' });
         noteEl.appendText('(');
         appendMarkedText(noteEl, item.labelNote.text, item.labelNote.match);
         noteEl.appendText(')');
@@ -199,8 +199,8 @@ export class ComposerDropdownView {
     });
     this.dropdownEl = this.containerEl.createDiv({
       cls: [
-        'claudian-composer-dropdown',
-        this.options.fixed ? 'claudian-composer-dropdown--fixed' : '',
+        'mandatura-composer-dropdown',
+        this.options.fixed ? 'mandatura-composer-dropdown--fixed' : '',
       ].filter(Boolean).join(' '),
       attr: { id: this.listboxId, role: 'listbox', 'aria-labelledby': this.labelEl.id },
     });
@@ -241,17 +241,17 @@ export class ComposerDropdownView {
     const dropdown = this.dropdownEl;
     const previousHeight = dropdown.clientHeight;
     dropdown.setCssProps({
-      '--claudian-fixed-dropdown-left': `${inputRect.left}px`,
-      '--claudian-fixed-dropdown-width': `${Math.max(inputRect.width, 280)}px`,
+      '--mandatura-fixed-dropdown-left': `${inputRect.left}px`,
+      '--mandatura-fixed-dropdown-width': `${Math.max(inputRect.width, 280)}px`,
     });
     const naturalHeight = Math.min(300, dropdown.scrollHeight + dropdown.offsetHeight - dropdown.clientHeight);
     const above = Math.max(0, inputRect.top - 8);
     const below = Math.max(0, viewportHeight - inputRect.bottom - 8);
     const openAbove = naturalHeight <= above || above >= below;
     dropdown.setCssProps({
-      '--claudian-fixed-dropdown-top': openAbove ? 'auto' : `${inputRect.bottom + 8}px`,
-      '--claudian-fixed-dropdown-bottom': openAbove ? `${viewportHeight - inputRect.top + 8}px` : 'auto',
-      '--claudian-fixed-dropdown-max-height': `${Math.min(300, openAbove ? above : below)}px`,
+      '--mandatura-fixed-dropdown-top': openAbove ? 'auto' : `${inputRect.bottom + 8}px`,
+      '--mandatura-fixed-dropdown-bottom': openAbove ? `${viewportHeight - inputRect.top + 8}px` : 'auto',
+      '--mandatura-fixed-dropdown-max-height': `${Math.min(300, openAbove ? above : below)}px`,
     });
     const selected = this.rows.find(row => row.el.getAttribute('aria-selected') === 'true');
     if (selected && (!event || dropdown.clientHeight !== previousHeight)) this.#revealInList(selected.el);
