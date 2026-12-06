@@ -24,7 +24,7 @@ Mandatura is maintained by Jovlang and forked from [Claudian](https://github.com
 - **Separate plugin ID and branding.** Mandatura uses plugin ID `mandatura`, view type `mandatura-view`, and private vault storage under `.mandatura/`. It starts fresh: previous plugin settings, history, workspace state, and hotkeys do not carry over. Previous storage and native Codex transcripts are left untouched.
 - **A smaller codebase and release process.** Provider-specific dependencies, unused UI and locale strings, and obsolete tests were removed. Remaining tests and build checks focus on Codex, including permission-setting restoration and preservation of legacy session metadata. Inherited GitHub Actions workflows were removed; [releases are published manually from tags](CONTRIBUTING.md).
 
-See the [Mandatura commit history](https://github.com/Jovlang/Mandatura/commits/betteragent/) for the implementation details.
+See the [Mandatura commit history](https://github.com/Jovlang/Mandatura/commits/mandatura/) for the implementation details.
 
 ## Features & Usage
 
